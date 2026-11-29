@@ -15,12 +15,12 @@
 <meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/estudos/10-identidade-e-permissoes.html">
 <meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
 <link rel="icon" href="../assets/brand/runavolt.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=20261127-quartzo">
+<link rel="stylesheet" href="../assets/styles.css?v=20261129-diagramas-topo">
 <script defer src="../assets/site.js?v=20261127-orbital-b"></script>
 <link rel="stylesheet" href="../assets/field.css?v=20261128-tema-topo">
 <script defer src="../assets/field.js?v=20261128-tema-topo"></script>
 <script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>
-<script defer src="../assets/mermaid-init.js"></script>
+<script defer src="../assets/mermaid-init.js?v=20261129-diagramas"></script>
 </head>
 <body class="page-article">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,21 +45,21 @@
 <p class="eyebrow">Capítulo 10 · Série de estudos</p>
 <h1>Identidade e permissões</h1>
 <p class="lead">Entenda autenticação, sessão, autorização e atribuição sem confundir IP com identidade.</p>
-<ul class="article-meta" aria-label="Sobre o capítulo"><li>Redes e operação</li><li>2 min de leitura</li><li>Revisão editorial: 24/11/2026</li><li>Exemplos fictícios</li></ul>
+<ul class="article-meta" aria-label="Sobre o capítulo"><li>Redes e operação</li><li>2 min de leitura</li><li>Revisão editorial: 29/11/2026</li><li>Exemplos fictícios</li></ul>
 </div>
 </section>
 <div class="container article-layout">
 <article class="prose">
 <h2 id="login-sessao-e-autorizacao">Login, sessão e autorização</h2>
 <p><strong>Autenticação</strong> responde “qual conta é esta?”. <strong>Sessão</strong> permite reconhecer a conta nas próximas requisições. <strong>Autorização</strong> responde “essa conta pode fazer isto, neste chamado?”. <strong>Atribuição</strong> registra quem fez a ação quando ela foi aceita. Cookie, IP e cargo são dados distintos: nenhum, isolado, responde às quatro perguntas.</p>
-<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
+<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
   R[Requisição] --&gt; S{Sessão válida?}
   S --&gt;|Não| N[Login ou 401]
   S --&gt;|Sim| P{Permissão para a ação?}
   P --&gt;|Não| D[403]
-  P --&gt;|Sim| A[Executar e atribuir à conta]</code></pre></template></div><p class="diagram-hint">Em telas estreitas, deslize para o lado para ver o diagrama completo.</p><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+  P --&gt;|Sim| A[Executar e atribuir à conta]</code></pre></template></div><p class="diagram-hint" hidden>Deslize para os lados para acompanhar o diagrama.</p><dialog class="diagram-viewer" aria-label="Diagrama Mermaid em tela cheia"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar à tela</button><button type="button" class="diagram-button diagram-close" autofocus>Fechar</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
 <h2 id="um-exemplo-de-menor-privilegio">Um exemplo de menor privilégio</h2>
-<p>Suponha que um colaborador possa ler chamados de CFTV e acrescentar uma nota, mas não administrar contas. Ele deve conseguir gravar a nota no chamado autorizado e receber uma recusa em operações administrativas. O servidor deve verificar também o chamado que está sendo modificado, não apenas o menu aberto. Esconder um botão melhora a interface, mas não é controle de acesso.</p>
+<p>Suponha que um colaborador possa ler chamados da equipe de atendimento e acrescentar uma nota, mas não administrar contas. Nessa empresa fictícia, a categoria foi definida para o fluxo dela. O servidor precisa verificar o chamado que está sendo modificado, não só o menu aberto. Esconder um botão melhora a interface, mas não é controle de acesso.</p>
 <p>O console de Operações tem fronteira própria: login administrativo na Central remota <strong>não</strong> o torna acessível pelo APK ou pelo túnel. Isso reduz o alcance de uma sessão remota e mantém inventário, tráfego e dados de diagnóstico fora da Central. Veja a <span title="Referência a material não publicado">documentação pública do painel privado</span> para comparar com o caminho da rede privada.</p>
 <h2 id="quem-fez-o-que-sem-registrar-segredos">Quem fez o quê sem registrar segredos</h2>
 <p>O perfil vem da sessão autenticada; o endereço observado ajuda no diagnóstico da conexão, não confirma autoria. Duas contas podem compartilhar um IP de saída e a mesma conta pode alternar entre Wi-Fi e 5G. A trilha registra apenas o necessário para explicar a ação. Nunca registre senhas, cookies, tokens ou conteúdo de chamados num log HTTP de aprendizado.</p>

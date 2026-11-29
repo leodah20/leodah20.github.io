@@ -15,12 +15,12 @@
 <meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/estudos/04-http-apis-e-redes.html">
 <meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
 <link rel="icon" href="../assets/brand/runavolt.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=20261127-quartzo">
+<link rel="stylesheet" href="../assets/styles.css?v=20261129-diagramas-topo">
 <script defer src="../assets/site.js?v=20261127-orbital-b"></script>
 <link rel="stylesheet" href="../assets/field.css?v=20261128-tema-topo">
 <script defer src="../assets/field.js?v=20261128-tema-topo"></script>
 <script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>
-<script defer src="../assets/mermaid-init.js"></script>
+<script defer src="../assets/mermaid-init.js?v=20261129-diagramas"></script>
 </head>
 <body class="page-article">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,7 +45,7 @@
 <p class="eyebrow">Capítulo 04 · Série de estudos</p>
 <h1>HTTP, APIs e redes</h1>
 <p class="lead">Requests, responses, portas, cookies, catálogo de rotas e como ler o tráfego com o DevTools.</p>
-<ul class="article-meta" aria-label="Sobre o capítulo"><li>Fundamentos</li><li>7 min de leitura</li><li>Revisão editorial: 24/11/2026</li><li>Exemplos fictícios</li></ul>
+<ul class="article-meta" aria-label="Sobre o capítulo"><li>Fundamentos</li><li>7 min de leitura</li><li>Revisão editorial: 29/11/2026</li><li>Exemplos fictícios</li></ul>
 </div>
 </section>
 <div class="container article-layout">
@@ -75,7 +75,7 @@ Cache-Control: no-store
 {&quot;untrusted&quot;:true,&quot;month&quot;:&quot;2026-11&quot;,&quot;items&quot;:[]}</code></pre></div>
 <p>O status é o resultado HTTP; <code>Content-Type</code> descreve a representação; o corpo contém os dados. Um JSON com <code>ok: true</code> pode indicar apenas que uma tarefa começou, não que uma conexão ou importação terminou.</p>
 <h2 id="4-3-caminho-completo-de-uma-consulta">4.3 Caminho completo de uma consulta</h2>
-<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">sequenceDiagram
+<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">sequenceDiagram
   participant U as Usuário
   participant B as web/cases.js
   participant H as createCaseHandler
@@ -90,7 +90,7 @@ Cache-Control: no-store
   C-&gt;&gt;C: Decifra e monta resumos
   C--&gt;&gt;H: Objeto da lista
   H--&gt;&gt;B: JSON e status HTTP
-  B-&gt;&gt;B: Aplica filtros e renderiza DOM</code></pre></template></div><p class="diagram-hint">Em telas estreitas, deslize para o lado para ver o diagrama completo.</p><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+  B-&gt;&gt;B: Aplica filtros e renderiza DOM</code></pre></template></div><p class="diagram-hint" hidden>Deslize para os lados para acompanhar o diagrama.</p><dialog class="diagram-viewer" aria-label="Diagrama Mermaid em tela cheia"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar à tela</button><button type="button" class="diagram-button diagram-close" autofocus>Fechar</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
 <p>O navegador recebe resumos e fontes permitidas pela rota, não uma conexão SQL. Não há ORM nem Express no caminho descrito: <code>node:http</code> e handlers próprios fazem o roteamento.</p>
 <h2 id="4-4-catalogo-de-rotas">4.4 Catálogo de rotas</h2>
 <p>Exemplos de laboratório: os caminhos abaixo são fictícios. Consulte a documentação local da API para o contrato da instalação. <code>:code</code> significa código no formato <code>R-</code> seguido de oito caracteres hexadecimais maiúsculos; <code>:n</code>, índice numérico da fonte.</p>

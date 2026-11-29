@@ -15,12 +15,12 @@
 <meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/estudos/09-acesso-remoto-e-android.html">
 <meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
 <link rel="icon" href="../assets/brand/runavolt.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=20261127-quartzo">
+<link rel="stylesheet" href="../assets/styles.css?v=20261129-diagramas-topo">
 <script defer src="../assets/site.js?v=20261127-orbital-b"></script>
 <link rel="stylesheet" href="../assets/field.css?v=20261128-tema-topo">
 <script defer src="../assets/field.js?v=20261128-tema-topo"></script>
 <script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>
-<script defer src="../assets/mermaid-init.js"></script>
+<script defer src="../assets/mermaid-init.js?v=20261129-diagramas"></script>
 </head>
 <body class="page-article">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,19 +45,19 @@
 <p class="eyebrow">Capítulo 09 · Série de estudos</p>
 <h1>Acesso remoto e Android</h1>
 <p class="lead">Do 5G ao computador: diferencie HTTPS, túnel, ponte, VPN e o pacote instalável.</p>
-<ul class="article-meta" aria-label="Sobre o capítulo"><li>Redes e operação</li><li>3 min de leitura</li><li>Revisão editorial: 24/11/2026</li><li>Exemplos fictícios</li></ul>
+<ul class="article-meta" aria-label="Sobre o capítulo"><li>Redes e operação</li><li>3 min de leitura</li><li>Revisão editorial: 29/11/2026</li><li>Exemplos fictícios</li></ul>
 </div>
 </section>
 <div class="container article-layout">
 <article class="prose">
 <h2 id="do-5g-a-mesma-central">Do 5G à mesma Central</h2>
 <p>Imagine a portaria de um prédio. O endereço te leva ao lugar certo, a porta protege o caminho e a credencial decide onde você pode entrar. No piloto, o APK abre o endereço HTTPS da Central. Não carrega um segundo banco nem faz o papel de servidor.</p>
-<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
+<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
   A[Android ou navegador] --&gt;|HTTPS| B[Gateway do túnel]
   B --&gt; C[Agente no computador]
   C --&gt; D[Ponte da Central]
   D --&gt;|Sessão e rota permitidas| E[API local]
-  E --&gt; F[(SQLite e evidências)]</code></pre></template></div><p class="diagram-hint">Em telas estreitas, deslize para o lado para ver o diagrama completo.</p><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+  E --&gt; F[(SQLite e evidências)]</code></pre></template></div><p class="diagram-hint" hidden>Deslize para os lados para acompanhar o diagrama.</p><dialog class="diagram-viewer" aria-label="Diagrama Mermaid em tela cheia"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar à tela</button><button type="button" class="diagram-button diagram-close" autofocus>Fechar</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
 <p>O <strong>túnel</strong> entrega o tráfego ao computador sem tornar a porta do coletor o endereço público. A <strong>ponte</strong> aceita um conjunto explícito de rotas e aplica login e verificações antes de repassar. O <strong>coletor</strong> arquiva fontes e mantém a aplicação. Desligar o computador remove a origem, ainda que o endereço continue resolvendo. O ngrok não hospeda SQLite ou Ollama. Leia a <a href="https://ngrok.com/docs/gateway/endpoints/http">documentação de endpoints HTTPS do ngrok</a>.</p>
 <h2 id="dois-acessos-duas-fronteiras">Dois acessos, duas fronteiras</h2>
 <div class="table-wrap"><table><thead><tr><th>Acesso</th><th>Primeiro controle</th><th>O que continua necessário</th></tr></thead><tbody><tr><td>Particular, por Tailscale Serve</td><td>Dispositivo e conta dentro da tailnet</td><td>Permissão do painel; servidor disponível</td></tr><tr><td>Piloto sem VPN, por túnel HTTPS</td><td>Endereço público e certificado válido</td><td>Login individual, sessão, permissão e servidor disponível</td></tr><tr><td>GitHub Pages</td><td>Nenhum login da Central</td><td>É documentação estática; não há conexão com a API real</td></tr></tbody></table></div>

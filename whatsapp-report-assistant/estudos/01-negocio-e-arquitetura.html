@@ -5,22 +5,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Negócio e arquitetura · Estudos Runavolt</title>
-<meta name="description" content="O problema, as camadas e o mapa do repositório para entender o sistema antes de abrir os símbolos.">
+<meta name="description" content="Como a equipe registra no canal de trabalho, como fontes de WhatsApp e e-mail se encontram e o que muda de um projeto para outro.">
 <meta name="theme-color" content="#10101c">
 <link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/estudos/01-negocio-e-arquitetura.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Negócio e arquitetura · Estudos Runavolt">
-<meta property="og:description" content="O problema, as camadas e o mapa do repositório para entender o sistema antes de abrir os símbolos.">
+<meta property="og:description" content="Como a equipe registra no canal de trabalho, como fontes de WhatsApp e e-mail se encontram e o que muda de um projeto para outro.">
 <meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/estudos/01-negocio-e-arquitetura.html">
 <meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
 <link rel="icon" href="../assets/brand/runavolt.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=20261127-quartzo">
+<link rel="stylesheet" href="../assets/styles.css?v=20261129-diagramas-topo">
 <script defer src="../assets/site.js?v=20261127-orbital-b"></script>
 <link rel="stylesheet" href="../assets/field.css?v=20261128-tema-topo">
 <script defer src="../assets/field.js?v=20261128-tema-topo"></script>
 <script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>
-<script defer src="../assets/mermaid-init.js"></script>
+<script defer src="../assets/mermaid-init.js?v=20261129-diagramas"></script>
 </head>
 <body class="page-article">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -44,25 +44,28 @@
 <ul class="breadcrumb"><li><a href="../">Arquitetura</a></li><li><a href="./">Blog de estudos</a></li><li>Capítulo 01</li></ul>
 <p class="eyebrow">Capítulo 01 · Série de estudos</p>
 <h1>Negócio e arquitetura</h1>
-<p class="lead">O problema, as camadas e o mapa do repositório para entender o sistema antes de abrir os símbolos.</p>
-<ul class="article-meta" aria-label="Sobre o capítulo"><li>Fundamentos</li><li>4 min de leitura</li><li>Revisão editorial: 24/11/2026</li><li>Exemplos fictícios</li></ul>
+<p class="lead">Como a equipe registra no canal de trabalho, como fontes de WhatsApp e e-mail se encontram e o que muda de um projeto para outro.</p>
+<ul class="article-meta" aria-label="Sobre o capítulo"><li>Fundamentos</li><li>5 min de leitura</li><li>Revisão editorial: 29/11/2026</li><li>Exemplos fictícios</li></ul>
 </div>
 </section>
 <div class="container article-layout">
 <article class="prose">
 <h2 id="como-ler-esta-versao">Como ler esta versão</h2>
-<p>O desenho no navegador público é estático. A Central de referência continua no computador, e o piloto permite abrir a mesma interface por HTTPS no navegador e no APK. Operações fica fora desse caminho; uma mudança para nuvem segue como planejamento. Para seguir o percurso de rede, leia <a href="./09-acesso-remoto-e-android.html">Acesso remoto e Android</a>.</p>
+<p>Os capítulos estudam uma instalação de referência, não um pacote fixo de produto. A demonstração pública é estática e usa exemplos fictícios. Na referência, a Central continua no computador, com acesso HTTPS pelo navegador ou pelo APK; Operações fica fora desse caminho. Para seguir o percurso de rede, leia <a href="./09-acesso-remoto-e-android.html">Acesso remoto e Android</a>.</p>
 <h2 id="1-1-qual-problema-estamos-resolvendo">1.1 Qual problema estamos resolvendo?</h2>
-<p>Uma conversa de manutenção mistura ocorrências, fotos, respostas, agradecimentos e atualizações. O responsável precisa acompanhar atendimentos durante o mês e produzir um relatório fiel. Ler tudo novamente no fechamento custa tempo e favorece esquecimentos.</p>
-<p>O produto transforma fontes dispersas em chamados rastreáveis, preserva histórico e pendências e prepara material para revisão humana. O painel é a interface desse trabalho; a IA auxilia a organização e a redação.</p>
+<p>O registro começa no canal que a equipe já usa. Num grupo autorizado, por exemplo, a pessoa manda uma foto e uma frase sobre o ocorrido. Ela não precisa parar o trabalho para repetir a legenda ou anexar cada foto num formulário. O assistente preserva as fontes capturadas, extrai contexto, sugere categorias e ajuda a vincular atualizações a um chamado. A equipe confere e complementa quando puder; se o vínculo não estiver claro, o material fica em triagem.</p>
+<p>Na referência, um grupo de WhatsApp registra o trabalho de campo. Conversas autorizadas e notificações de tickets chegam por e-mail em paralelo e podem complementar o mesmo chamado. O projeto de cada cliente começa pela rotina da equipe: que canais usar, o que capturar, integrar e monitorar, e como organizar categorias, etapas e permissões. Pode haver um ou mais canais. Um conector para Telegram ou outra plataforma é avaliado conforme o projeto, não presumido pela demonstração.</p>
+<p>No fim do mês, a equipe confere os chamados selecionados e exporta um ZIP com contexto, evidências e prompt de redação. A redação pode seguir em um assistente autorizado, inclusive em uma conversa já em andamento, ou por um fluxo local conforme a configuração. A Central não envia informações para outros serviços automaticamente.</p>
 <h3 id="vocabulario-do-dominio">Vocabulário do domínio</h3>
 <div class="table-wrap"><table><thead><tr><th>Conceito</th><th>Significado</th><th>Não confundir com</th></tr></thead><tbody><tr><td>Fonte</td><td>Registro arquivado que sustenta uma informação</td><td>Fato automaticamente aprovado</td></tr><tr><td>Chamado</td><td>Atendimento acompanhado com fontes e atualizações</td><td>Uma mensagem isolada</td></tr><tr><td>Fato extraído</td><td>Trecho literal associado a um campo</td><td>Diagnóstico comprovado pelo modelo</td></tr><tr><td>Contexto</td><td>Local, equipamento, ocorrência, procedimento e resultado/pendência</td><td>Conclusão técnica</td></tr><tr><td>Etapa</td><td>Em andamento, aguardando, remarcado, cancelado, concluído ou não identificada</td><td>Completude do contexto</td></tr><tr><td>Competência</td><td>Mês de revisão</td><td>Data exata de execução do serviço</td></tr><tr><td>Minuta</td><td>Versão preparada para conferência e impressão</td><td>Documento final automaticamente aprovado</td></tr></tbody></table></div>
 <p><strong>Exemplo fictício:</strong> “Câmera de bancada sem imagem; aguardando fonte de alimentação”. Existe uma ocorrência e uma dependência. O texto não prova substituição, causa ou normalização. O sistema deve preservar essa distinção até a revisão.</p>
-<h2 id="1-2-arquitetura-em-uma-imagem">1.2 Arquitetura em uma imagem</h2>
-<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
+<h2 id="1-2-arquitetura-da-instalacao-de-referencia">1.2 Arquitetura da instalação de referência</h2>
+<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button><div class="diagram-canvas"><p class="diagram-loading">Carregando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
   W[WhatsApp Web] --&gt; C[Chrome controlado por whatsapp-web.js]
   C --&gt; A[Node: app.mjs e filtro do grupo]
   A --&gt; D[(SQLite: fontes e estados)]
+  E[E-mail: conversas e tickets autorizados] --&gt; S[Vínculo ao chamado correspondente]
+  S --&gt; D
   A --&gt; R[Fila persistente]
   R --&gt; I[Assistente e validação]
   I &lt;--&gt; O[Ollama local]
@@ -70,8 +73,8 @@
   B[Navegador do usuário] &lt;--&gt; H[HTTP local: painel e API]
   H &lt;--&gt; D
   H --&gt; M[Revisão mensal / TXT / ZIP / minuta]
-  P[Python: MCP de leitura] --&gt; D</code></pre></template></div><p class="diagram-hint">Em telas estreitas, deslize para o lado para ver o diagrama completo.</p><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
-<p>Leitura textual: Node recebe eventos do WhatsApp, valida o escopo e guarda fontes. O assistente analisa texto via Ollama. O navegador consulta e atualiza chamados pela API local. O MCP opcional permite consultas por outro processo. A revisão mensal usa os registros persistidos e decisões humanas.</p>
+  P[Python: MCP de leitura] --&gt; D</code></pre></template></div><p class="diagram-hint" hidden>Deslize para os lados para acompanhar o diagrama.</p><dialog class="diagram-viewer" aria-label="Diagrama Mermaid em tela cheia"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar à tela</button><button type="button" class="diagram-button diagram-close" autofocus>Fechar</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+<p>Leitura textual: Node recebe eventos do WhatsApp, valida o escopo e guarda fontes. O assistente analisa texto via Ollama. Um fluxo separado de e-mail vincula conversas ou tickets autorizados. Ambos aparecem na Central, que o navegador consulta pela API local. A revisão mensal usa os registros persistidos e as decisões da equipe.</p>
 <p>Não há um servidor de banco independente: SQLite é uma biblioteca que abre um arquivo local. O navegador do painel e o Chrome automatizado do WhatsApp têm papéis distintos.</p>
 <h2 id="1-3-mapa-do-repositorio">1.3 Mapa do repositório</h2>
 <div class="table-wrap"><table><thead><tr><th>Caminho</th><th>Responsabilidade</th><th>Comece por</th></tr></thead><tbody><tr><td><span title="Referência a material não publicado">src/app.mjs</span></td><td>Composição dos componentes, captura, vínculo, servidor e envio controlado</td><td><code>capture</code>, <code>connect</code>, <code>http.createServer</code></td></tr><tr><td><span title="Referência a material não publicado">src/config.mjs</span></td><td>Padrões e validação da configuração</td><td><code>CONFIG</code></td></tr><tr><td><span title="Referência a material não publicado">src/core.mjs</span></td><td>Criptografia, escopo e normalização de fonte</td><td><code>seal</code>, <code>open</code>, <code>inScope</code>, <code>recordOf</code></td></tr><tr><td><span title="Referência a material não publicado">src/assistant/</span></td><td>Análise, vínculo de respostas, perguntas e confirmações</td><td><code>ReportAssistant</code>, <code>validateAnalysis</code></td></tr><tr><td><span title="Referência a material não publicado">src/whatsapp/</span></td><td>Histórico, mídia, compatibilidade, transporte e recuperação</td><td><code>RecoveryQueue</code>, <code>verifyTransport</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/board.mjs</span></td><td>Regras e alterações de chamados</td><td><code>CaseBoard.summary</code>, <code>change</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/stage.mjs</span></td><td>Etapa operacional baseada em evidência e ajuste humano</td><td><code>classifyStage</code>, <code>currentStage</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/http.mjs</span></td><td>Rotas da Central e entrega dos arquivos da interface</td><td><code>createCaseHandler</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/history.mjs</span></td><td>Fontes sem chamado e vínculos revisados</td><td><code>HistoricalCases</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/history-media.mjs</span></td><td>Resposta HTTP de anexos históricos</td><td><code>sendHistoryMedia</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/closing.mjs</span></td><td>Revisão de fontes, decisões mensais e liberação de minuta</td><td><code>MonthlyClosing</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/report-assist.mjs</span></td><td>Sugestão textual via Ollama</td><td><code>suggestNarrative</code></td></tr><tr><td><span title="Referência a material não publicado">src/cases/report-archive.mjs</span></td><td>Extração textual, fingerprint e pacote ZIP</td><td><code>extractionText</code>, <code>buildReportZip</code></td></tr><tr><td><span title="Referência a material não publicado">web/</span></td><td>HTML, CSS e JavaScript executados no navegador</td><td><code>cases.js</code>, <code>closing.js</code></td></tr><tr><td><span title="Referência a material não publicado">integrations/mcp/</span></td><td>Protocolo de leitura, configuração Python e cofre</td><td><code>server.py</code>, <code>envconfig.py</code>, <code>vault.py</code></td></tr><tr><td><span title="Referência a material não publicado">scripts/</span></td><td>Diagnóstico, testes de interface e operação Windows</td><td><code>doctor.mjs</code>, <code>windows/start.ps1</code></td></tr><tr><td><span title="Referência a material não publicado">tests/</span></td><td>Comportamentos verificados com exemplos sintéticos</td><td><code>core.test.mjs</code>, <code>cases.test.mjs</code></td></tr></tbody></table></div>
@@ -89,7 +92,7 @@
 <a class="btn btn-ghost" href="../">Ver arquitetura</a>
 </div>
 </article>
-<aside class="article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Nesta página</h2><nav aria-label="Seções do capítulo"><ol><li><a href="#como-ler-esta-versao">Como ler esta versão</a></li><li><a href="#1-1-qual-problema-estamos-resolvendo">1.1 Qual problema estamos resolvendo?</a></li><li><a href="#1-2-arquitetura-em-uma-imagem">1.2 Arquitetura em uma imagem</a></li><li><a href="#1-3-mapa-do-repositorio">1.3 Mapa do repositório</a></li><li><a href="#1-4-tres-camadas-para-raciocinar">1.4 Três camadas para raciocinar</a></li><li><a href="#1-5-o-que-ja-existe-e-o-que-tem-limite">1.5 O que já existe e o que tem limite</a></li></ol></nav><a class="toc-back" href="./">Voltar ao blog</a></aside>
+<aside class="article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Nesta página</h2><nav aria-label="Seções do capítulo"><ol><li><a href="#como-ler-esta-versao">Como ler esta versão</a></li><li><a href="#1-1-qual-problema-estamos-resolvendo">1.1 Qual problema estamos resolvendo?</a></li><li><a href="#1-2-arquitetura-da-instalacao-de-referencia">1.2 Arquitetura da instalação de referência</a></li><li><a href="#1-3-mapa-do-repositorio">1.3 Mapa do repositório</a></li><li><a href="#1-4-tres-camadas-para-raciocinar">1.4 Três camadas para raciocinar</a></li><li><a href="#1-5-o-que-ja-existe-e-o-que-tem-limite">1.5 O que já existe e o que tem limite</a></li></ol></nav><a class="toc-back" href="./">Voltar ao blog</a></aside>
 </div>
 </main>
 <footer class="site-footer">
