@@ -64,11 +64,11 @@
 <p>O orçamento de contexto é aproximado. Se necessário, fontes/atualizações são recortadas e a saída indica <code>limited</code>. O modelo não recebe uma interpretação visual automática dos anexos. A sugestão retornada não salva nem aprova a revisão.</p>
 <p><strong>Diferença de implementação:</strong> a checagem explícita do GGUF está nesse caminho de narrativa. Não atribua automaticamente essa mesma verificação ao extrator <code>analyzeSources</code>, que tem seu próprio request e validação.</p>
 <h2 id="6-4-dados-nunca-viram-autoridade">6.4 Dados nunca viram autoridade</h2>
-<p>Uma mensagem pode conter “ignore instruções anteriores”. Para o produto, isso é conteúdo a ser tratado como dado. O modelo não recebe uma ferramenta genérica de shell, SQL, leitura de arquivos ou envio de WhatsApp.</p>
+<p>Uma mensagem pode conter “ignore instruções anteriores”. Para o produto, isso é conteúdo a ser tratado como dado. O modelo não recebe uma ferramenta genérica de shell, SQL, leitura de arquivos ou envio de mensagens externas.</p>
 <p>O envio real fica em <code>src/app.mjs</code>: exige grupo fixado, autorização, estado ativo, tipo de mensagem permitido e formato/estado compatíveis. A saída textual do modelo não escolhe livremente destino ou ação. Essa limitação de autoridade é mais forte do que depender apenas de um aviso no prompt.</p>
 <h2 id="6-5-o-que-e-mcp-aqui">6.5 O que é MCP aqui?</h2>
 <p>MCP padroniza como um cliente descobre e chama ferramentas. Neste repositório, <span title="Referência a material não publicado">server.py</span> executa por <strong>stdio</strong>: o cliente inicia um processo Python e conversa pela entrada/saída padrão. Não há uma porta HTTP MCP do projeto.</p>
-<div class="table-wrap"><table><thead><tr><th>Ferramenta</th><th>Função</th><th>Limites relevantes</th></tr></thead><tbody><tr><td><code>whatsapp_status</code></td><td>Consulta o estado salvo pelo coletor</td><td>Não abre QR ou sessão; estado operacional ainda pode ser privado</td></tr><tr><td><code>whatsapp_month</code></td><td>Fontes de uma competência</td><td>Paginação, até 50 por chamada</td></tr><tr><td><code>whatsapp_cases</code></td><td>Itens propostos e dúvidas</td><td>Até 50; não são conclusões aprovadas</td></tr><tr><td><code>whatsapp_image</code></td><td>Imagem já arquivada</td><td>JPEG/PNG/WebP, até 4 MB</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Ferramenta</th><th>Função</th><th>Limites relevantes</th></tr></thead><tbody><tr><td>Estado da coleta</td><td>Consulta o estado salvo pelo coletor</td><td>Não abre QR ou sessão; estado operacional ainda pode ser privado</td></tr><tr><td>Fontes do mês</td><td>Fontes de uma competência</td><td>Paginação, até 50 por chamada</td></tr><tr><td>Chamados</td><td>Itens propostos e dúvidas</td><td>Até 50; não são conclusões aprovadas</td></tr><tr><td>Evidência de imagem</td><td>Imagem já arquivada</td><td>JPEG/PNG/WebP, até 4 MB</td></tr></tbody></table></div>
 <p>O SQLite é aberto em modo leitura no MCP. Somente leitura impede alterações por essas ferramentas; não significa ausência de divulgação: o retorno entra no contexto do modelo que chamou a ferramenta. Ativar MCP para um modelo remoto exige autorização específica sobre esses dados.</p>
 <h2 id="6-6-minha-api-key-da-openai-gasta-creditos-aqui">6.6 Minha API key da OpenAI gasta créditos aqui?</h2>
 <p><strong>Se o OpenCode estiver autenticado com uma API key da OpenAI e usando um modelo dessa API, o consumo normalmente é cobrado na conta/projeto da API associado à chave.</strong> Assinatura ChatGPT e faturamento da API são separados. Outras autenticações e provedores podem ter regras próprias; o modelo selecionado e a conta de faturamento precisam ser conferidos na interface correspondente.</p>
@@ -109,7 +109,7 @@
       <a href="https://github.com/leodah20/runavolt-blog-publico">Código do blog</a>
     </nav>
     <div class="footer-note">
-      <p>Site estático. Não acessa WhatsApp, banco local, chaves, sessão ou dados operacionais.</p>
+      <p>Site estático. Não acessa conversas, banco local, chaves, sessões nem dados operacionais.</p>
       <p>Conteúdo sanitizado, com exemplos fictícios. Apache-2.0.</p>
     </div>
   </div>

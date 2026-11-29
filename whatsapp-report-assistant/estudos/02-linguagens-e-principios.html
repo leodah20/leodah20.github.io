@@ -52,7 +52,7 @@
 <h2 id="quando-aparece-outra-linguagem">Quando aparece outra linguagem</h2>
 <p>No Android, Java cuida da abertura do app e da ponte com o WebView; a página e as regras de negócio continuam no conjunto Web e Node. Não replique uma regra de autorização no código de tela e a trate como definitiva. Revise <a href="./05-interface-e-experiencia.html">Interface</a> antes de <a href="./09-acesso-remoto-e-android.html">Android</a>.</p>
 <h2 id="2-1-linguagem-runtime-biblioteca-e-protocolo">2.1 Linguagem, runtime, biblioteca e protocolo</h2>
-<div class="table-wrap"><table><thead><tr><th>Termo</th><th>Neste projeto</th></tr></thead><tbody><tr><td>Linguagem</td><td>JavaScript, Python, PowerShell e SQL</td></tr><tr><td>Runtime</td><td>Node.js executa JavaScript fora do navegador; Python executa integrações</td></tr><tr><td>Biblioteca</td><td><code>whatsapp-web.js</code>, <code>qrcode</code>, <code>cryptography</code></td></tr><tr><td>Protocolo</td><td>HTTP entre navegador e Node; MCP no canal stdio</td></tr><tr><td>Persistência</td><td>SQLite guarda tabelas num arquivo</td></tr><tr><td>Marcação e estilo</td><td>HTML descreve a estrutura; CSS define apresentação</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Termo</th><th>Neste projeto</th></tr></thead><tbody><tr><td>Linguagem</td><td>JavaScript, Python, PowerShell e SQL</td></tr><tr><td>Runtime</td><td>Node.js executa JavaScript fora do navegador; Python executa integrações</td></tr><tr><td>Biblioteca</td><td><code>cryptography</code>, ferramentas de teste e bibliotecas de integração</td></tr><tr><td>Protocolo</td><td>HTTP entre navegador e Node; MCP no canal stdio</td></tr><tr><td>Persistência</td><td>SQLite guarda tabelas num arquivo</td></tr><tr><td>Marcação e estilo</td><td>HTML descreve a estrutura; CSS define apresentação</td></tr></tbody></table></div>
 <p>JavaScript é a linguagem. Node não é outra linguagem. API não significa necessariamente internet: dois processos no mesmo computador também podem conversar por uma API.</p>
 <h2 id="2-2-javascript-moderno-lendo-o-codigo-real">2.2 JavaScript moderno lendo o código real</h2>
 <p>O <span title="Referência a material não publicado">package.json</span> declara <code>type: &quot;module&quot;</code>; os módulos do servidor usam <code>.mjs</code>, <code>import</code> e <code>export</code>. Não há etapa de compilação TypeScript ou bundler declarada nos scripts npm atuais.</p>
@@ -115,7 +115,7 @@ async function consultar(fetcher, caminho) {
       <a href="https://github.com/leodah20/runavolt-blog-publico">Código do blog</a>
     </nav>
     <div class="footer-note">
-      <p>Site estático. Não acessa WhatsApp, banco local, chaves, sessão ou dados operacionais.</p>
+      <p>Site estático. Não acessa conversas, banco local, chaves, sessões nem dados operacionais.</p>
       <p>Conteúdo sanitizado, com exemplos fictícios. Apache-2.0.</p>
     </div>
   </div>

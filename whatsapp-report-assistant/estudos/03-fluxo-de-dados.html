@@ -61,7 +61,7 @@
   &quot;id&quot;: &quot;fonte-sintetica-1&quot;,
   &quot;timestamp&quot;: 1793451600,
   &quot;month&quot;: &quot;2026-10&quot;,
-  &quot;text&quot;: &quot;Câmera de bancada aguardando fonte de alimentação.&quot;,
+  &quot;text&quot;: &quot;Ar-condicionado da sala de reunião aguardando visita.&quot;,
   &quot;type&quot;: &quot;chat&quot;,
   &quot;fromMe&quot;: false,
   &quot;hasMedia&quot;: false,
@@ -88,13 +88,13 @@ SELECT id, payload FROM messages WHERE month = ? ORDER BY ts LIMIT 500;</code></
 <h2 id="3-6-duas-filas-e-dois-tipos-de-falha">3.6 Duas filas e dois tipos de falha</h2>
 <div class="table-wrap"><table><thead><tr><th>Mecanismo</th><th>Para que serve</th><th>Sobrevive ao reinício?</th></tr></thead><tbody><tr><td>Promise de <code>enqueue</code></td><td>Ordenar trabalho de captura no processo</td><td>Não</td></tr><tr><td><code>recovery_jobs</code></td><td>Retomar entrega de fontes arquivadas ao assistente</td><td>Sim</td></tr><tr><td><code>assistant_inbox</code></td><td>Guardar o trabalho de análise pendente</td><td>Sim</td></tr></tbody></table></div>
 <p>Em <code>RecoveryQueue</code>, trabalhos percorrem <code>pending → processing → done</code>. Na inicialização, <code>processing</code> volta a <code>pending</code>: o processo anterior pode ter terminado antes de concluir. Falhas recebem nova tentativa futura. IDs únicos evitam inserir o mesmo trabalho repetidamente.</p>
-<p>A janela de recuperação inclui sobreposição no checkpoint para reencontrar eventos próximos da fronteira. Isso exige deduplicação. A disponibilidade do histórico externo continua limitada pelo WhatsApp.</p>
+<p>A janela de recuperação inclui sobreposição no checkpoint para reencontrar eventos próximos da fronteira. Isso exige deduplicação. A disponibilidade do histórico externo continua limitada pelas fontes autorizadas e pela janela de recuperação.</p>
 <p>Já um envio pode ter sido entregue antes de uma queda impedir a confirmação. O estado <code>delivery-uncertain</code> representa essa incerteza; repetir cegamente pode duplicar mensagens. Persistência local não elimina esse problema distribuído.</p>
 <h2 id="3-7-edicao-humana-e-conflito-de-versoes">3.7 Edição humana e conflito de versões</h2>
 <p><code>CaseBoard.change</code> exige a versão lida pelo formulário. Suponha:</p>
 <div class="code-block"><pre><code class="language-text">Janela A lê versão 3 ── salva ──&gt; versão 4
 Janela B leu versão 3 ─ tenta salvar ─&gt; HTTP 409; precisa recarregar</code></pre></div>
-<p>Esse mecanismo é concorrência otimista. O evento guarda quando a alteração foi registrada; <code>occurredOn</code>, quando fornecido, identifica o dia do fato. A atualização do perfil não dispara mensagem de WhatsApp.</p>
+<p>Esse mecanismo é concorrência otimista. O evento guarda quando a alteração foi registrada; <code>occurredOn</code>, quando fornecido, identifica o dia do fato. A atualização do perfil não dispara mensagens a um canal externo.</p>
 <h2 id="3-8-do-acompanhamento-ao-fechamento">3.8 Do acompanhamento ao fechamento</h2>
 <p><code>MonthlyClosing</code> reúne candidatos, revisão de fontes, anexos escolhidos, decisões de inclusão, narrativa e preventivas. Um hash (<code>stamp</code>) resume elementos relevantes. Se as fontes/perfil mudam, a revisão anterior fica desatualizada.</p>
 <ul><li>Confirmar fontes não equivale a aprovar a narrativa.</li><li>O pacote de contexto seleciona fontes e anexos revisados para TXT/ZIP.</li><li>Um fingerprint confere se o conteúdo continua igual entre preparar e baixar o pacote.</li><li>A minuta imprimível só é liberada quando as verificações exigidas passam.</li><li>Nada disso autoriza inventar datas de serviço nem substituir um arquivo final entregue.</li></ul>
@@ -121,7 +121,7 @@ Janela B leu versão 3 ─ tenta salvar ─&gt; HTTP 409; precisa recarregar</co
       <a href="https://github.com/leodah20/runavolt-blog-publico">Código do blog</a>
     </nav>
     <div class="footer-note">
-      <p>Site estático. Não acessa WhatsApp, banco local, chaves, sessão ou dados operacionais.</p>
+      <p>Site estático. Não acessa conversas, banco local, chaves, sessões nem dados operacionais.</p>
       <p>Conteúdo sanitizado, com exemplos fictícios. Apache-2.0.</p>
     </div>
   </div>

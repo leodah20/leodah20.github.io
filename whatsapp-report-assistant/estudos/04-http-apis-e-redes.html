@@ -53,8 +53,8 @@
 <h2 id="como-estudar-o-contrato-atual">Como estudar o contrato atual</h2>
 <p>Todos os caminhos deste capítulo são fictícios e não devem ser usados como contrato da Central. O OpenAPI descreve métodos, entradas e respostas; Swagger UI é uma interface local para consultar esse contrato. As tabelas usam um ambiente fictício. Separe contrato, acesso remoto e medição HTTP com <a href="./09-acesso-remoto-e-android.html">Acesso remoto</a> e <a href="./12-operacoes-e-seguranca.html">Operações</a>.</p>
 <h2 id="4-1-quem-conversa-com-quem">4.1 Quem conversa com quem?</h2>
-<div class="table-wrap"><table><thead><tr><th>Origem → destino</th><th>Transporte</th><th>Finalidade</th></tr></thead><tbody><tr><td>Navegador → Node</td><td>HTTP em loopback no laboratório</td><td>Arquivos da interface e API do painel</td></tr><tr><td>Node → Ollama</td><td>HTTP local configurado pelo operador</td><td>Consulta de modelo e inferência textual</td></tr><tr><td>Node → Chrome automatizado</td><td>Canal de automação gerenciado por Puppeteer</td><td>Operar o cliente WhatsApp Web</td></tr><tr><td>Chrome automatizado → WhatsApp</td><td>Conexões externas administradas pelo cliente web</td><td>Sincronização e mensagens</td></tr><tr><td>Cliente de IA → processo MCP Python</td><td>stdio</td><td>Invocação de ferramentas de leitura</td></tr><tr><td>Node/Python → SQLite</td><td>Acesso local ao arquivo</td><td>Persistência, sem porta de banco</td></tr><tr><td>OpenCode → provedor selecionado</td><td>API remota quando o modelo é remoto</td><td>Programação e conversa; cobrança independente</td></tr></tbody></table></div>
-<p>Loopback é o caminho de rede da própria máquina. Não significa que todos os componentes do produto funcionem offline: WhatsApp e um modelo remoto de programação precisam de conectividade externa. O coletor é independente de manter o OpenCode aberto.</p>
+<div class="table-wrap"><table><thead><tr><th>Origem → destino</th><th>Transporte</th><th>Finalidade</th></tr></thead><tbody><tr><td>Navegador → Node</td><td>HTTP em loopback no laboratório</td><td>Arquivos da interface e API do painel</td></tr><tr><td>Node → Ollama</td><td>HTTP local configurado pelo operador</td><td>Consulta de modelo e inferência textual</td></tr><tr><td>Navegador → API de entrada</td><td>HTTPS ou ambiente local isolado</td><td>Validar foto e legenda escolhidas pela equipe</td></tr><tr><td>Cliente de IA → processo MCP Python</td><td>stdio</td><td>Invocação de ferramentas de leitura</td></tr><tr><td>Node/Python → SQLite</td><td>Acesso local ao arquivo</td><td>Persistência, sem porta de banco</td></tr><tr><td>OpenCode → provedor selecionado</td><td>API remota quando o modelo é remoto</td><td>Programação e conversa; cobrança independente</td></tr></tbody></table></div>
+<p>Loopback é o caminho de rede da própria máquina. Não significa que todos os componentes do produto funcionem offline: Integrações externas e modelos remotos precisam de conectividade. O coletor é independente de manter o OpenCode aberto.</p>
 <h2 id="4-2-anatomia-de-uma-url-e-de-um-request">4.2 Anatomia de uma URL e de um request</h2>
 <div class="code-block"><pre><code class="language-text">http://localhost:8080/api/exemplo/cases?month=2026-11
 │      │         │    │          └─ query string
@@ -142,7 +142,7 @@ Cookie: case_session=&lt;cookie omitido&gt;
       <a href="https://github.com/leodah20/runavolt-blog-publico">Código do blog</a>
     </nav>
     <div class="footer-note">
-      <p>Site estático. Não acessa WhatsApp, banco local, chaves, sessão ou dados operacionais.</p>
+      <p>Site estático. Não acessa conversas, banco local, chaves, sessões nem dados operacionais.</p>
       <p>Conteúdo sanitizado, com exemplos fictícios. Apache-2.0.</p>
     </div>
   </div>
