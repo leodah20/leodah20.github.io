@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backup e continuidade · Estudos Runavolt</title>
 <meta name="description" content="Diferencie sinal de vida, cópia e restauração testada. Use essa distinção para planejar a nuvem sem pular etapas.">
-<meta name="theme-color" content="#10101c">
+<meta name="theme-color" content="#070513">
 <link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/estudos/13-backup-e-continuidade.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/estudos/13-backup-e-continuidade.html">
 <meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
 <link rel="icon" href="../assets/brand/runavolt.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=20261130-marca-circuito">
+<link rel="stylesheet" href="../assets/styles.css?v=20261204-v24">
 <script defer src="../assets/site.js?v=20261127-orbital-b"></script>
-<link rel="stylesheet" href="../assets/field.css?v=20261128-tema-topo">
+<link rel="stylesheet" href="../assets/field.css?v=20261204-v24">
 <script defer src="../assets/field.js?v=20261128-tema-topo"></script>
 
 </head>
@@ -33,7 +33,8 @@
       <a href="../">Arquitetura</a>
       <a href="../demonstracao/">Demonstração</a>
       <a href="../estudos/" aria-current="page">Blog de estudos</a>
-      <a href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub do blog</a>
+      <a class="nav-author" href="https://leodah20.github.io/" rel="noopener">Portfólio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
@@ -44,11 +45,12 @@
 <p class="eyebrow">Capítulo 13 · Série de estudos</p>
 <h1>Backup e continuidade</h1>
 <p class="lead">Diferencie sinal de vida, cópia e restauração testada. Use essa distinção para planejar a nuvem sem pular etapas.</p>
-<ul class="article-meta" aria-label="Sobre o capítulo"><li>Redes e operação</li><li>2 min de leitura</li><li>Revisão editorial: 29/11/2026</li><li>Exemplos fictícios</li></ul>
+<ul class="article-meta" aria-label="Sobre o capítulo"><li>Redes e operação</li><li>3 min de leitura</li><li>Revisão editorial: 29/11/2026</li><li>Exemplos fictícios</li></ul>
 </div>
 </section>
 <div class="container article-layout">
 <article class="prose">
+<h1 id="13-backup-e-continuidade">13. Backup e continuidade</h1>
 <h2 id="tres-sinais-que-nao-se-substituem">Três sinais que não se substituem</h2>
 <div class="table-wrap"><table><thead><tr><th>Sinal</th><th>Teste</th><th>O que não prova</th></tr></thead><tbody><tr><td>Serviço responde</td><td>Processo e leitura de um sinal local recente</td><td>Que todas as filas esvaziaram</td></tr><tr><td>Ollama e modelo disponíveis</td><td>Cadastro do modelo no catálogo, sem inferência</td><td>Que a análise interpreta cada caso corretamente</td></tr><tr><td>Cópia verificada</td><td>Cópia íntegra feita em condição consistente</td><td>Que alguém conseguiu restaurar e abrir evidências</td></tr></tbody></table></div>
 <p>Consultar o <a href="https://docs.ollama.com/api/tags">catálogo do Ollama</a> não precisa gerar texto. Use uma análise sintética, separada e sob demanda, para confirmar que a inferência realmente funciona. Latência e qualidade de extração são duas medidas distintas.</p>
@@ -79,6 +81,7 @@
       <a href="../">Arquitetura</a>
       <a href="../demonstracao/">Demonstração</a>
       <a href="../estudos/">Estudos</a>
+      <a href="https://leodah20.github.io/" rel="noopener">Portfólio do autor</a>
       <a href="https://github.com/leodah20/runavolt-blog-publico">Código do blog</a>
     </nav>
     <div class="footer-note">

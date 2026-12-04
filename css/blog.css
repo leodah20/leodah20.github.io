@@ -32,8 +32,12 @@
 .article__body li{ margin-bottom: 6px; }
 .article__body a{ color: var(--accent); }
 .article__body blockquote{
-  margin: 0 0 16px; padding: 4px 16px; border-left: 3px solid var(--accent-3);
-  color: var(--fg-dim); font-style: italic;
+  margin: 0 0 18px; padding: 12px 16px; border: 1px solid rgba(245, 185, 113, 0.34);
+  border-radius: 4px; background: rgba(245, 185, 113, 0.06);
+  color: var(--fg-dim); font-style: normal;
+}
+:root[data-theme="light"] .article__body blockquote{
+  border-color: rgba(154, 82, 4, 0.32); background: rgba(154, 82, 4, 0.06);
 }
 .article__body hr{ border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 .article__body code{
