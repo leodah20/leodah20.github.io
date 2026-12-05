@@ -311,3 +311,109 @@ body .window{
   .project-feature__visual img{transition:none}
   .project-feature__visual:hover img{transform:none}
 }
+
+/* =====================================================================
+   KURZGESAGT PESSOAL v2.4 — ZERO BOLINHAS MAC DE IA, PLANETA AUTORAL
+   FLUTUANDO NO PC E NO CELULAR (360/390 PX) + BORDER BEAM 60 FPS
+   ===================================================================== */
+@keyframes leo-planet-float {
+  0%   { transform: translate3d(0, -5px, 0) rotate(-1.4deg); }
+  50%  { transform: translate3d(2px, 1px, 0) rotate(0.4deg); }
+  100% { transform: translate3d(-2px, 5px, 0) rotate(1.5deg); }
+}
+@keyframes leo-border-beam {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Remove clichê das 3 bolinhas Mac (vermelho/amarelo/verde) e troca por telemetria espacial */
+.window__chrome .dot { display: none !important; }
+.window__chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+}
+.window__chrome::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--personal);
+  box-shadow: 0 0 8px rgba(245, 185, 113, 0.85);
+  flex: none;
+}
+.window__chrome::after {
+  content: "ORBITAL // SYS";
+  margin-left: auto;
+  font: 400 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--fg-dim);
+  opacity: 0.65;
+}
+
+/* Planeta Kurzgesagt pessoal no Hero (PC e Mobile sem colisao com texto) */
+.profile-hero { position: relative; }
+.profile-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 185, 113, 0.92) 26%, rgba(168, 85, 247, 0.88) 54%, rgba(94, 242, 214, 0.94) 78%, transparent 100%);
+  background-size: 220% 100%;
+  animation: leo-border-beam 8.5s linear infinite;
+}
+.profile-hero .window__body { position: relative; overflow: hidden; }
+.profile-hero .window__body > * { position: relative; z-index: 2; }
+.profile-hero .window__body::after {
+  content: "";
+  position: absolute;
+  inset: 14px 22px auto auto;
+  width: min(280px, 30%);
+  height: 180px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("../assets/leo-planet.svg") right top / contain no-repeat;
+  opacity: 0.96;
+  will-change: transform;
+}
+@media (min-width: 621px) {
+  .profile-hero h1 { max-width: 13ch; }
+}
+
+.project-feature { position: relative; }
+.project-feature::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.88) 28%, rgba(94, 242, 214, 0.94) 70%, transparent 100%);
+  background-size: 220% 100%;
+  animation: leo-border-beam 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-hero .window__body::after {
+    animation: leo-planet-float 7.4s ease-in-out infinite alternate;
+  }
+}
+html[data-motion="paused"] .profile-hero .window__body::after,
+html[data-motion="paused"] .profile-hero::before,
+html[data-motion="paused"] .project-feature::after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 620px) {
+  .profile-hero .window__body { padding-top: 132px; }
+  .profile-hero .window__body::after {
+    inset: 12px 12px auto auto;
+    width: 196px;
+    height: 118px;
+    opacity: 0.96;
+    background-position: right top;
+  }
+  .window__chrome::after { display: none; }
+}

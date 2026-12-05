@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <radialGradient id="leoHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5B971" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#9D62FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070513" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="leoPlanet" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFE1B0"/>
+      <stop offset="32%" stop-color="#E59852"/>
+      <stop offset="70%" stop-color="#5B2D8A"/>
+      <stop offset="100%" stop-color="#140A2B"/>
+    </radialGradient>
+    <linearGradient id="leoRing" x1="20" y1="150" x2="340" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C5A6FF" stop-opacity="0.22"/>
+      <stop offset="34%" stop-color="#F5B971" stop-opacity="0.96"/>
+      <stop offset="68%" stop-color="#5EF2D6" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#C5A6FF" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="leoRingInner" x1="60" y1="140" x2="300" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EF2D6" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FAF7FF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F5B971" stop-opacity="0.22"/>
+    </linearGradient>
+    <clipPath id="leoBodyClip"><circle cx="180" cy="110" r="54"/></clipPath>
+  </defs>
+
+  <!-- Ambient Nebula Halo -->
+  <ellipse cx="180" cy="110" rx="158" ry="88" fill="url(#leoHalo)"/>
+
+  <!-- Dashed telemetry orbit -->
+  <ellipse cx="180" cy="110" rx="146" ry="52" transform="rotate(-17 180 110)" stroke="#C5A6FF" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 6"/>
+
+  <!-- Back half of rings -->
+  <g transform="rotate(-17 180 110)">
+    <path d="M 46 110 A 134 40 0 0 1 314 110" stroke="url(#leoRing)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 68 110 A 112 31 0 0 1 292 110" stroke="url(#leoRingInner)" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Kurzgesagt layered planet body -->
+  <circle cx="180" cy="110" r="54" fill="url(#leoPlanet)"/>
+  <g clip-path="url(#leoBodyClip)">
+    <path d="M116 90 Q180 74 246 94 L246 112 Q180 94 116 110 Z" fill="#F5B971" fill-opacity="0.28"/>
+    <path d="M116 122 Q180 108 246 126 L246 144 Q180 130 116 142 Z" fill="#2A124E" fill-opacity="0.52"/>
+    <circle cx="159" cy="89" r="10" fill="#FFF3DC" fill-opacity="0.22"/>
+    <circle cx="204" cy="126" r="14" fill="#120826" fill-opacity="0.34"/>
+    <!-- Subtle personal terminal/topology glyph on planet -->
+    <g stroke="#FAF7FF" stroke-opacity="0.90" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="167,102 177,110 167,118"/>
+      <line x1="183" y1="118" x2="196" y2="118" stroke="#5EF2D6"/>
+    </g>
+  </g>
+  <circle cx="180" cy="110" r="54" stroke="#FFE6BF" stroke-opacity="0.45" stroke-width="1.3"/>
+
+  <!-- Front half of rings -->
+  <g transform="rotate(-17 180 110)">
+    <path d="M 314 110 A 134 40 0 0 1 46 110" stroke="url(#leoRing)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 292 110 A 112 31 0 0 1 68 110" stroke="url(#leoRingInner)" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3 Kurzgesagt Moons -->
+  <g>
+    <circle cx="62" cy="144" r="11" fill="#5EF2D6" fill-opacity="0.22"/>
+    <circle cx="62" cy="144" r="6" fill="#5EF2D6"/>
+    <circle cx="298" cy="70" r="10" fill="#F5B971" fill-opacity="0.24"/>
+    <circle cx="298" cy="70" r="5.5" fill="#F5B971"/>
+    <circle cx="264" cy="166" r="8" fill="#F472B6" fill-opacity="0.24"/>
+    <circle cx="264" cy="166" r="4.2" fill="#F472B6"/>
+  </g>
+
+  <!-- 4-point Kurzgesagt stars -->
+  <path d="M98 46 L101 55 L110 58 L101 61 L98 70 L95 61 L86 58 L95 55 Z" fill="#FFE6BF"/>
+  <path d="M324 128 L326 134 L332 136 L326 138 L324 144 L322 138 L316 136 L322 134 Z" fill="#5EF2D6"/>
+  <circle cx="48" cy="76" r="2.2" fill="#D8B4FE"/>
+  <circle cx="246" cy="36" r="2" fill="#F5B971"/>
+</svg>
