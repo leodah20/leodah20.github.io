@@ -16,8 +16,8 @@ const CONTENT = {
     {
       company: "Build Engenharia",
       roles: [
-        { title: "Estagiário em Infraestrutura de TI e Automação Predial", period: "set. 2025 - jul. 2026", current: false },
-        { title: "Analista de Redes Jr.", period: "jul. 2026 - atual", current: true }
+        { title: "Analista de Redes Jr.", period: "jul. 2026 - atual", current: true },
+        { title: "Estagiário em Infraestrutura de TI e Automação Predial", period: "set. 2025 - jul. 2026", current: false }
       ],
       desc: "Atuação em infraestrutura de TI, redes corporativas e automação predial.",
       highlights: [
