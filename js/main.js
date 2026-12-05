@@ -58,7 +58,7 @@
         if (i > 0) {
           const arrow = document.createElement("span");
           arrow.className = "entry__roles-arrow";
-          arrow.textContent = " → ";
+          arrow.textContent = " · antes: ";
           title.appendChild(arrow);
         }
         const roleSpan = document.createElement("span");
