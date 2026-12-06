@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Por qué mantuve el portafolio estático — Por dentro de este portafolio</title>
+<meta name="description" content="Un diseño inspirado en el terminal, con datos y contenido separados de la interfaz.">
+<meta property="og:title" content="Por qué mantuve el portafolio estático — Por dentro de este portafolio">
+<meta property="og:description" content="Un diseño inspirado en el terminal, con datos y contenido separados de la interfaz.">
+<link rel="canonical" href="https://leodah20.github.io/es/blog/portfolio-noc-dashboard/01-estatico-por-decisao/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/portfolio-noc-dashboard/01-estatico-por-decisao/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/portfolio-noc-dashboard/01-estatico-por-decisao/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/portfolio-noc-dashboard/01-estatico-por-decisao/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Saltar al contenido</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <a class="sidebar__brand" href="../../../../es/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../es/#projects"><span class="sidebar__label">Proyectos</span></a></li>
+    <li><a href="../../../../es/#experience"><span class="sidebar__label">Currículo</span></a></li>
+    <li><a href="../../../../es/#skills"><span class="sidebar__label">Tecnologías</span></a></li>
+    <li><a href="../../../../es/#certifications" class="nav-detail"><span class="sidebar__label">Certificaciones</span></a></li>
+    <li><a href="../../../../es/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../es/#contact"><span class="sidebar__label">Contacto</span></a></li>
+    <li><a href="../../../../es/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Cambiar tema</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pausar movimiento</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Idioma"><a href="../../../../blog/portfolio-noc-dashboard/01-estatico-por-decisao/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/portfolio-noc-dashboard/01-estatico-por-decisao/" hreflang="en" lang="en">English</a> · <a href="../../../../es/blog/portfolio-noc-dashboard/01-estatico-por-decisao/" hreflang="es" lang="es" aria-current="page">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Por dentro de este portafolio</a> / capítulo 1
+    </p>
+    <h1 class="article__title">Por qué mantuve el portafolio estático</h1>
+    <p class="article__subtitle">Un diseño inspirado en el terminal, con datos y contenido separados de la interfaz.</p>
+    <p class="article__meta">2 min de lectura · Parte 1 de 1</p>
+    <div class="article__body">
+<p>El portafolio empezó como una ventana de terminal. Después de trabajar con redes y monitoreo, añadí una topología de tecnologías, tarjetas de proyectos y un calendario de contribuciones. Conservé la galaxia y el terminal porque los reconozco como parte de mi sitio.</p>
+<h2 id="que-se-ejecuta-en-el-navegador">Qué se ejecuta en el navegador</h2>
+<p>La página usa HTML, CSS y JavaScript. Al seleccionar una categoría, el código dibuja y actualiza un SVG sin necesitar una biblioteca de gráficos. El calendario lee datos generados por separado, así que abrir el sitio no requiere una consulta autenticada a GitHub.</p>
+<p>Para la revisión visual reutilicé los colores y componentes que había desarrollado para Runavolt: superficies de grafito, violeta para acciones y verde para foco y estado. El nombre, el currículo y la navegación siguieron siendo propios del portafolio. La aurora se convirtió en anillos y permanecieron las estrellas y el terminal.</p>
+<h2 id="como-mantengo-el-blog">Cómo mantengo el blog</h2>
+<p>El blog lee capítulos en Markdown y genera HTML estático. Yo escribo y reviso cada capítulo y el generador se ocupa del índice, el orden y la navegación. Solo se generan tarjetas para artículos existentes.</p>
+<p>El resultado es un sitio que puedo abrir sin gestionar un servidor propio y un currículo que se puede actualizar sin reconstruir la infraestructura.</p>
+    </div>
+    <nav class="article-nav" aria-label="Capítulos de la serie"><a class="article-nav__link" href="../">Volver a la serie</a></nav>
+  </article>
+</main>
+<script src="../../../../es/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

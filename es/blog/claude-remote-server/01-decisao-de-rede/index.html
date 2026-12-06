@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso remoto con el terminal en privado — Laboratorio de acceso remoto</title>
+<meta name="description" content="Las decisiones de red de un laboratorio con WireGuard, SSH y tmux.">
+<meta property="og:title" content="Acceso remoto con el terminal en privado — Laboratorio de acceso remoto">
+<meta property="og:description" content="Las decisiones de red de un laboratorio con WireGuard, SSH y tmux.">
+<link rel="canonical" href="https://leodah20.github.io/es/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Saltar al contenido</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <a class="sidebar__brand" href="../../../../es/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../es/#projects"><span class="sidebar__label">Proyectos</span></a></li>
+    <li><a href="../../../../es/#experience"><span class="sidebar__label">Currículo</span></a></li>
+    <li><a href="../../../../es/#skills"><span class="sidebar__label">Tecnologías</span></a></li>
+    <li><a href="../../../../es/#certifications" class="nav-detail"><span class="sidebar__label">Certificaciones</span></a></li>
+    <li><a href="../../../../es/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../es/#contact"><span class="sidebar__label">Contacto</span></a></li>
+    <li><a href="../../../../es/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Cambiar tema</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pausar movimiento</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Idioma"><a href="../../../../blog/claude-remote-server/01-decisao-de-rede/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/claude-remote-server/01-decisao-de-rede/" hreflang="en" lang="en">English</a> · <a href="../../../../es/blog/claude-remote-server/01-decisao-de-rede/" hreflang="es" lang="es" aria-current="page">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Laboratorio de acceso remoto</a> / capítulo 1
+    </p>
+    <h1 class="article__title">Acceso remoto con el terminal en privado</h1>
+    <p class="article__subtitle">Las decisiones de red de un laboratorio con WireGuard, SSH y tmux.</p>
+    <p class="article__meta">2 min de lectura · Parte 1 de 1</p>
+    <div class="article__body">
+<p>Tenía un portátil sin usar y quería continuar un trabajo cuando estuviera lejos del escritorio. Lo utilicé para estudiar una pregunta de redes: ¿cómo llegar al equipo manteniendo el terminal fuera de Internet pública?</p>
+<h2 id="una-vpn-cambia-el-limite-de-acceso">Una VPN cambia el límite de acceso</h2>
+<p>Comparé usar un VPS, redirigir un puerto SSH y reutilizar el equipo que ya tenía. En el diseño que documenté, WireGuard termina en el router. Tras conectarse a la VPN, el dispositivo autorizado puede llegar al portátil que ejecuta SSH.</p>
+<p>Separar las capas ayuda a diagnosticar problemas. La VPN proporciona la ruta de red, SSH autentica la sesión y tmux mantiene abierto el trabajo cuando el móvil pierde la conexión. Ese alcance termina al apagar o reiniciar el equipo.</p>
+<h2 id="que-quedo-del-laboratorio">Qué quedó del laboratorio</h2>
+<p>El repositorio contiene la topología, ejemplos de configuración y scripts para preparar el equipo e iniciar sesiones. El trabajo quedó como laboratorio documentado, pendiente de una validación integral de despliegue. El requisito era llegar al equipo necesario y mantener el resto de la LAN fuera del alcance.</p>
+<p>Me quedé con una idea para otros proyectos: identificar primero el servicio al que hace falta llegar y después decidir cuánto acceso debe dar la red.</p>
+    </div>
+    <nav class="article-nav" aria-label="Capítulos de la serie"><a class="article-nav__link" href="../">Volver a la serie</a></nav>
+  </article>
+</main>
+<script src="../../../../es/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

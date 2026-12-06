@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From conversation to report — Runavolt Ticketing Platform</title>
+<meta name="description" content="Archiving the source comes before drafting.">
+<meta property="og:title" content="From conversation to report — Runavolt Ticketing Platform">
+<meta property="og:description" content="Archiving the source comes before drafting.">
+<link rel="canonical" href="https://leodah20.github.io/en/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar__brand" href="../../../../en/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../en/#projects"><span class="sidebar__label">Projects</span></a></li>
+    <li><a href="../../../../en/#experience"><span class="sidebar__label">Résumé</span></a></li>
+    <li><a href="../../../../en/#skills"><span class="sidebar__label">Technologies</span></a></li>
+    <li><a href="../../../../en/#certifications" class="nav-detail"><span class="sidebar__label">Certifications</span></a></li>
+    <li><a href="../../../../en/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../en/#contact"><span class="sidebar__label">Contact</span></a></li>
+    <li><a href="../../../../en/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Change theme</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Language"><a href="../../../../blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../../../es/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/" hreflang="es" lang="es">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Runavolt Ticketing Platform</a> / chapter 1
+    </p>
+    <h1 class="article__title">From conversation to report</h1>
+    <p class="article__subtitle">Archiving the source comes before drafting.</p>
+    <p class="article__meta">2 min read · Part 1 of 2</p>
+    <div class="article__body">
+<p>Every month I repeated the same job: exporting a conversation, gathering photos and captions, and working out which service request each update belonged to. That routine gave me the idea for the Runavolt ticketing platform.</p>
+<h2 id="preserve-the-source-before-analysis">Preserve the source before analysis</h2>
+<p>The collector archives the source before sending text for analysis. Messages, media and context each serve a different purpose. Once a record is linked to a ticket, I can go back to the original submission and check where each piece of information came from.</p>
+<p>Local AI helps interpret text. A photo records what was photographed, and a test records what was measured. The team still decides whether the work is complete. An update can add context while the ticket remains pending.</p>
+<h2 id="the-queue-is-part-of-the-product">The queue is part of the product</h2>
+<p>If the computer restarts mid-task, the collector needs to know what it processed, what remains pending and which confirmations already exist. Persisting that state in SQLite lets it resume after a restart. It also helps distinguish temporary unavailability from missing information.</p>
+<p>This part of the product delivers an auditable history for preparing the report. Someone who understands the service request still reviews the document. The <a href="https://leodah20.github.io/runavolt-blog-publico/en/demonstracao/" target="_blank" rel="noopener noreferrer">demo</a> shows the workflow with fictional data.</p>
+    </div>
+    <nav class="article-nav" aria-label="Chapters in this series"><a class="article-nav__link" href="../">Back to series</a><a class="article-nav__link article-nav__link--next" href="../02-evidencias-e-operacao/">Evidence, permissions and operations &rarr;</a></nav>
+  </article>
+</main>
+<script src="../../../../en/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  const translate = label => typeof PORTFOLIO_UI !== 'undefined' ? PORTFOLIO_UI[label] ?? label : label;
+
 
 
   /* ---------- sidebar active-section tracking ---------- */
@@ -58,7 +60,7 @@
         if (i > 0) {
           const arrow = document.createElement("span");
           arrow.className = "entry__roles-arrow";
-          arrow.textContent = " · antes: ";
+          arrow.textContent = translate(" · antes: ");
           title.appendChild(arrow);
         }
         const roleSpan = document.createElement("span");
@@ -68,7 +70,7 @@
         if (r.current) {
           const badge = document.createElement("span");
           badge.className = "badge";
-          badge.textContent = "atual";
+          badge.textContent = translate("atual");
           roleSpan.appendChild(badge);
         }
       });
@@ -84,7 +86,7 @@
       if (job.current) {
         const badge = document.createElement("span");
         badge.className = "badge";
-        badge.textContent = "atual";
+        badge.textContent = translate("atual");
         title.appendChild(badge);
       }
       entry.appendChild(title);
@@ -304,7 +306,7 @@
   const centerGroup = makeSvgEl("g", { class: "topology-node is-center" });
   centerGroup.appendChild(makeSvgEl("circle", { cx: TOPOLOGY_CENTER.x, cy: TOPOLOGY_CENTER.y, r: CENTER_R }));
   const centerLabel = makeSvgEl("text", { x: TOPOLOGY_CENTER.x, y: TOPOLOGY_CENTER.y + 4 });
-  centerLabel.textContent = "você";
+  centerLabel.textContent = translate("você");
   centerGroup.appendChild(centerLabel);
   topologySvg.appendChild(centerGroup);
 
@@ -432,10 +434,10 @@
     ghSummary.innerHTML = "";
     const ownRepos = repos.filter((r) => !r.fork);
     const stats = [
-      { value: user.public_repos, label: "repos publicos" },
-      { value: ownRepos.reduce((sum, r) => sum + r.stargazers_count, 0), label: "stars recebidas" },
-      { value: user.followers, label: "seguidores" },
-      { value: new Date(user.created_at).getFullYear(), label: "no github desde" }
+      { value: user.public_repos, label: translate("repos publicos") },
+      { value: ownRepos.reduce((sum, r) => sum + r.stargazers_count, 0), label: translate("stars recebidas") },
+      { value: user.followers, label: translate("seguidores") },
+      { value: new Date(user.created_at).getFullYear(), label: translate("no github desde") }
     ];
     stats.forEach((s) => {
       const stat = document.createElement("div");
@@ -492,7 +494,7 @@
     ghActivity.innerHTML = "";
     if (!events.length) {
       const li = document.createElement("li");
-      li.textContent = "sem atividade publica recente";
+      li.textContent = translate("sem atividade publica recente");
       ghActivity.appendChild(li);
       return;
     }
@@ -545,7 +547,7 @@
       ghContributions.innerHTML = "";
       const msg = document.createElement("p");
       msg.className = "gh-status__error";
-      msg.textContent = "nao foi possivel carregar o calendario de contribuicoes agora.";
+      msg.textContent = translate("nao foi possivel carregar o calendario de contribuicoes agora.");
       ghContributions.appendChild(msg);
     }
   }
@@ -592,7 +594,7 @@
       ghSummary.innerHTML = "";
       const msg = document.createElement("p");
       msg.className = "gh-status__error";
-      msg.textContent = "nao foi possivel carregar os dados do GitHub agora (limite de requisicoes ou offline) — tente novamente mais tarde.";
+      msg.textContent = translate("nao foi possivel carregar os dados do GitHub agora (limite de requisicoes ou offline) — tente novamente mais tarde.");
       ghSummary.appendChild(msg);
     }
   }
@@ -622,7 +624,7 @@
     }
     const actions = document.createElement("div");
     actions.className = "host-card__links";
-    for (const [label, href] of [["Ver código", project.link], ["Ver demonstração", project.demo], ["Ler estudo", project.blog]]) {
+    for (const [label, href] of [[translate("Ver código"), project.link], [translate("Ver demonstração"), project.demo], [translate("Ler estudo"), project.blog]]) {
       if (!href) continue;
       const link = document.createElement("a");
       link.className = "host-card__link";

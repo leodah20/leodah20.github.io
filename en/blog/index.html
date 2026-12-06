@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Leonardo Cordeiro</title>
+<meta name="description" content="The engineering decisions, architecture and code behind my projects.">
+<meta property="og:title" content="Blog — Leonardo Cordeiro">
+<meta property="og:description" content="The engineering decisions, architecture and code behind my projects.">
+<link rel="canonical" href="https://leodah20.github.io/en/blog/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar__brand" href="../../en/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../en/#projects"><span class="sidebar__label">Projects</span></a></li>
+    <li><a href="../../en/#experience"><span class="sidebar__label">Résumé</span></a></li>
+    <li><a href="../../en/#skills"><span class="sidebar__label">Technologies</span></a></li>
+    <li><a href="../../en/#certifications" class="nav-detail"><span class="sidebar__label">Certifications</span></a></li>
+    <li><a href="../../en/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../en/#contact"><span class="sidebar__label">Contact</span></a></li>
+    <li><a href="../../en/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Change theme</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Language"><a href="../../blog/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../en/blog/" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../es/blog/" hreflang="es" lang="es">Español</a></nav>
+
+  <section class="window is-revealed" id="blog-index">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">blog/ — series</span>
+    </div>
+    <div class="window__body">
+      <h1 class="series__title">Study blog</h1>
+      <p class="series__summary blog-index__intro">Short series about decisions I made in my projects, from code to infrastructure.</p>
+      <div class="hosts-grid" id="blogSeriesGrid">
+<article class="host-card series-card host-card--featured">
+        <div class="host-card__head">
+          <h2 class="host-card__name">Runavolt Ticketing Platform</h2>
+          <span class="host-card__status">Completed series · 2 chapters</span>
+        </div>
+        <p class="host-card__desc">How I built a platform that connects tickets, evidence and monthly review.</p>
+        <div class="host-card__links">
+          <a class="host-card__link" href="whatsapp-report-assistant/">Read series</a>
+        </div>
+      </article>
+<article class="host-card series-card">
+        <div class="host-card__head">
+          <h2 class="host-card__name">Remote access lab</h2>
+          <span class="host-card__status">Completed series · 1 chapter</span>
+        </div>
+        <p class="host-card__desc">How I used a spare laptop, a VPN and persistent sessions to study remote development.</p>
+        <div class="host-card__links">
+          <a class="host-card__link" href="claude-remote-server/">Read series</a>
+        </div>
+      </article>
+<article class="host-card series-card">
+        <div class="host-card__head">
+          <h2 class="host-card__name">Pokémon Trainer Companion</h2>
+          <span class="host-card__status">Completed series · 1 chapter</span>
+        </div>
+        <p class="host-card__desc">An Android overlay study covering authorized capture, OCR and backend context.</p>
+        <div class="host-card__links">
+          <a class="host-card__link" href="pokemon-trainer-companion/">Read series</a>
+        </div>
+      </article>
+<article class="host-card series-card">
+        <div class="host-card__head">
+          <h2 class="host-card__name">Inside this portfolio</h2>
+          <span class="host-card__status">Completed series · 1 chapter</span>
+        </div>
+        <p class="host-card__desc">The terminal, the galaxy and the engineering behind this static site.</p>
+        <div class="host-card__links">
+          <a class="host-card__link" href="portfolio-noc-dashboard/">Read series</a>
+        </div>
+      </article>
+<article class="host-card series-card">
+        <div class="host-card__head">
+          <h2 class="host-card__name">VZBet</h2>
+          <span class="host-card__status">Completed series · 1 chapter</span>
+        </div>
+        <p class="host-card__desc">Modeling and scoring an amateur football prediction pool, without payments in the app.</p>
+        <div class="host-card__links">
+          <a class="host-card__link" href="vzbet/">Read series</a>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../../en/content.js"></script>
+<script src="../../js/shell.js"></script>
+</body>
+</html>

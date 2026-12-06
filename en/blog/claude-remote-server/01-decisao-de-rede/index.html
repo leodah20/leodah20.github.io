@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remote access with a private terminal — Remote access lab</title>
+<meta name="description" content="The network choices behind a lab with WireGuard, SSH and tmux.">
+<meta property="og:title" content="Remote access with a private terminal — Remote access lab">
+<meta property="og:description" content="The network choices behind a lab with WireGuard, SSH and tmux.">
+<link rel="canonical" href="https://leodah20.github.io/en/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/claude-remote-server/01-decisao-de-rede/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar__brand" href="../../../../en/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../en/#projects"><span class="sidebar__label">Projects</span></a></li>
+    <li><a href="../../../../en/#experience"><span class="sidebar__label">Résumé</span></a></li>
+    <li><a href="../../../../en/#skills"><span class="sidebar__label">Technologies</span></a></li>
+    <li><a href="../../../../en/#certifications" class="nav-detail"><span class="sidebar__label">Certifications</span></a></li>
+    <li><a href="../../../../en/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../en/#contact"><span class="sidebar__label">Contact</span></a></li>
+    <li><a href="../../../../en/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Change theme</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Language"><a href="../../../../blog/claude-remote-server/01-decisao-de-rede/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/claude-remote-server/01-decisao-de-rede/" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../../../es/blog/claude-remote-server/01-decisao-de-rede/" hreflang="es" lang="es">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Remote access lab</a> / chapter 1
+    </p>
+    <h1 class="article__title">Remote access with a private terminal</h1>
+    <p class="article__subtitle">The network choices behind a lab with WireGuard, SSH and tmux.</p>
+    <p class="article__meta">2 min read · Part 1 of 1</p>
+    <div class="article__body">
+<p>I had a spare laptop and wanted to continue work away from my desk. It gave me a networking question to study: how could I reach the machine while keeping the terminal off the public internet?</p>
+<h2 id="a-vpn-changes-the-access-boundary">A VPN changes the access boundary</h2>
+<p>I compared using a VPS, forwarding an SSH port and reusing the equipment I already had. In the design I documented, WireGuard terminates on the router. Once connected to the VPN, the authorized device can reach the laptop running SSH.</p>
+<p>The layers make troubleshooting easier. The VPN provides the network path. SSH authenticates the session. tmux keeps the work open when the phone loses its connection. Its scope ends when the host shuts down or restarts.</p>
+<h2 id="what-came-out-of-the-lab">What came out of the lab</h2>
+<p>The repository has the topology, configuration examples and scripts for preparing the machine and starting sessions. The work was documented as a lab, with full deployment validation still outstanding. The access requirement was to reach the specific host while keeping the rest of the LAN outside that scope.</p>
+<p>I took one lesson into later projects: identify the service you need to reach before deciding how much of the network to make accessible.</p>
+    </div>
+    <nav class="article-nav" aria-label="Chapters in this series"><a class="article-nav__link" href="../">Back to series</a></nav>
+  </article>
+</main>
+<script src="../../../../en/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

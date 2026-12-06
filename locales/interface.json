@@ -1,0 +1,97 @@
+[
+  [
+    " · antes: ",
+    " · previously: ",
+    " · antes: "
+  ],
+  [
+    "atual",
+    "current",
+    "actual"
+  ],
+  [
+    "você",
+    "you",
+    "tú"
+  ],
+  [
+    "Ver código",
+    "View source",
+    "Ver código"
+  ],
+  [
+    "Ver demonstração",
+    "View demo (Portuguese)",
+    "Ver demostración (portugués)"
+  ],
+  [
+    "Ler estudo",
+    "Read study (Portuguese)",
+    "Leer estudio (portugués)"
+  ],
+  [
+    "Claro",
+    "Light",
+    "Claro"
+  ],
+  [
+    "Escuro",
+    "Dark",
+    "Oscuro"
+  ],
+  [
+    "Tema claro, mudar para escuro",
+    "Light theme, switch to dark",
+    "Tema claro, cambiar a oscuro"
+  ],
+  [
+    "Tema escuro, mudar para claro",
+    "Dark theme, switch to light",
+    "Tema oscuro, cambiar a claro"
+  ],
+  [
+    "Retomar movimento",
+    "Resume motion",
+    "Reanudar movimiento"
+  ],
+  [
+    "Pausar movimento",
+    "Pause motion",
+    "Pausar movimiento"
+  ],
+  [
+    "repos publicos",
+    "public repositories",
+    "repositorios públicos"
+  ],
+  [
+    "stars recebidas",
+    "stars received",
+    "estrellas recibidas"
+  ],
+  [
+    "seguidores",
+    "followers",
+    "seguidores"
+  ],
+  [
+    "no github desde",
+    "on GitHub since",
+    "en GitHub desde"
+  ],
+  [
+    "sem atividade publica recente",
+    "No recent public activity",
+    "Sin actividad pública reciente"
+  ],
+  [
+    "nao foi possivel carregar o calendario de contribuicoes agora.",
+    "The contribution calendar is unavailable.",
+    "El calendario de contribuciones no está disponible."
+  ],
+  [
+    "nao foi possivel carregar os dados do GitHub agora (limite de requisicoes ou offline) — tente novamente mais tarde.",
+    "GitHub data is currently unavailable. Try again later.",
+    "Los datos de GitHub no están disponibles. Inténtalo más tarde."
+  ]
+]

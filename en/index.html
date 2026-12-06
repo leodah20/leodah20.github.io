@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Cordeiro Sutil | Portfolio</title>
+<meta name="description" content="Leonardo Cordeiro Sutil, software developer and network analyst. Projects, résumé and technical notes.">
+<meta name="theme-color" content="#070513">
+<meta property="og:title" content="Leonardo Cordeiro Sutil | Portfolio">
+<meta property="og:description" content="Software development, networking and infrastructure. Projects, résumé and technical notes.">
+<link rel="canonical" href="https://leodah20.github.io/en/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/orbital.css?v=2.4b">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/">
+</head>
+<body class="portfolio-body">
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar__brand" href="#whoami"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="#projects" data-section="projects" class="nav-primary"><span class="sidebar__label">Projects</span></a></li>
+    <li><a href="#experience" data-section="experience"><span class="sidebar__label">Résumé</span></a></li>
+    <li><a href="#skills" data-section="skills"><span class="sidebar__label">Technologies</span></a></li>
+    <li><a href="#certifications" data-section="certifications" class="nav-detail"><span class="sidebar__label">Certifications</span></a></li>
+    <li><a href="#github-status" data-section="github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="#contact" data-section="contact"><span class="sidebar__label">Contact</span></a></li>
+    <li><a href="blog/"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Change theme</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <section class="window profile-hero" id="whoami" aria-labelledby="portfolio-title">
+    <div class="window__chrome" aria-hidden="true">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">bash — 80x24</span>
+    </div>
+    <div class="window__body hero">
+      <!-- languages:start --><nav class="portfolio-languages" aria-label="Language"><a lang="pt-BR" hreflang="pt-BR" href="../">Português</a> · <a lang="en" hreflang="en" href="../en/" aria-current="page">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a></nav><!-- languages:end -->
+      <p class="line terminal-command" aria-hidden="true"><span class="prompt">leonardo</span>:<span class="path">~</span>$ whoami<span class="caret" aria-hidden="true"></span></p>
+      <h1 id="portfolio-title">Leonardo Cordeiro Sutil</h1>
+      <p class="profile-role">Full-stack developer and network analyst</p>
+      <p class="profile-intro">I build software for technical operations. At Runavolt, I provide technology services and develop in-house products. At Build Engenharia, I work with networking, servers and monitoring. I document the architecture and technical decisions and organize delivery into stages with acceptance criteria.</p>
+      <div class="profile-actions"><a class="action action--primary" href="#projects">View projects</a><a class="action" href="#experience">View résumé</a></div>
+    </div>
+  </section>
+
+  <section class="window" id="projects" aria-labelledby="projects-title">
+    <div class="window__chrome" aria-hidden="true">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">projects/</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <article class="project-feature">
+        <div class="project-feature__copy">
+          <p class="project-state project-state--active">In-house product · In local use and development</p>
+          <h3>Runavolt <span>Maintenance Operations Platform</span></h3>
+          <p>The Ticket Center brings together maintenance tickets, their history, pending work and evidence. The team tracks open work in the browser or Android app and can check the source of each update.</p>
+          <p>During monthly review, the team checks source records, exports context as TXT, or packages it with selected attachments in a ZIP to prepare the draft report. Ollama helps extract context and suggest text, with human review.</p>
+          <p>I built the workflow from intake to review, documented the architecture and configured tests in GitHub Actions. I validated Windows deployment checks and rollback in a lab.</p>
+          <p class="project-feature__stack">Node.js · SQLite · Python · Ollama · Web and Android</p>
+          <div class="profile-actions"><a class="action action--primary" href="https://leodah20.github.io/runavolt-blog-publico/en/demonstracao/">View demo (Portuguese)</a><a class="action" href="blog/whatsapp-report-assistant/">Read project notes (Portuguese)</a></div>
+        </div>
+        <a class="project-feature__visual" href="https://leodah20.github.io/runavolt-blog-publico/en/demonstracao/" aria-label="View the maintenance platform demo">
+          <img src="runavolt-fila.png" width="1366" height="768" alt="Maintenance platform showing queues, ticket details and synthetic evidence" loading="lazy" decoding="async">
+        </a>
+      </article>
+      <h3 class="project-archive-title">Completed projects and studies</h3>
+      <p class="project-archive-intro">Academic work, prototypes and experiments with documented results.</p>
+      <div id="hostsGrid" class="hosts-grid"></div>
+    </div>
+  </section>
+
+  <section class="window" id="experience">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">experience.md</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title">Experience</h2>
+      <div id="experienceList"></div>
+    </div>
+  </section>
+
+  <section class="window" id="education">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">education.md</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title">Education</h2>
+      <div id="educationList"></div>
+    </div>
+  </section>
+
+  <section class="window" id="skills">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">skills/ — topology</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title">Technologies</h2>
+      <div class="topology">
+        <div class="topology__diagram">
+          <svg id="topologySvg" viewBox="0 0 460 460" role="img" aria-label="Skills category diagram"></svg>
+        </div>
+        <div class="topology__detail" id="topologyDetail">
+          <p class="topology__hint">Select a node to see the skills in that category</p>
+        </div>
+        <ul class="topology__fallback" id="topologyFallback"></ul>
+      </div>
+      <p class="line skills-chart__label-line"><span class="prompt">guest@leodah20</span>:<span class="path">~</span>$ wc -l skills/*</p>
+      <div class="skills-chart" id="skillsChart" aria-label="Skills by category"></div>
+    </div>
+  </section>
+
+  <section class="window" id="certifications">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">certifications/ — led wall</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title">Certifications</h2>
+      <div class="led-wall">
+        <div class="led-wall__featured" id="certsFeatured"></div>
+        <div class="led-wall__regular" id="certsRegular"></div>
+      </div>
+      <p class="line cert-timeline__label-line"><span class="prompt">guest@leodah20</span>:<span class="path">~</span>$ log certifications/ --timeline</p>
+      <div class="cert-timeline" id="certTimeline" aria-label="Certification timeline"></div>
+    </div>
+  </section>
+
+  <section class="window" id="github-status">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">github.com/leodah20 — live status</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title">GitHub activity</h2>
+      <div id="ghSummary" class="gh-summary">
+        <p class="gh-status__hint">Loading live GitHub data…</p>
+      </div>
+
+      <p class="line gh-section-label"><span class="prompt">guest@leodah20</span>:<span class="path">~</span>$ curl api.github.com/users/leodah20/repos</p>
+      <div id="ghLanguages" class="gh-lang-chart"></div>
+
+      <p class="line gh-section-label"><span class="prompt">guest@leodah20</span>:<span class="path">~</span>$ tail -f api.github.com/users/leodah20/events</p>
+      <ul id="ghActivity" class="gh-activity"></ul>
+
+      <p class="line gh-section-label"><span class="prompt">guest@leodah20</span>:<span class="path">~</span>$ cal --contributions</p>
+      <div id="ghContributions" class="gh-contributions">
+        <p class="gh-status__hint">Loading contribution calendar…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="contact">
+    <div class="window__chrome">
+      <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+      <span class="window__title">contact.txt</span>
+    </div>
+    <div class="window__body">
+      <h2 class="section-title">Contact</h2>
+      <ul class="contact-list" id="contactList"></ul>
+    </div>
+  </section>
+
+</main>
+
+<script src="content.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

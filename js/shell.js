@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  const translate = label => typeof PORTFOLIO_UI !== 'undefined' ? PORTFOLIO_UI[label] ?? label : label;
+
   const root = document.documentElement;
   const theme = document.getElementById("themeToggle");
   const motion = document.getElementById("motionToggle");
@@ -12,8 +14,8 @@
       const light = value === "light";
       root.dataset.theme = light ? "light" : "dark";
       theme.querySelector(".t-icon-swap").dataset.state = light ? "b" : "a";
-      theme.querySelector("[data-theme-label]").textContent = light ? "Claro" : "Escuro";
-      theme.setAttribute("aria-label", light ? "Tema claro, mudar para escuro" : "Tema escuro, mudar para claro");
+      theme.querySelector("[data-theme-label]").textContent = light ? translate("Claro") : translate("Escuro");
+      theme.setAttribute("aria-label", light ? translate("Tema claro, mudar para escuro") : translate("Tema escuro, mudar para claro"));
     };
     apply(read("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
     theme.addEventListener("click", () => {
@@ -29,7 +31,7 @@
       root.dataset.motion = paused ? "paused" : "playing";
       motion.hidden = reduced.matches;
       motion.setAttribute("aria-pressed", String(paused));
-      motion.textContent = paused ? "Retomar movimento" : "Pausar movimento";
+      motion.textContent = paused ? translate("Retomar movimento") : translate("Pausar movimento");
     };
     motion.addEventListener("click", () => {
       store("portfolio-motion", root.dataset.motion === "paused" ? "playing" : "paused");

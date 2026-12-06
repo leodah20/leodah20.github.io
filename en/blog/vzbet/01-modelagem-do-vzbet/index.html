@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The scoring rule comes before the interface — VZBet</title>
+<meta name="description" content="What the database needs to know and how to avoid awarding points twice.">
+<meta property="og:title" content="The scoring rule comes before the interface — VZBet">
+<meta property="og:description" content="What the database needs to know and how to avoid awarding points twice.">
+<link rel="canonical" href="https://leodah20.github.io/en/blog/vzbet/01-modelagem-do-vzbet/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/vzbet/01-modelagem-do-vzbet/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/vzbet/01-modelagem-do-vzbet/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/vzbet/01-modelagem-do-vzbet/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar__brand" href="../../../../en/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../en/#projects"><span class="sidebar__label">Projects</span></a></li>
+    <li><a href="../../../../en/#experience"><span class="sidebar__label">Résumé</span></a></li>
+    <li><a href="../../../../en/#skills"><span class="sidebar__label">Technologies</span></a></li>
+    <li><a href="../../../../en/#certifications" class="nav-detail"><span class="sidebar__label">Certifications</span></a></li>
+    <li><a href="../../../../en/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../en/#contact"><span class="sidebar__label">Contact</span></a></li>
+    <li><a href="../../../../en/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Change theme</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Language"><a href="../../../../blog/vzbet/01-modelagem-do-vzbet/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/vzbet/01-modelagem-do-vzbet/" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../../../es/blog/vzbet/01-modelagem-do-vzbet/" hreflang="es" lang="es">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">VZBet</a> / chapter 1
+    </p>
+    <h1 class="article__title">The scoring rule comes before the interface</h1>
+    <p class="article__subtitle">What the database needs to know and how to avoid awarding points twice.</p>
+    <p class="article__meta">2 min read · Part 1 of 1</p>
+    <div class="article__body">
+<p>In an amateur football prediction pool, the debate usually comes after the match: who submitted on time, who predicted the result and how the standings changed. I wanted to model those rules without money, wallets or payments.</p>
+<h2 id="the-rules-live-outside-the-interface">The rules live outside the interface</h2>
+<p>The database represents competitions, matches, participants and predictions. A result can only score predictions for that match, and kickoff time defines when submissions close.</p>
+<p>I isolated the score comparison in a function that takes a prediction and the result. I can test exact matches, misses and combinations independently of the frontend and database. The model treats single and multiple predictions differently.</p>
+<h2 id="the-standings-must-update-as-a-unit">The standings must update as a unit</h2>
+<p>When a match is finalized, its result and points must remain consistent. The use case calculates points and records completion atomically, so a failure cannot leave the standings half-updated. Retrying the operation must not award points for the same match twice.</p>
+<p>The documented study covers domain modeling with NestJS, Prisma, PostgreSQL and a React frontend. It remains a software study without a wagering operation or a hosted service.</p>
+    </div>
+    <nav class="article-nav" aria-label="Chapters in this series"><a class="article-nav__link" href="../">Back to series</a></nav>
+  </article>
+</main>
+<script src="../../../../en/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

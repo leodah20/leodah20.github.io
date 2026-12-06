@@ -613,3 +613,14 @@ main{
   }
   .bg-grid, .bg-aurora, .bg-stars, .topology__diagram svg, .window{ animation: none !important; }
 }
+
+.portfolio-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0 0.75rem;
+}
+.portfolio-languages [aria-current="page"] {
+  color: inherit;
+  font-weight: 700;
+}

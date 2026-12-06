@@ -1,0 +1,622 @@
+[
+  [
+    "Portfólio",
+    "Portfolio",
+    "Portafolio"
+  ],
+  [
+    "Portfólio de Leonardo Cordeiro Sutil, desenvolvedor e analista de redes. Projetos, currículo e notas técnicas.",
+    "Leonardo Cordeiro Sutil, software developer and network analyst. Projects, résumé and technical notes.",
+    "Leonardo Cordeiro Sutil, desarrollador y analista de redes. Proyectos, currículo y notas técnicas."
+  ],
+  [
+    "Desenvolvimento de software, redes e infraestrutura. Projetos, currículo e notas técnicas.",
+    "Software development, networking and infrastructure. Projects, résumé and technical notes.",
+    "Desarrollo de software, redes e infraestructura. Proyectos, currículo y notas técnicas."
+  ],
+  [
+    "Pular para o conteúdo",
+    "Skip to content",
+    "Saltar al contenido"
+  ],
+  [
+    "Navegação principal",
+    "Main navigation",
+    "Navegación principal"
+  ],
+  [
+    "Projetos",
+    "Projects",
+    "Proyectos"
+  ],
+  [
+    "Currículo",
+    "Résumé",
+    "Currículo"
+  ],
+  [
+    "Tecnologias",
+    "Technologies",
+    "Tecnologías"
+  ],
+  [
+    "Certificações",
+    "Certifications",
+    "Certificaciones"
+  ],
+  [
+    "Contato",
+    "Contact",
+    "Contacto"
+  ],
+  [
+    "Alterar tema",
+    "Change theme",
+    "Cambiar tema"
+  ],
+  [
+    "Pausar movimento",
+    "Pause motion",
+    "Pausar movimiento"
+  ],
+  [
+    "Desenvolvedor e analista de redes",
+    "Software developer and network analyst",
+    "Desarrollador y analista de redes"
+  ],
+  [
+    "Trabalho com redes e infraestrutura e desenvolvo software para organizar rotinas técnicas, de atendimentos a relatórios.",
+    "I work in networking and infrastructure and write software for technical operations, from service requests to reports.",
+    "Trabajo en redes e infraestructura y desarrollo software para operaciones técnicas, desde solicitudes de servicio hasta informes."
+  ],
+  [
+    "Ver projetos",
+    "View projects",
+    "Ver proyectos"
+  ],
+  [
+    "Ver currículo",
+    "View résumé",
+    "Ver currículo"
+  ],
+  [
+    "Em desenvolvimento",
+    "In development",
+    "En desarrollo"
+  ],
+  [
+    "Central de Chamados",
+    "Maintenance Operations Platform",
+    "Plataforma de Gestión de Incidencias"
+  ],
+  [
+    "Desenvolvi uma central de manutenção que reúne registros do WhatsApp, e-mails e evidências no mesmo chamado. A equipe acompanha pendências e revisa as fontes antes do relatório mensal.",
+    "I built a maintenance platform that brings WhatsApp records, email and supporting evidence into a single ticket. The team tracks open issues and reviews the original records before preparing the monthly report.",
+    "Desarrollé una plataforma de mantenimiento que reúne registros de WhatsApp, correos y evidencias en un mismo ticket. El equipo sigue los pendientes y revisa las fuentes antes del informe mensual."
+  ],
+  [
+    "A Central está em uso local. Em laboratório, validei verificações de implantação e retorno à versão anterior no Windows. O GitHub Actions executa testes de regressão.",
+    "The platform runs locally. I tested deployment checks and rollback on Windows in a lab. GitHub Actions runs regression tests.",
+    "La plataforma funciona en una instalación local. Validé en laboratorio las comprobaciones de despliegue y la reversión en Windows. GitHub Actions ejecuta pruebas de regresión."
+  ],
+  [
+    "Web e Android",
+    "Web and Android",
+    "Web y Android"
+  ],
+  [
+    "Ver demonstração",
+    "View demo (Portuguese)",
+    "Ver demostración (portugués)"
+  ],
+  [
+    "Ler bastidores",
+    "Read project notes (Portuguese)",
+    "Leer notas del proyecto (portugués)"
+  ],
+  [
+    "Ver a demonstração da Central de Chamados",
+    "View the maintenance platform demo",
+    "Ver la demostración de la plataforma de mantenimiento"
+  ],
+  [
+    "Interface da Central de Chamados com filas, detalhes e evidências de atendimentos fictícios",
+    "Maintenance platform showing queues, ticket details and synthetic evidence",
+    "Interfaz con colas, detalles de tickets y evidencias ficticias"
+  ],
+  [
+    "Projetos e estudos concluídos",
+    "Completed projects and studies",
+    "Proyectos y estudios terminados"
+  ],
+  [
+    "Trabalhos acadêmicos, protótipos e experimentos com os resultados que documentei em cada um.",
+    "Academic work, prototypes and experiments with documented results.",
+    "Trabajos académicos, prototipos y experimentos con resultados documentados."
+  ],
+  [
+    "Experiência",
+    "Experience",
+    "Experiencia"
+  ],
+  [
+    "Formação",
+    "Education",
+    "Formación"
+  ],
+  [
+    "Diagrama de categorias de skills",
+    "Skills category diagram",
+    "Diagrama de categorías de habilidades"
+  ],
+  [
+    "clique num nó para ver as skills daquela categoria",
+    "Select a node to see the skills in that category",
+    "Selecciona un nodo para ver las habilidades de la categoría"
+  ],
+  [
+    "Distribuição de skills por categoria",
+    "Skills by category",
+    "Habilidades por categoría"
+  ],
+  [
+    "Linha do tempo de certificações",
+    "Certification timeline",
+    "Cronología de certificaciones"
+  ],
+  [
+    "Atividade no GitHub",
+    "GitHub activity",
+    "Actividad en GitHub"
+  ],
+  [
+    "carregando dados ao vivo do GitHub...",
+    "Loading live GitHub data…",
+    "Cargando datos de GitHub…"
+  ],
+  [
+    "carregando calendário de contribuições...",
+    "Loading contribution calendar…",
+    "Cargando calendario de contribuciones…"
+  ],
+  [
+    "Desenvolvedor full-stack e analista de redes",
+    "Full-stack developer and network analyst",
+    "Desarrollador full-stack y analista de redes"
+  ],
+  [
+    "Desenvolvo software para operações técnicas. Na Runavolt, presto serviços de tecnologia e desenvolvo produtos próprios. Na Build Engenharia, atuo com redes, servidores e monitoramento. No desenvolvimento, documento a arquitetura e as decisões e organizo cada entrega em etapas com critérios de aceite.",
+    "I build software for technical operations. At Runavolt, I provide technology services and develop in-house products. At Build Engenharia, I work with networking, servers and monitoring. I document the architecture and technical decisions and organize delivery into stages with acceptance criteria.",
+    "Desarrollo software para operaciones técnicas. En Runavolt presto servicios de tecnología y desarrollo productos propios. En Build Engenharia trabajo con redes, servidores y monitoreo. Documento la arquitectura y las decisiones técnicas y organizo cada entrega en etapas con criterios de aceptación."
+  ],
+  [
+    "Produto próprio · Em uso local e em desenvolvimento",
+    "In-house product · In local use and development",
+    "Producto propio · En uso local y en desarrollo"
+  ],
+  [
+    "A Central de Chamados reúne atendimentos de manutenção, histórico, pendências e evidências. A equipe acompanha o que está em aberto pelo navegador ou pelo aplicativo Android e consulta a origem de cada atualização.",
+    "The Ticket Center brings together maintenance tickets, their history, pending work and evidence. The team tracks open work in the browser or Android app and can check the source of each update.",
+    "La Central de Incidencias reúne solicitudes de mantenimiento, historial, tareas pendientes y evidencias. El equipo sigue el trabajo abierto desde el navegador o la aplicación de Android y puede consultar el origen de cada actualización."
+  ],
+  [
+    "No fechamento mensal, a equipe revisa as fontes, exporta o contexto em TXT ou reúne o contexto e os anexos selecionados em ZIP para preparar a minuta. O Ollama auxilia na extração de contexto e nas sugestões de texto, com revisão humana.",
+    "During monthly review, the team checks source records, exports context as TXT, or packages it with selected attachments in a ZIP to prepare the draft report. Ollama helps extract context and suggest text, with human review.",
+    "Durante el cierre mensual, el equipo revisa las fuentes, exporta el contexto en TXT o lo reúne con los adjuntos seleccionados en un ZIP para preparar el borrador. Ollama ayuda a extraer contexto y sugerir texto con revisión humana."
+  ],
+  [
+    "Desenvolvi o fluxo da entrada à revisão, documentei a arquitetura e configurei testes no GitHub Actions. Validei em laboratório as verificações de implantação e de retorno de versão no Windows.",
+    "I built the workflow from intake to review, documented the architecture and configured tests in GitHub Actions. I validated Windows deployment checks and rollback in a lab.",
+    "Desarrollé el flujo desde la captura hasta la revisión, documenté la arquitectura y configuré pruebas en GitHub Actions. Validé en laboratorio las comprobaciones de despliegue y reversión en Windows."
+  ],
+  [
+    "Node.js · SQLite · Python · Ollama · Web e Android",
+    "Node.js · SQLite · Python · Ollama · Web and Android",
+    "Node.js · SQLite · Python · Ollama · Web y Android"
+  ],
+  [
+    "Analista de Redes Jr.",
+    "Junior Network Analyst",
+    "Analista de Redes Jr."
+  ],
+  [
+    "Estagiário em Infraestrutura de TI e Automação Predial",
+    "IT Infrastructure and Building Automation Intern",
+    "Practicante de Infraestructura TI y Automatización de Edificios"
+  ],
+  [
+    "Atuação em infraestrutura de TI, redes corporativas e automação predial.",
+    "IT infrastructure, corporate networking and building automation.",
+    "Infraestructura de TI, redes corporativas y automatización de edificios."
+  ],
+  [
+    "Servidores: montagem de hardware, instalação e configuração de Windows Server e Ubuntu Server; DHCP, DNS e servidor de arquivos; virtualização com VMware ESXi e Hyper-V.",
+    "Servers: hardware assembly, Windows Server and Ubuntu Server setup, DHCP, DNS, file services, and VMware ESXi and Hyper-V virtualization.",
+    "Servidores: montaje, instalación y configuración de Windows Server y Ubuntu Server, DHCP, DNS, archivos y virtualización con VMware ESXi y Hyper-V."
+  ],
+  [
+    "Redes corporativas: switches Cisco e HP, roteadores MikroTik, pfSense e FortiGate; VLANs, regras de firewall, monitoramento via SNMP e Zabbix e diagnóstico de incidentes.",
+    "Corporate networking: Cisco and HP switches, MikroTik routers, pfSense and FortiGate, VLANs, firewall rules, SNMP and Zabbix monitoring and incident troubleshooting.",
+    "Redes corporativas: switches Cisco y HP, routers MikroTik, pfSense y FortiGate, VLAN, reglas de firewall, monitoreo SNMP y Zabbix y diagnóstico de incidentes."
+  ],
+  [
+    "Monitoramento em operação: investiguei saturação de recursos em Linux e verifiquei a retomada do Zabbix.",
+    "In production, I investigated Linux resource saturation and verified Zabbix recovery.",
+    "En producción, investigué la saturación de recursos en Linux y verifiqué la recuperación de Zabbix."
+  ],
+  [
+    "Automação predial e segurança: CFTV, controle de acesso e controladores lógicos programáveis (CLPs).",
+    "Building automation and physical security: CCTV, access control and programmable logic controllers (PLCs).",
+    "Automatización y seguridad: CCTV, control de acceso y controladores lógicos programables (PLC)."
+  ],
+  [
+    "Atendimento ao cliente",
+    "Customer Service Associate",
+    "Atención al cliente"
+  ],
+  [
+    "Atendimento direto ao cliente e operação de caixa em ambiente de alto volume.",
+    "Customer service and cash register operations in a high-volume location.",
+    "Atención al cliente y operación de caja en un local de gran volumen."
+  ],
+  [
+    "Estagiário de engenharia",
+    "Engineering Intern",
+    "Practicante de ingeniería"
+  ],
+  [
+    "Suporte administrativo: relatórios técnicos, controle de contas a pagar e receber e prazos contratuais.",
+    "Administrative support: technical reports, accounts payable and receivable, and contract deadlines.",
+    "Apoyo administrativo: informes técnicos, cuentas por pagar y cobrar y plazos contractuales."
+  ],
+  [
+    "Bolsista de gestão",
+    "Management Fellow",
+    "Becario de gestión"
+  ],
+  [
+    "Suporte a startups em incubação: acompanhamento de indicadores, relatórios técnicos e gerenciais.",
+    "Supported incubated startups with performance tracking and technical and management reports.",
+    "Apoyo a empresas emergentes en incubación con seguimiento de indicadores e informes técnicos y de gestión."
+  ],
+  [
+    "Ciência da Computação",
+    "Computer Science",
+    "Ciencias de la Computación"
+  ],
+  [
+    "redes",
+    "networking",
+    "redes"
+  ],
+  [
+    "servidores_e_virtualizacao",
+    "servers_and_virtualization",
+    "servidores_y_virtualización"
+  ],
+  [
+    "seguranca_e_firewall",
+    "security_and_firewalls",
+    "seguridad_y_firewalls"
+  ],
+  [
+    "equipamentos",
+    "equipment",
+    "equipos"
+  ],
+  [
+    "linguagens_e_dev",
+    "languages_and_development",
+    "lenguajes_y_desarrollo"
+  ],
+  [
+    "idiomas",
+    "languages",
+    "idiomas"
+  ],
+  [
+    "Cabeamento estruturado",
+    "Structured cabling",
+    "Cableado estructurado"
+  ],
+  [
+    "Zabbix (monitoramento)",
+    "Zabbix (monitoring)",
+    "Zabbix (monitoreo)"
+  ],
+  [
+    "Controle de acesso",
+    "Access control",
+    "Control de acceso"
+  ],
+  [
+    "CFTV",
+    "CCTV",
+    "CCTV"
+  ],
+  [
+    "Hardening basico",
+    "Basic hardening",
+    "Endurecimiento básico"
+  ],
+  [
+    "Roteadores MikroTik",
+    "MikroTik routers",
+    "Routers MikroTik"
+  ],
+  [
+    "CLPs (automacao predial)",
+    "PLCs (building automation)",
+    "PLC (automatización de edificios)"
+  ],
+  [
+    "Ingles - C2 Proficient (Cambridge / EF SET 75/100)",
+    "English – C2 proficient (Cambridge / EF SET 75/100)",
+    "Inglés – C2 (Cambridge / EF SET 75/100)"
+  ],
+  [
+    "Chatbot acadêmico",
+    "Academic chatbot",
+    "Chatbot académico"
+  ],
+  [
+    "TCC em equipe · Concluído",
+    "Team capstone · Completed",
+    "Proyecto final en equipo · Terminado"
+  ],
+  [
+    "Desenvolvi o front-end administrativo e a integração com a API para gestão de avisos, calendário e conteúdo acadêmico. A demonstração é estática.",
+    "I built the admin front end and integrated the API for announcements, calendar and academic content. The demo is static.",
+    "Desarrollé la interfaz administrativa e integré la API de avisos, calendario y contenido académico. La demostración es estática."
+  ],
+  [
+    "Protótipo Android · Estudo concluído",
+    "Android prototype · Study completed",
+    "Prototipo Android · Estudio terminado"
+  ],
+  [
+    "Explorei um overlay de leitura de tela no Android usando OCR e um backend para interpretar o resultado. O recorte é a arquitetura do protótipo, não um aplicativo em manutenção.",
+    "I explored an Android screen-reading overlay that used OCR and a backend to interpret the results. The study documents the prototype architecture.",
+    "Exploré una capa de lectura de pantalla en Android con OCR y un backend para interpretar el resultado. El estudio documenta la arquitectura del prototipo."
+  ],
+  [
+    "Modelagem de produto · Estudo concluído",
+    "Product modeling · Study completed",
+    "Modelado de producto · Estudio terminado"
+  ],
+  [
+    "Modelei palpites e pontuação para futebol de várzea. O estudo documenta as regras e como evitar calcular o mesmo resultado mais de uma vez.",
+    "I modeled match predictions and scoring for amateur football. The study documents the rules and how to avoid scoring the same result twice.",
+    "Modelé pronósticos y puntuación para fútbol amateur. El estudio documenta las reglas y cómo evitar puntuar el mismo resultado dos veces."
+  ],
+  [
+    "Projeto acadêmico · Concluído",
+    "Academic project · Completed",
+    "Proyecto académico · Terminado"
+  ],
+  [
+    "Site sobre energia renovável no Brasil, com gráficos comparativos, calculadora de carbono, simulador solar e quiz.",
+    "Site about renewable energy in Brazil, with comparison charts, a carbon calculator, a solar simulator and a quiz.",
+    "Sitio sobre energías renovables en Brasil con gráficos comparativos, calculadora de carbono, simulador solar y cuestionario."
+  ],
+  [
+    "Laboratório de redes · Estudo concluído",
+    "Networking lab · Study completed",
+    "Laboratorio de redes · Estudio terminado"
+  ],
+  [
+    "Montei um laboratório para continuar sessões de desenvolvimento de outro dispositivo e documentei a escolha da VPN e os limites do ambiente.",
+    "I built a lab for resuming development sessions from another device and documented the VPN choice and environment limits.",
+    "Monté un laboratorio para continuar sesiones de desarrollo desde otro dispositivo y documenté la elección de la VPN y los límites del entorno."
+  ],
+  [
+    "Blog de estudos",
+    "Study blog (Portuguese)",
+    "Blog de estudios (portugués)"
+  ],
+  [
+    "jul. 2026 - atual",
+    "Jul 2026–present",
+    "jul. 2026–actualidad"
+  ],
+  [
+    "set. 2025 - jul. 2026",
+    "Sep 2025–Jul 2026",
+    "sept. 2025–jul. 2026"
+  ],
+  [
+    "jun. 2024 - mar. 2025",
+    "Jun 2024–Mar 2025",
+    "jun. 2024–mar. 2025"
+  ],
+  [
+    "dez. 2021 - abr. 2022",
+    "Dec 2021–Apr 2022",
+    "dic. 2021–abr. 2022"
+  ],
+  [
+    "nov. 2020 - nov. 2021",
+    "Nov 2020–Nov 2021",
+    "nov. 2020–nov. 2021"
+  ],
+  [
+    "Desenvolvedor de Software",
+    "Software Developer",
+    "Desarrollador de Software"
+  ],
+  [
+    "Atuação independente",
+    "Independent work",
+    "Actividad independiente"
+  ],
+  [
+    "Presto serviços de tecnologia e desenvolvo produtos próprios para operações técnicas.",
+    "I provide technology services and develop in-house products for technical operations.",
+    "Presto servicios de tecnología y desarrollo productos propios para operaciones técnicas."
+  ],
+  [
+    "Central de Chamados: plataforma de manutenção em uso local, com interface web, Node.js, SQLite e IA local.",
+    "Ticket Center: maintenance platform in local use, with a web interface, Node.js, SQLite and local AI.",
+    "Central de Incidencias: plataforma de mantenimiento en uso local, con interfaz web, Node.js, SQLite e IA local."
+  ],
+  [
+    "Arquitetura e entrega: fluxo de dados, documentação técnica, planejamento por etapas, testes de regressão e CI no GitHub Actions.",
+    "Architecture and delivery: data flow, technical documentation, staged planning, regression testing and CI in GitHub Actions.",
+    "Arquitectura y entrega: flujo de datos, documentación técnica, planificación por etapas, pruebas de regresión y CI en GitHub Actions."
+  ],
+  [
+    "Voluntário",
+    "Volunteer",
+    "Voluntario"
+  ],
+  [
+    "ago. 2019 - jan. 2020",
+    "Aug 2019–Jan 2020",
+    "ago. 2019–ene. 2020"
+  ],
+  [
+    "Apoiei projetos socioambientais com pesquisa de campo, entrevistas, design thinking e planejamento.",
+    "Supported social and environmental projects through field research, interviews, design thinking and planning.",
+    "Apoyé proyectos socioambientales mediante investigación de campo, entrevistas, design thinking y planificación."
+  ],
+  [
+    "Engenharia Elétrica",
+    "Electrical Engineering",
+    "Ingeniería Eléctrica"
+  ],
+  [
+    "2018–2019 (curso incompleto)",
+    "2018–2019 (program not completed)",
+    "2018–2019 (programa sin completar)"
+  ],
+  [
+    "desenvolvimento_full-stack",
+    "full-stack_development",
+    "desarrollo_full-stack"
+  ],
+  [
+    "arquitetura_e_entrega",
+    "architecture_and_delivery",
+    "arquitectura_y_entrega"
+  ],
+  [
+    "automação_e_IA",
+    "automation_and_AI",
+    "automatización_e_IA"
+  ],
+  [
+    "Java (fundamentos)",
+    "Java (fundamentals)",
+    "Java (fundamentos)"
+  ],
+  [
+    "React e TypeScript em projetos",
+    "React and TypeScript in projects",
+    "React y TypeScript en proyectos"
+  ],
+  [
+    "Aplicações web com interface, backend e persistência. Usei Node.js e SQLite na Central, Flask no chatbot acadêmico e React no estudo VZBet.",
+    "Web applications with interfaces, back ends and persistence. I used Node.js and SQLite in the Ticket Center, Flask in the academic chatbot and React in the VZBet study.",
+    "Aplicaciones web con interfaz, backend y persistencia. Usé Node.js y SQLite en la Central, Flask en el chatbot académico y React en el estudio VZBet."
+  ],
+  [
+    "Arquitetura de software",
+    "Software architecture",
+    "Arquitectura de software"
+  ],
+  [
+    "Fluxo de dados",
+    "Data flow",
+    "Flujo de datos"
+  ],
+  [
+    "Documentação técnica",
+    "Technical documentation",
+    "Documentación técnica"
+  ],
+  [
+    "Planejamento de entregas",
+    "Delivery planning",
+    "Planificación de entregas"
+  ],
+  [
+    "Testes de regressão",
+    "Regression testing",
+    "Pruebas de regresión"
+  ],
+  [
+    "Implantação e rollback no Windows",
+    "Windows deployment and rollback",
+    "Despliegue y reversión en Windows"
+  ],
+  [
+    "Documento como os componentes se conectam, divido a implementação em etapas e verifico os fluxos antes da entrega. Na Central, testei a implantação e o retorno de versão em laboratório.",
+    "I document how components connect, divide implementation into stages and verify workflows before delivery. I tested Ticket Center deployment and rollback in a lab.",
+    "Documento cómo se conectan los componentes, divido la implementación en etapas y verifico los flujos antes de entregar. Probé el despliegue y la reversión de la Central en laboratorio."
+  ],
+  [
+    "Integração por e-mail",
+    "Email integration",
+    "Integración por correo"
+  ],
+  [
+    "OCR em protótipo Android",
+    "OCR in an Android prototype",
+    "OCR en un prototipo de Android"
+  ],
+  [
+    "Integro fontes e automatizo rotinas com Python e PowerShell. Na Central, uso Ollama para sugerir contexto e texto para revisão da equipe.",
+    "I integrate sources and automate routines with Python and PowerShell. In the Ticket Center, I use Ollama to suggest context and text for the team to review.",
+    "Integro fuentes y automatizo tareas con Python y PowerShell. En la Central uso Ollama para sugerir contexto y texto para que el equipo los revise."
+  ],
+  [
+    "Atuação na Build com segmentação de rede, configuração de equipamentos, serviços de rede e virtualização.",
+    "Work at Build includes network segmentation, equipment configuration, network services and virtualization.",
+    "En Build trabajo con segmentación de red, configuración de equipos, servicios de red y virtualización."
+  ],
+  [
+    "Controle de acesso e permissões",
+    "Access control and permissions",
+    "Control de acceso y permisos"
+  ],
+  [
+    "CFTV e automação predial",
+    "CCTV and building automation",
+    "CCTV y automatización de edificios"
+  ],
+  [
+    "Uso monitoramento e diagnóstico para investigar falhas. Na Central, documento os limites de acesso e a revisão de evidências.",
+    "I use monitoring and diagnostics to investigate incidents. In the Ticket Center, I document access boundaries and evidence review.",
+    "Uso monitoreo y diagnóstico para investigar fallos. En la Central documento los límites de acceso y la revisión de evidencias."
+  ],
+  [
+    "infraestrutura_e_redes",
+    "infrastructure_and_networks",
+    "infraestructura_y_redes"
+  ],
+  [
+    "segurança_e_operação",
+    "security_and_operations",
+    "seguridad_y_operaciones"
+  ],
+  [
+    "Inglês — C2 Proficient (EF SET 75/100)",
+    "English — C2 Proficient (EF SET 75/100)",
+    "Inglés — C2 (EF SET 75/100)"
+  ],
+  [
+    "GitHub Actions (CI)",
+    "GitHub Actions (CI)",
+    "GitHub Actions (CI)"
+  ],
+  [
+    "Hardening básico",
+    "Basic hardening",
+    "Endurecimiento básico"
+  ],
+  [
+    "CLPs (automação predial)",
+    "PLCs (building automation)",
+    "PLC (automatización de edificios)"
+  ]
+]

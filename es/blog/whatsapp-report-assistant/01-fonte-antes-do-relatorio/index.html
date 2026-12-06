@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De la conversación al informe — Plataforma de incidencias Runavolt</title>
+<meta name="description" content="Archivar la fuente viene antes de redactar.">
+<meta property="og:title" content="De la conversación al informe — Plataforma de incidencias Runavolt">
+<meta property="og:description" content="Archivar la fuente viene antes de redactar.">
+<link rel="canonical" href="https://leodah20.github.io/es/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Saltar al contenido</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <a class="sidebar__brand" href="../../../../es/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../es/#projects"><span class="sidebar__label">Proyectos</span></a></li>
+    <li><a href="../../../../es/#experience"><span class="sidebar__label">Currículo</span></a></li>
+    <li><a href="../../../../es/#skills"><span class="sidebar__label">Tecnologías</span></a></li>
+    <li><a href="../../../../es/#certifications" class="nav-detail"><span class="sidebar__label">Certificaciones</span></a></li>
+    <li><a href="../../../../es/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../es/#contact"><span class="sidebar__label">Contacto</span></a></li>
+    <li><a href="../../../../es/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Cambiar tema</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pausar movimiento</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Idioma"><a href="../../../../blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/" hreflang="en" lang="en">English</a> · <a href="../../../../es/blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/" hreflang="es" lang="es" aria-current="page">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Plataforma de incidencias Runavolt</a> / capítulo 1
+    </p>
+    <h1 class="article__title">De la conversación al informe</h1>
+    <p class="article__subtitle">Archivar la fuente viene antes de redactar.</p>
+    <p class="article__meta">2 min de lectura · Parte 1 de 2</p>
+    <div class="article__body">
+<p>Cada mes repetía el mismo trabajo: exportar una conversación, reunir fotos y descripciones, y averiguar a qué solicitud de servicio correspondía cada actualización. De esa rutina surgió la plataforma de incidencias de Runavolt.</p>
+<h2 id="guardar-antes-de-interpretar">Guardar antes de interpretar</h2>
+<p>El colector archiva la fuente antes de enviar el texto para su análisis. Los mensajes, los archivos multimedia y el contexto cumplen funciones distintas. Cuando se vincula un registro a una incidencia, puedo volver al envío original y comprobar de dónde salió cada dato.</p>
+<p>La IA local ayuda a interpretar el texto. Una foto registra lo fotografiado y una prueba registra lo medido. El equipo sigue decidiendo si el trabajo ha terminado. Una actualización puede aportar contexto y dejar la incidencia pendiente.</p>
+<h2 id="la-cola-forma-parte-del-producto">La cola forma parte del producto</h2>
+<p>Si el equipo se reinicia durante una tarea, el colector necesita saber qué procesó, qué queda pendiente y qué confirmaciones ya existen. La persistencia en SQLite permite recuperar ese estado. También ayuda a distinguir la indisponibilidad temporal de la falta de información.</p>
+<p>Esta parte del producto aporta un historial verificable para preparar el informe. El documento sigue pasando por la revisión de alguien que entiende la incidencia. La <a href="https://leodah20.github.io/runavolt-blog-publico/es/demonstracao/" target="_blank" rel="noopener noreferrer">demostración</a> muestra el flujo con datos ficticios.</p>
+    </div>
+    <nav class="article-nav" aria-label="Capítulos de la serie"><a class="article-nav__link" href="../">Volver a la serie</a><a class="article-nav__link article-nav__link--next" href="../02-evidencias-e-operacao/">Evidencias, permisos y operaciones &rarr;</a></nav>
+  </article>
+</main>
+<script src="../../../../es/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

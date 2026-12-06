@@ -29,3 +29,18 @@ test("o portfólio continua pessoal e não expõe o painel de Operação", () =>
   assert.match(home, /runavolt-blog-publico\/demonstracao/);
   assert.doesNotMatch(home, /localhost|ngrok|127\.0\.0\.1|\/operacao(?:[/"#?]|$)/i);
 });
+
+test("seletor mantém o artigo equivalente em três idiomas", () => {
+  const article = "blog/whatsapp-report-assistant/01-fonte-antes-do-relatorio/";
+  for (const [directory, language] of [["", "pt-BR"], ["en/", "en"], ["es/", "es"]]) {
+    const html = read(`../${directory}${article}index.html`);
+    assert.ok(html.includes(`<html lang="${language}">`));
+    for (const [target, code] of [["", "pt-BR"], ["en/", "en"], ["es/", "es"]]) {
+      assert.ok(html.includes(`hreflang="${code}" href="https://leodah20.github.io/${target}${article}"`));
+    }
+    assert.match(html, /class="article__body"/);
+    assert.match(html, /class="portfolio-languages"/);
+  }
+  assert.match(read(`../en/${article}index.html`), /Preserve the source before analysis/);
+  assert.match(read(`../es/${article}index.html`), /Guardar antes de interpretar/);
+});

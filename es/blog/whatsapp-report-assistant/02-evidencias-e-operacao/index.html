@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidencias, permisos y operaciones — Plataforma de incidencias Runavolt</title>
+<meta name="description" content="Cómo la plataforma incorporó una consola de Operaciones manteniendo la administración local.">
+<meta property="og:title" content="Evidencias, permisos y operaciones — Plataforma de incidencias Runavolt">
+<meta property="og:description" content="Cómo la plataforma incorporó una consola de Operaciones manteniendo la administración local.">
+<link rel="canonical" href="https://leodah20.github.io/es/blog/whatsapp-report-assistant/02-evidencias-e-operacao/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/whatsapp-report-assistant/02-evidencias-e-operacao/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/whatsapp-report-assistant/02-evidencias-e-operacao/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/whatsapp-report-assistant/02-evidencias-e-operacao/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Saltar al contenido</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <a class="sidebar__brand" href="../../../../es/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../es/#projects"><span class="sidebar__label">Proyectos</span></a></li>
+    <li><a href="../../../../es/#experience"><span class="sidebar__label">Currículo</span></a></li>
+    <li><a href="../../../../es/#skills"><span class="sidebar__label">Tecnologías</span></a></li>
+    <li><a href="../../../../es/#certifications" class="nav-detail"><span class="sidebar__label">Certificaciones</span></a></li>
+    <li><a href="../../../../es/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../es/#contact"><span class="sidebar__label">Contacto</span></a></li>
+    <li><a href="../../../../es/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Cambiar tema</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pausar movimiento</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Idioma"><a href="../../../../blog/whatsapp-report-assistant/02-evidencias-e-operacao/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/whatsapp-report-assistant/02-evidencias-e-operacao/" hreflang="en" lang="en">English</a> · <a href="../../../../es/blog/whatsapp-report-assistant/02-evidencias-e-operacao/" hreflang="es" lang="es" aria-current="page">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Plataforma de incidencias Runavolt</a> / capítulo 2
+    </p>
+    <h1 class="article__title">Evidencias, permisos y operaciones</h1>
+    <p class="article__subtitle">Cómo la plataforma incorporó una consola de Operaciones manteniendo la administración local.</p>
+    <p class="article__meta">2 min de lectura · Parte 2 de 2</p>
+    <div class="article__body">
+<p>La primera versión de la plataforma resolvía la captura. Cuando empezó a organizar solicitudes de servicio reales, surgió otra pregunta: ¿quién puede ver, editar o administrar cada parte?</p>
+<h2 id="las-evidencias-incluyen-contexto">Las evidencias incluyen contexto</h2>
+<p>Las fotos, los correos y las transcripciones ayudan a explicar lo ocurrido. Desde la incidencia quiero leer el contexto y abrir la fuente conservando el envío original. La interfaz puede agrupar copias idénticas sin borrar los originales. Las actualizaciones que aportan información nueva siguen visibles.</p>
+<h2 id="la-central-y-operaciones-cumplen-funciones-distintas">La Central y Operaciones cumplen funciones distintas</h2>
+<p>El equipo trabaja en las incidencias desde la Central. La administración de cuentas y permisos, el diagnóstico de la infraestructura y el tráfico quedan en una consola local separada. Esto permite que un colaborador acceda a las evidencias de una incidencia sin tener acceso a la gestión de cuentas o a la telemetría del servidor.</p>
+<p>El inspector toma de Wireshark una forma de navegar: seleccionar un intercambio en una lista para ver sus detalles. En este caso muestra metadatos HTTP, como el método, la ruta, el código de respuesta, la duración y los tamaños. Su alcance son los metadatos. Las capturas de paquetes y el contenido de los mensajes quedan fuera.</p>
+<p>Con esto termina la serie. Desde la fuente archivada hasta el trabajo diario, la información es útil si se puede verificar y el acceso se limita a quienes la necesitan. Las <a href="https://leodah20.github.io/runavolt-blog-publico/es/demonstracao/#diagnostico-local" target="_blank" rel="noopener noreferrer">capturas públicas de Operaciones</a> utilizan solo datos ficticios.</p>
+    </div>
+    <nav class="article-nav" aria-label="Capítulos de la serie"><a class="article-nav__link article-nav__link--prev" href="../01-fonte-antes-do-relatorio/">&larr; De la conversación al informe</a><a class="article-nav__link" href="../">Volver a la serie</a></nav>
+  </article>
+</main>
+<script src="../../../../es/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

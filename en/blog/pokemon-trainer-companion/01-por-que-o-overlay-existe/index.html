@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The overlay and its data flow — Pokémon Trainer Companion</title>
+<meta name="description" content="How screen capture changes the architecture.">
+<meta property="og:title" content="The overlay and its data flow — Pokémon Trainer Companion">
+<meta property="og:description" content="How screen capture changes the architecture.">
+<link rel="canonical" href="https://leodah20.github.io/en/blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/">
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/en/blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/es/blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/style.css">
+<link rel="stylesheet" href="../../../../css/orbital.css?v=1">
+<link rel="stylesheet" href="../../../../css/blog.css">
+</head>
+<body class="blog-body">
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--large" id="bgStarsLarge" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--medium" id="bgStarsMedium" aria-hidden="true"></div>
+<div class="bg-stars bg-stars--small" id="bgStarsSmall" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<nav class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar__brand" href="../../../../en/"><span aria-hidden="true">$_</span> Leonardo</a>
+  <ul class="sidebar__nav">
+    <li><a href="../../../../en/#projects"><span class="sidebar__label">Projects</span></a></li>
+    <li><a href="../../../../en/#experience"><span class="sidebar__label">Résumé</span></a></li>
+    <li><a href="../../../../en/#skills"><span class="sidebar__label">Technologies</span></a></li>
+    <li><a href="../../../../en/#certifications" class="nav-detail"><span class="sidebar__label">Certifications</span></a></li>
+    <li><a href="../../../../en/#github-status" class="nav-detail"><span class="sidebar__label">GitHub</span></a></li>
+    <li><a href="../../../../en/#contact"><span class="sidebar__label">Contact</span></a></li>
+    <li><a href="../../../../en/blog/" aria-current="true"><span class="sidebar__label">Blog</span></a></li>
+  </ul>
+  <div class="sidebar__tools"><button class="theme-toggle" id="themeToggle" type="button" hidden>Change theme</button>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+</nav>
+<main class="blog-main" id="main" tabindex="-1">
+<nav class="portfolio-languages" aria-label="Language"><a href="../../../../blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../../../en/blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../../../es/blog/pokemon-trainer-companion/01-por-que-o-overlay-existe/" hreflang="es" lang="es">Español</a></nav>
+
+  <article class="article">
+    <p class="article__breadcrumb">
+      <a href="../../">#blog</a> / <a href="../">Pokémon Trainer Companion</a> / chapter 1
+    </p>
+    <h1 class="article__title">The overlay and its data flow</h1>
+    <p class="article__subtitle">How screen capture changes the architecture.</p>
+    <p class="article__meta">2 min read · Part 1 of 1</p>
+    <div class="article__body">
+<p>I wanted to look up information while staying in the game, without hunting for a screenshot in the gallery. The interesting part was how to obtain and interpret that information.</p>
+<h2 id="from-frame-to-context">From frame to context</h2>
+<p>The prototype uses screen capture authorized by Android. Optical character recognition runs on the device, trying to extract fields such as species, CP and HP. The app decides which results it can display. For additional analysis, the design uses the extracted text in place of the full image.</p>
+<p>Separating capture, recognition and interpretation showed where each error originates. If OCR returns incomplete text, the backend cannot guarantee what was in the image. The output needs to allow for uncertainty, and a change of screen should be treated as a change of context.</p>
+<h2 id="what-the-prototype-showed">What the prototype showed</h2>
+<p>The study combined React Native, native Android code and a NestJS backend. Capture was checked in the emulator. The tests reported on a physical device covered the app screens and lookup feature. Wider validation of the complete overlay across devices remains outside that evidence.</p>
+<p>I closed the project as an integration prototype, with a documented workflow, each component's role and the limits of its tests.</p>
+    </div>
+    <nav class="article-nav" aria-label="Chapters in this series"><a class="article-nav__link" href="../">Back to series</a></nav>
+  </article>
+</main>
+<script src="../../../../en/content.js"></script>
+<script src="../../../../js/shell.js"></script>
+</body>
+</html>

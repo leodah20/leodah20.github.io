@@ -1,0 +1,110 @@
+{
+  "whatsapp-report-assistant": [
+    [
+      "Runavolt Ticketing Platform",
+      "Plataforma de incidencias Runavolt"
+    ],
+    [
+      "How I built a platform that connects tickets, evidence and monthly review.",
+      "Cómo construí una plataforma que vincula incidencias, evidencias y revisión mensual."
+    ],
+    [
+      [
+        "From conversation to report",
+        "De la conversación al informe",
+        "Archiving the source comes before drafting.",
+        "Archivar la fuente viene antes de redactar.",
+        "How the platform preserves the original record and prepares it for review.",
+        "Cómo la plataforma conserva el registro original y lo prepara para revisar."
+      ],
+      [
+        "Evidence, permissions and operations",
+        "Evidencias, permisos y operaciones",
+        "How the platform gained an operations console while keeping administration local.",
+        "Cómo la plataforma incorporó una consola de Operaciones manteniendo la administración local.",
+        "History, media, access roles and what the HTTP inspector shows.",
+        "Historial, archivos multimedia, roles y alcance del inspector HTTP."
+      ]
+    ]
+  ],
+  "claude-remote-server": [
+    [
+      "Remote access lab",
+      "Laboratorio de acceso remoto"
+    ],
+    [
+      "How I used a spare laptop, a VPN and persistent sessions to study remote development.",
+      "Cómo utilicé un portátil reutilizado, una VPN y sesiones persistentes para estudiar el desarrollo remoto."
+    ],
+    [
+      [
+        "Remote access with a private terminal",
+        "Acceso remoto con el terminal en privado",
+        "The network choices behind a lab with WireGuard, SSH and tmux.",
+        "Las decisiones de red de un laboratorio con WireGuard, SSH y tmux.",
+        "The topology, the role of each component and the lab's limits.",
+        "La topología, la función de cada componente y los límites del laboratorio."
+      ]
+    ]
+  ],
+  "pokemon-trainer-companion": [
+    [
+      "Pokémon Trainer Companion",
+      "Pokémon Trainer Companion"
+    ],
+    [
+      "An Android overlay study covering authorized capture, OCR and backend context.",
+      "Un estudio de overlay en Android con captura autorizada, OCR y contexto para el backend."
+    ],
+    [
+      [
+        "The overlay and its data flow",
+        "El overlay y el flujo de datos",
+        "How screen capture changes the architecture.",
+        "Cómo cambia la arquitectura cuando la entrada es la captura de pantalla.",
+        "From capture consent to interpreted text, with explicit limits.",
+        "Del consentimiento de captura al texto interpretado, con límites claros."
+      ]
+    ]
+  ],
+  "portfolio-noc-dashboard": [
+    [
+      "Inside this portfolio",
+      "Por dentro de este portafolio"
+    ],
+    [
+      "The terminal, the galaxy and the engineering behind this static site.",
+      "El terminal, la galaxia y las decisiones de ingeniería de este sitio estático."
+    ],
+    [
+      [
+        "Why I kept the portfolio static",
+        "Por qué mantuve el portafolio estático",
+        "A terminal-inspired design with data and content kept separate from the interface.",
+        "Un diseño inspirado en el terminal, con datos y contenido separados de la interfaz.",
+        "HTML, CSS, JavaScript, a local calendar and a blog built into static HTML.",
+        "HTML, CSS, JavaScript, un calendario local y un blog generado como HTML estático."
+      ]
+    ]
+  ],
+  "vzbet": [
+    [
+      "VZBet",
+      "VZBet"
+    ],
+    [
+      "Modeling and scoring an amateur football prediction pool, without payments in the app.",
+      "Modelado y puntuación de pronósticos de fútbol amateur, sin pagos en la aplicación."
+    ],
+    [
+      [
+        "The scoring rule comes before the interface",
+        "La regla de puntuación precede a la interfaz",
+        "What the database needs to know and how to avoid awarding points twice.",
+        "Qué datos necesita la base y cómo evitar puntuar dos veces.",
+        "Entities, a testable rule and a transaction to finalize a round.",
+        "Entidades, una regla comprobable y una transacción para cerrar la ronda."
+      ]
+    ]
+  ]
+}
