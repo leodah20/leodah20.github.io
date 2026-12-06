@@ -139,8 +139,8 @@ const CONTENT = {
       kind: "Projeto acadêmico · Concluído",
       desc: "Site sobre energia renovável no Brasil, com gráficos comparativos, calculadora de carbono, simulador solar e quiz.",
       stack: ["HTML", "CSS", "JavaScript", "Chart.js"],
-      demo: "https://leodah20.github.io/APS/",
-      link: "https://github.com/leodah20/APS"
+      demo: "https://leodah20.github.io/EcoFuturo/",
+      link: "https://github.com/leodah20/EcoFuturo"
     },
     {
       name: "Claude Remote Server",
