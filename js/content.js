@@ -14,6 +14,17 @@ const CONTENT = {
   // promotion; every other entry uses the flat role/period/current shape.
   experience: [
     {
+      company: "Runavolt",
+      role: "Desenvolvedor de Software",
+      period: "Atuação independente",
+      current: true,
+      desc: "Presto serviços de tecnologia e desenvolvo produtos próprios para operações técnicas.",
+      highlights: [
+        "Central de Chamados: plataforma de manutenção em uso local, com interface web, Node.js, SQLite e IA local.",
+        "Arquitetura e entrega: fluxo de dados, documentação técnica, planejamento por etapas, testes de regressão e CI no GitHub Actions."
+      ]
+    },
+    {
       company: "Build Engenharia",
       roles: [
         { title: "Analista de Redes Jr.", period: "jul. 2026 - atual", current: true },
@@ -23,6 +34,7 @@ const CONTENT = {
       highlights: [
         "Servidores: montagem de hardware, instalação e configuração de Windows Server e Ubuntu Server; DHCP, DNS e servidor de arquivos; virtualização com VMware ESXi e Hyper-V.",
         "Redes corporativas: switches Cisco e HP, roteadores MikroTik, pfSense e FortiGate; VLANs, regras de firewall, monitoramento via SNMP e Zabbix e diagnóstico de incidentes.",
+        "Monitoramento em operação: investiguei saturação de recursos em Linux e verifiquei a retomada do Zabbix.",
         "Automação predial e segurança: CFTV, controle de acesso e controladores lógicos programáveis (CLPs)."
       ]
     },
@@ -46,43 +58,57 @@ const CONTENT = {
       period: "nov. 2020 - nov. 2021",
       current: false,
       desc: "Suporte a startups em incubação: acompanhamento de indicadores, relatórios técnicos e gerenciais."
+    },
+    {
+      company: "Enactus UTFPR",
+      role: "Voluntário",
+      period: "ago. 2019 - jan. 2020",
+      current: false,
+      desc: "Apoiei projetos socioambientais com pesquisa de campo, entrevistas, design thinking e planejamento."
     }
   ],
 
   education: [
     {
-      title: "Bacharelado em Ciência da Computação",
-      place: "Universidade Paulista (UNIP), São Paulo",
-      period: "ago. 2022 - jul. 2026",
-      current: false,
-      desc: "Formação concluída, conciliada com atuação prática em infraestrutura de TI."
+      title: "Ciência da Computação",
+      place: "Universidade Paulista (UNIP)"
+    },
+    {
+      title: "Engenharia Elétrica",
+      place: "UTFPR, Cornélio Procópio",
+      period: "2018–2019 (curso incompleto)"
     }
   ],
 
   skills: [
     {
-      category: "redes",
-      items: ["TCP/IP", "VLANs", "DHCP / DNS", "SNMP", "Wireshark", "Cabeamento estruturado", "Cisco Packet Tracer"]
+      category: "desenvolvimento_full-stack",
+      desc: "Aplicações web com interface, backend e persistência. Usei Node.js e SQLite na Central, Flask no chatbot acadêmico e React no estudo VZBet.",
+      items: ["JavaScript", "HTML5 / CSS3", "Node.js", "Python", "Flask / Jinja2", "APIs REST / HTTP", "SQLite", "React e TypeScript em projetos", "Java (fundamentos)"]
     },
     {
-      category: "servidores_e_virtualizacao",
-      items: ["Windows Server 2016/2019/2022", "Linux Ubuntu Server", "VMware ESXi", "Hyper-V", "File Server", "Active Directory"]
+      category: "arquitetura_e_entrega",
+      desc: "Documento como os componentes se conectam, divido a implementação em etapas e verifico os fluxos antes da entrega. Na Central, testei a implantação e o retorno de versão em laboratório.",
+      items: ["Arquitetura de software", "Fluxo de dados", "Documentação técnica", "Planejamento de entregas", "Testes de regressão", "Git / GitHub", "GitHub Actions (CI)", "Implantação e rollback no Windows"]
     },
     {
-      category: "seguranca_e_firewall",
-      items: ["pfSense", "FortiGate", "Zabbix (monitoramento)", "Controle de acesso", "CFTV", "VPN", "Hardening basico"]
+      category: "automação_e_IA",
+      desc: "Integro fontes e automatizo rotinas com Python e PowerShell. Na Central, uso Ollama para sugerir contexto e texto para revisão da equipe.",
+      items: ["Python", "PowerShell", "Bash", "Ollama", "Integração por e-mail", "OCR em protótipo Android"]
     },
     {
-      category: "equipamentos",
-      items: ["Switches Cisco / HP", "Roteadores MikroTik", "CLPs (automacao predial)"]
+      category: "infraestrutura_e_redes",
+      desc: "Atuação na Build com segmentação de rede, configuração de equipamentos, serviços de rede e virtualização.",
+      items: ["TCP/IP", "VLANs", "DHCP / DNS", "SNMP", "Wireshark", "Cabeamento estruturado", "Cisco Packet Tracer", "Windows Server 2016/2019/2022", "Linux Ubuntu Server", "VMware ESXi", "Hyper-V", "File Server", "Active Directory", "Switches Cisco / HP", "Roteadores MikroTik"]
     },
     {
-      category: "linguagens_e_dev",
-      items: ["Python", "Java", "JavaScript", "HTML5 / CSS3", "Git / GitHub", "Bash"]
+      category: "segurança_e_operação",
+      desc: "Uso monitoramento e diagnóstico para investigar falhas. Na Central, documento os limites de acesso e a revisão de evidências.",
+      items: ["pfSense", "FortiGate", "Zabbix (monitoramento)", "VPN", "Controle de acesso e permissões", "CFTV e automação predial", "CLPs (automação predial)", "Hardening básico"]
     },
     {
       category: "idiomas",
-      items: ["Ingles - C2 Proficient (Cambridge / EF SET 75/100)"]
+      items: ["Inglês — C2 Proficient (EF SET 75/100)"]
     }
   ],
 

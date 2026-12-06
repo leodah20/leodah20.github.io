@@ -127,13 +127,8 @@
 
     const meta = document.createElement("p");
     meta.className = "entry__meta";
-    meta.textContent = ed.place + " — " + ed.period;
+    meta.textContent = [ed.place, ed.period].filter(Boolean).join(" — ");
     entry.appendChild(meta);
-
-    const desc = document.createElement("p");
-    desc.className = "entry__desc";
-    desc.textContent = ed.desc;
-    entry.appendChild(desc);
 
     educationList.appendChild(entry);
   });
@@ -354,6 +349,13 @@
     title.className = "topology__detail-title";
     title.textContent = group.category.replace(/_/g, " ");
     topologyDetail.appendChild(title);
+    if (group.desc) {
+      const description = document.createElement("p");
+      description.className = "topology__hint";
+      description.textContent = group.desc;
+      topologyDetail.appendChild(description);
+    }
+
 
     const list = document.createElement("ul");
     list.className = "topology__detail-list";
