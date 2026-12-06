@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP, API y redes · Runavolt</title>
+<meta name="description" content="Sigue ejemplos ficticios de HTTP, lee contratos de rutas e interpreta controles del navegador y del servidor.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/04-http-apis-e-redes.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="HTTP, API y redes · Runavolt">
+<meta property="og:description" content="Sigue ejemplos ficticios de HTTP, lee contratos de rutas e interpreta controles del navegador y del servidor.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/es/estudos/04-http-apis-e-redes.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/04-http-apis-e-redes.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/04-http-apis-e-redes.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/04-http-apis-e-redes.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/04-http-apis-e-redes.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/04-http-apis-e-redes.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/04-http-apis-e-redes.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 04</p>
+<h1>HTTP, API y redes</h1><p class="lead">Sigue ejemplos ficticios de HTTP, lee contratos de rutas e interpreta controles del navegador y del servidor.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="como-estudiar-el-contrato">Cómo estudiar el contrato</h2>
+<p>Todas las rutas del capítulo son ficticias. OpenAPI describe métodos, entradas y respuestas. Swagger UI es una interfaz local para consultar el contrato. Distingue el contrato de API, el acceso remoto y la medición HTTP con <a href="./09-acesso-remoto-e-android.html">Acceso remoto</a> y <a href="./12-operacoes-e-seguranca.html">Operaciones</a>.</p>
+<h2 id="4-1-que-componentes-se-comunican">4.1 ¿Qué componentes se comunican?</h2>
+<div class="table-wrap"><table><thead><tr><th>Origen → destino</th><th>Transporte</th><th>Función</th></tr></thead><tbody><tr><td>Navegador → Node.js</td><td>HTTP por loopback en el laboratorio</td><td>Archivos de interfaz y API de la aplicación</td></tr><tr><td>Node.js → Ollama</td><td>HTTP local configurado por el operador</td><td>Catálogo e inferencia de texto</td></tr><tr><td>Navegador → API de entrada</td><td>HTTPS o entorno local aislado</td><td>Validar la foto y la descripción elegidas</td></tr><tr><td>Cliente de IA → proceso MCP Python</td><td>stdio</td><td>Invocar herramientas de solo lectura</td></tr><tr><td>Node.js o Python → SQLite</td><td>Acceso al archivo local</td><td>Persistencia sin puerto de base de datos</td></tr><tr><td>OpenCode → proveedor seleccionado</td><td>API remota si el modelo es remoto</td><td>Programación y conversación con facturación independiente</td></tr></tbody></table></div>
+<p>Loopback permanece en el equipo. Las integraciones externas y los modelos remotos siguen necesitando conectividad. El colector funciona aunque OpenCode esté cerrado.</p>
+<h2 id="4-2-anatomia-de-una-url-y-de-una-solicitud-http">4.2 Anatomía de una URL y de una solicitud HTTP</h2>
+<div class="code-block"><pre><code class="language-text">http://localhost:8080/api/exemplo/cases?month=2026-11
+│      │         │    │          └─ query string
+│      │         │    └─ caminho (path)
+│      │         └─ porta do processo servidor
+│      └─ endereço de loopback
+└─ protocolo</code></pre></div>
+<p><code>GET</code> consulta una representación. <code>POST</code> envía una operación. El controlador define qué hace cada operación. El proyecto también usa POST para pedir una extracción con la selección en el cuerpo.</p>
+<p><strong>Ejemplo ficticio</strong> de una sesión establecida, sin credenciales reales:</p>
+<div class="code-block"><pre><code class="language-http">GET /api/exemplo/cases?month=2026-11 HTTP/1.1
+Host: localhost:8080
+Cookie: case_session=&lt;cookie omitido&gt;</code></pre></div>
+<p>Respuesta simplificada y ficticia:</p>
+<div class="code-block"><pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+
+{&quot;untrusted&quot;:true,&quot;month&quot;:&quot;2026-11&quot;,&quot;items&quot;:[]}</code></pre></div>
+<p>El estado indica el resultado HTTP, <code>Content-Type</code> describe la representación y el cuerpo contiene los datos. Un JSON con <code>ok: true</code> puede indicar que un trabajo empezó mientras la conexión o importación sigue en curso.</p>
+<h2 id="4-3-recorrido-de-una-consulta">4.3 Recorrido de una consulta</h2>
+<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir en pantalla completa</button><div class="diagram-canvas"><p class="diagram-loading">Cargando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">sequenceDiagram
+  participant U as Usuario
+  participant B as web/cases.js
+  participant H as createCaseHandler
+  participant C as CaseBoard
+  participant D as SQLite
+  U-&gt;&gt;B: Elige el mes del informe
+  B-&gt;&gt;H: GET /api/exemplo/cases?month=...
+  H-&gt;&gt;H: Comprueba Host y sesión
+  H-&gt;&gt;C: list(month, carry, archived)
+  C-&gt;&gt;D: Consulta elementos y perfiles
+  D--&gt;&gt;C: Metadatos y contenido cifrado
+  C-&gt;&gt;C: Descifra y prepara resúmenes
+  C--&gt;&gt;H: Objeto de lista
+  H--&gt;&gt;B: JSON y estado HTTP
+  B-&gt;&gt;B: Aplica filtros y representa el DOM</code></pre></template></div><p class="diagram-hint" hidden>Desplázate horizontalmente para explorar el diagrama.</p><dialog class="diagram-viewer" aria-label="Diagrama Mermaid en pantalla completa"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar a la pantalla</button><button type="button" class="diagram-button diagram-close" autofocus>Cerrar</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+<p>El navegador recibe resúmenes y fuentes permitidas por la ruta. La aplicación consulta SQLite. El enrutamiento de este camino usa <code>node:http</code> y controladores propios.</p>
+<h2 id="4-4-catalogo-de-rutas">4.4 Catálogo de rutas</h2>
+<p>Las rutas del laboratorio son ficticias. Usa la documentación local autorizada para conocer el contrato de la instalación. <code>:code</code> indica <code>R-</code> seguido de ocho caracteres hexadecimales en mayúsculas. <code>:n</code> indica el índice numérico de la fuente.</p>
+<h3 id="pantallas">Pantallas</h3>
+<div class="table-wrap"><table><thead><tr><th>GET</th><th>Pantalla</th></tr></thead><tbody><tr><td><code>/</code></td><td>Configuración y conexión</td></tr><tr><td><code>/exemplo/chamados</code></td><td>Central</td></tr><tr><td><code>/exemplo/historico</code></td><td>Fuentes sin incidencia</td></tr><tr><td><code>/exemplo/fechamento</code></td><td>Revisión mensual</td></tr><tr><td><code>/exemplo/minuta</code></td><td>Borrador imprimible</td></tr></tbody></table></div>
+<h3 id="configuracion-y-captura-sesion-session">Configuración y captura (sesión <code>session</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Método y ruta</th><th>Entrada principal</th><th>Efecto o respuesta</th></tr></thead><tbody><tr><td><code>GET /api/exemplo/status</code></td><td>Sin parámetros</td><td>Estado operativo, potencialmente privado</td></tr><tr><td><code>GET /api/exemplo/month</code></td><td>Parámetro <code>month</code></td><td>Hasta 500 fuentes del período</td></tr><tr><td><code>GET /api/exemplo/assistant</code></td><td>Sin parámetros</td><td>Estado del asistente y elementos</td></tr><tr><td><code>POST /api/exemplo/connect</code></td><td><code>consent: true</code></td><td>Inicia el vínculo asíncrono</td></tr><tr><td><code>POST /api/exemplo/select</code></td><td><code>id</code> de grupo disponible</td><td>Fija el grupo y habilita la captura</td></tr><tr><td><code>POST /api/exemplo/pause</code></td><td>Cuerpo JSON</td><td>Alterna la pausa, con efecto distinto si se repite</td></tr><tr><td><code>POST /api/exemplo/questions</code></td><td><code>enabled</code> booleano</td><td>Permite mensajes automáticos</td></tr><tr><td><code>POST /api/exemplo/context</code></td><td><code>id</code> de la fuente</td><td>Revisa una fuente bajo autorización</td></tr><tr><td><code>POST /api/exemplo/history</code></td><td><code>month</code></td><td>Inicia la importación del período</td></tr></tbody></table></div>
+<h3 id="central-historial-y-cierre-sesion-case-session">Central, historial y cierre (sesión <code>case_session</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Método y ruta</th><th>Entrada principal</th><th>Efecto o respuesta</th></tr></thead><tbody><tr><td><code>GET /api/exemplo/cases</code></td><td><code>month</code>, <code>carry=1</code>, <code>archived=1</code></td><td>Lista y metadatos</td></tr><tr><td><code>GET /api/exemplo/cases/runtime</code></td><td>Sin parámetros</td><td>Resumen de conexión y sincronización</td></tr><tr><td><code>GET /api/exemplo/cases/:code</code></td><td>Código en la ruta</td><td>Detalle, contexto, fuentes y eventos</td></tr><tr><td><code>POST /api/exemplo/cases/:code</code></td><td><code>kind</code>, <code>version</code> y campos de acción</td><td>Modifica perfil, contexto, nota, tarea, resolución, archivo/restauración o unión</td></tr><tr><td><code>GET /api/exemplo/cases/:code/media/:n</code></td><td>Índice</td><td>Vista previa validada</td></tr><tr><td><code>GET /api/exemplo/cases/:code/attachment/:n</code></td><td>Índice y <code>download=1</code> opcional</td><td>Adjunto archivado</td></tr><tr><td><code>POST /api/exemplo/cases/:code/photo</code></td><td>Bytes JPEG, PNG o WebP</td><td>Foto local, límite de 5 MB</td></tr><tr><td><code>GET /api/exemplo/cases/history</code></td><td><code>month</code>, <code>offset</code>, <code>ignored=1</code> o <code>targets=1</code></td><td>Fuentes sin vínculo o destinos disponibles</td></tr><tr><td><code>POST /api/exemplo/cases/history</code></td><td><code>kind</code>: <code>prepare</code>, <code>assign</code>, <code>ignore</code>, <code>restore</code> o <code>recheck</code></td><td>Operación local sobre historial</td></tr><tr><td><code>GET /api/exemplo/cases/history/media</code></td><td><code>month</code>, <code>id</code>, <code>ignored</code>, <code>download</code></td><td>Vista previa o descarga elegible</td></tr><tr><td><code>GET /api/exemplo/cases/closing</code></td><td><code>month</code></td><td>Revisiones, candidatos y comprobaciones</td></tr><tr><td><code>POST /api/exemplo/cases/closing</code></td><td><code>version</code>, <code>kind</code> y campos de acción</td><td>Guarda fuentes, preventivas, ajustes o decisiones</td></tr><tr><td><code>POST /api/exemplo/cases/closing/context</code></td><td><code>codes</code></td><td>Texto de extracción y huella</td></tr><tr><td><code>POST /api/exemplo/cases/closing/package</code></td><td><code>codes</code>, <code>fingerprint</code></td><td>ZIP coherente con la extracción preparada</td></tr><tr><td><code>POST /api/exemplo/cases/closing/local</code></td><td><code>codes</code> con un código</td><td>Sugerencia local de texto para revisar</td></tr><tr><td><code>GET /api/exemplo/cases/closing/draft</code></td><td><code>month</code></td><td>Datos del borrador tras las comprobaciones</td></tr><tr><td><code>GET /api/exemplo/cases/closing/cover</code></td><td><code>month</code></td><td>Portada privada cuando se cumplen las condiciones</td></tr></tbody></table></div>
+<p>Las rutas de cierre usan <code>month</code> como parámetro de consulta incluso en POST. Consulta <code>CaseBoard.change</code> y <code>MonthlyClosing.save</code> para las validaciones de cada <code>kind</code>.</p>
+<h2 id="4-5-una-actualizacion-post-por-dentro">4.5 Una actualización POST por dentro</h2>
+<p>La nota usa una incidencia ficticia y sirve para el estudio.</p>
+<div class="code-block"><pre><code class="language-http">POST /api/exemplo/cases/R-1234ABCD HTTP/1.1
+Host: localhost:8080
+Origin: http://localhost:8080
+Content-Type: application/json
+Cookie: case_session=&lt;cookie omitido&gt;
+
+{&quot;kind&quot;:&quot;note&quot;,&quot;version&quot;:0,&quot;text&quot;:&quot;Aguardando componente para teste.&quot;,&quot;occurredOn&quot;:&quot;2026-11-10&quot;}</code></pre></div>
+<p>El controlador verifica sesión, origen, tipo y tamaño del cuerpo. El dominio valida campos, versión y fecha. La transacción guarda el evento e incrementa la versión. La respuesta devuelve el detalle actualizado. Un código inexistente devuelve un error. Utiliza datos sintéticos en pruebas de escritura.</p>
+<h2 id="4-6-estados-y-diagnostico">4.6 Estados y diagnóstico</h2>
+<div class="table-wrap"><table><thead><tr><th>Estado</th><th>Significado en el proyecto</th></tr></thead><tbody><tr><td><code>200</code></td><td>La operación o consulta recibió respuesta</td></tr><tr><td><code>202</code></td><td>Trabajo aceptado para procesar</td></tr><tr><td><code>400</code></td><td>Entrada inválida u operación incompleta en el controlador de configuración</td></tr><tr><td><code>401</code></td><td>Sesión local ausente o vencida</td></tr><tr><td><code>403</code></td><td>Host, origen u operación rechazados</td></tr><tr><td><code>404</code></td><td>Ruta, incidencia o recurso no disponible</td></tr><tr><td><code>409</code></td><td>Conflicto de versión, fuentes modificadas o requisito de revisión</td></tr><tr><td><code>413</code></td><td>Cuerpo o paquete por encima del límite</td></tr><tr><td><code>422</code></td><td>Contexto o sugerencia no utilizable</td></tr><tr><td><code>500</code> / <code>503</code></td><td>Fallo interno o servicio de sugerencias no disponible</td></tr></tbody></table></div>
+<p>El frontend comprueba <code>response.ok</code> porque <code>fetch</code> puede resolverse aun con un error HTTP. Un fallo de transporte suele rechazar la Promise.</p>
+<h2 id="4-7-protecciones-del-navegador-y-servidor">4.7 Protecciones del navegador y servidor</h2>
+<ul><li><strong>Loopback:</strong> el servidor local escucha en <code>127.0.0.1</code> sin exponer acceso directo a la LAN.</li><li><strong>Host:</strong> el controlador valida la dirección esperada de la solicitud.</li><li><strong>Origin:</strong> POST exige el origen exacto y el tipo de contenido previsto.</li><li><strong>Cookies:</strong> configuración usa <code>session</code> y la Central usa <code>case_session</code>. Son sesiones separadas.</li><li><strong>HttpOnly y SameSite=Strict:</strong> restringen el acceso a la cookie desde JavaScript y su envío entre sitios.</li><li><strong>CSP:</strong> limita scripts, conexiones, marcos y otras fuentes como capa adicional.</li><li><strong>Archivos estáticos permitidos:</strong> el servidor entrega recursos conocidos, con rutas arbitrarias fuera de ese alcance.</li></ul>
+<p>Son controles del panel local. La autenticación pública y el aislamiento frente a procesos de la misma cuenta de Windows requieren controles separados. La validación exacta de origen distingue <code>localhost</code> de <code>127.0.0.1</code>. Usa la URL documentada.</p>
+<h2 id="4-8-aprender-con-devtools">4.8 Aprender con DevTools</h2>
+<p>Empieza por la función <code>api</code> en <code>web/cases.js</code>. Con autorización para observar una pantalla local, abre <strong>Network</strong> y busca método, ruta, parámetros, estado, tipo y duración. <strong>Initiator</strong> indica qué función inició la solicitud.</p>
+<p>Las solicitudes reales pueden incluir fuentes, cookies o datos de QR. Para compartir ejemplos, reproduce la estructura con datos ficticios. Estudia controladores y pruebas sintéticas y mantén privados los archivos HAR de producción.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#como-estudiar-el-contrato">Cómo estudiar el contrato</a></li><li><a href="#4-1-que-componentes-se-comunican">4.1 ¿Qué componentes se comunican?</a></li><li><a href="#4-2-anatomia-de-una-url-y-de-una-solicitud-http">4.2 Anatomía de una URL y de una solicitud HTTP</a></li><li><a href="#4-3-recorrido-de-una-consulta">4.3 Recorrido de una consulta</a></li><li><a href="#4-4-catalogo-de-rutas">4.4 Catálogo de rutas</a></li><li><a href="#4-5-una-actualizacion-post-por-dentro">4.5 Una actualización POST por dentro</a></li><li><a href="#4-6-estados-y-diagnostico">4.6 Estados y diagnóstico</a></li><li><a href="#4-7-protecciones-del-navegador-y-servidor">4.7 Protecciones del navegador y servidor</a></li><li><a href="#4-8-aprender-con-devtools">4.8 Aprender con DevTools</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

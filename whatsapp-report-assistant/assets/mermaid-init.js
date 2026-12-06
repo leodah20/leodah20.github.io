@@ -1,5 +1,17 @@
 'use strict';
 
+const diagramLocale = {
+  en: {
+    region: 'Mermaid diagram area',
+    error: 'This diagram could not be rendered. The written chapter is still available.'
+  },
+  es: {
+    region: 'Área del diagrama Mermaid',
+    error: 'No se pudo mostrar este diagrama. El texto del capítulo sigue disponible.'
+  }
+}[document.documentElement.lang];
+
+
 function prepareDiagrams() {
   const diagrams = [];
   for (const figure of document.querySelectorAll('.prose .diagram')) {
@@ -24,7 +36,7 @@ function showFailure({ figure, node }) {
   node.replaceChildren();
   const note = document.createElement('p');
   note.className = 'diagram-error-note';
-  note.textContent = 'Não foi possível renderizar este diagrama. O conteúdo textual do capítulo continua disponível.';
+  note.textContent = diagramLocale?.error ?? 'Não foi possível renderizar este diagrama. O conteúdo textual do capítulo continua disponível.';
   figure.append(note);
 }
 
@@ -51,7 +63,7 @@ function configureViewer({ figure, node }) {
   }
 
   canvas.setAttribute('role', 'region');
-  canvas.setAttribute('aria-label', 'Área do diagrama Mermaid');
+  canvas.setAttribute('aria-label', diagramLocale?.region ?? 'Área do diagrama Mermaid');
   updateOverflow();
   if (typeof ResizeObserver === 'function') new ResizeObserver(updateOverflow).observe(canvas);
   else window.addEventListener('resize', updateOverflow);
@@ -94,6 +106,8 @@ async function renderDiagrams() {
     startOnLoad: false,
     securityLevel: 'strict',
     theme: 'base',
+    // Measure flowchart labels as SVG text so node bounds and labels scale together.
+    htmlLabels: false,
     fontFamily: 'Manrope, ui-sans-serif, system-ui, sans-serif',
     themeVariables: {
       darkMode: true,
@@ -125,7 +139,7 @@ async function renderDiagrams() {
       activationBkgColor: '#302343',
       activationBorderColor: '#a980ec'
     },
-    flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis', padding: 16 },
+    flowchart: { useMaxWidth: false, htmlLabels: false, curve: 'basis', padding: 20 },
     sequence: { useMaxWidth: false, mirrorActors: false, wrap: true, width: 170, actorMargin: 30, diagramMarginX: 12, diagramMarginY: 12 }
   });
 

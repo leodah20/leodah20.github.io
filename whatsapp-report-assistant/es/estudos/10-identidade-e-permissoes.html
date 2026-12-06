@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidad y permisos · Runavolt</title>
+<meta name="description" content="Entiende el inicio de sesión, los permisos y la autoría de cada acción.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/10-identidade-e-permissoes.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Identidad y permisos · Runavolt">
+<meta property="og:description" content="Entiende el inicio de sesión, los permisos y la autoría de cada acción.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/es/estudos/10-identidade-e-permissoes.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/10-identidade-e-permissoes.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/10-identidade-e-permissoes.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/10-identidade-e-permissoes.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/10-identidade-e-permissoes.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/10-identidade-e-permissoes.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/10-identidade-e-permissoes.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 10</p>
+<h1>Identidad y permisos</h1><p class="lead">Entiende el inicio de sesión, los permisos y la autoría de cada acción.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="inicio-de-sesion-sesion-y-autorizacion">Inicio de sesión, sesión y autorización</h2>
+<p>La <strong>autenticación</strong> identifica la cuenta. La <strong>sesión</strong> permite reconocerla en las siguientes solicitudes. La <strong>autorización</strong> decide si la cuenta puede realizar esa acción sobre esa incidencia. La <strong>atribución</strong> registra quién realizó la acción aceptada. Una cookie, una IP y un rol aportan información distinta.</p>
+<figure class="diagram"><figcaption>Diagrama Mermaid</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir en pantalla completa</button><div class="diagram-canvas"><p class="diagram-loading">Cargando diagrama…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
+  R[Solicitud] --&gt; S{Sesión válida?}
+  S --&gt;|No| N[Inicio de sesión o 401]
+  S --&gt;|Sí| P{Permiso para la acción?}
+  P --&gt;|No| D[403]
+  P --&gt;|Sí| A[Ejecutar y atribuir a la cuenta]</code></pre></template></div><p class="diagram-hint" hidden>Desplázate horizontalmente para explorar el diagrama.</p><dialog class="diagram-viewer" aria-label="Diagrama Mermaid en pantalla completa"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar a la pantalla</button><button type="button" class="diagram-button diagram-close" autofocus>Cerrar</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+<h2 id="minimo-privilegio-en-la-practica">Mínimo privilegio en la práctica</h2>
+<p>Un colaborador puede leer incidencias del equipo de atención y añadir una nota, con la administración de cuentas separada. La categoría pertenece al flujo de esa empresa ficticia. El servidor comprueba el permiso sobre la incidencia que se modifica. Ocultar un botón facilita la navegación, mientras que la autorización se aplica en el servidor.</p>
+<p>La consola de Operaciones tiene su propio límite. Una sesión administrativa en la Central remota no habilita el acceso a esa consola desde el APK ni el túnel. El inventario, el tráfico y los datos de diagnóstico quedan fuera de la aplicación remota. La <span title="Referência a material não publicado">documentación del panel privado</span> describe la ruta de red privada.</p>
+<h2 id="registrar-quien-hizo-que-sin-capturar-secretos">Registrar quién hizo qué sin capturar secretos</h2>
+<p>El perfil se obtiene de la sesión autenticada. La dirección observada ayuda a diagnosticar la conexión. Varias cuentas pueden compartir una IP de salida y una cuenta puede alternar entre Wi-Fi y 5G. Conserva solo el registro necesario para explicar la acción. Mantén contraseñas, cookies, tokens y contenido de incidencias fuera de los registros HTTP de aprendizaje.</p>
+<p>Descarta las sesiones inválidas cuando corresponda y verifica cada acción. Las cookies de sesión y las comprobaciones de origen cubren controles distintos. Una sesión legítima sigue necesitando autorización. Consulta el <a href="https://owasp.org/projects/top-ten">OWASP Top 10</a> para profundizar en autenticación y control de acceso.</p>
+<h2 id="ejercicio-prepara-la-matriz-de-pruebas">Ejercicio: prepara la matriz de pruebas</h2>
+<p>Usa una base ficticia y compara entrar sin sesión, guardar una nota con una cuenta de lectura y hacerlo con una cuenta autorizada. Prueba web y Android.</p>
+<p><strong>Resultado esperado:</strong> inicio de sesión o 401 sin sesión, rechazo sin escritura con una cuenta de lectura y nota guardada con autoría para la cuenta autorizada. La consola administrativa queda fuera de las rutas reenviadas en todos los casos.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#inicio-de-sesion-sesion-y-autorizacion">Inicio de sesión, sesión y autorización</a></li><li><a href="#minimo-privilegio-en-la-practica">Mínimo privilegio en la práctica</a></li><li><a href="#registrar-quien-hizo-que-sin-capturar-secretos">Registrar quién hizo qué sin capturar secretos</a></li><li><a href="#ejercicio-prepara-la-matriz-de-pruebas">Ejercicio: prepara la matriz de pruebas</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

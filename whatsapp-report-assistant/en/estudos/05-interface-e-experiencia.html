@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface and user experience · Runavolt</title>
+<meta name="description" content="Trace a click from browser state to a validated and persisted change.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/05-interface-e-experiencia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Interface and user experience · Runavolt">
+<meta property="og:description" content="Trace a click from browser state to a validated and persisted change.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/en/estudos/05-interface-e-experiencia.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/05-interface-e-experiencia.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/05-interface-e-experiencia.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/05-interface-e-experiencia.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/" aria-current="page">Study blog</a>
+      <a class="nav-author" href="../../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/05-interface-e-experiencia.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/05-interface-e-experiencia.html" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/estudos/05-interface-e-experiencia.html">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Study blog</a> · 05</p>
+<h1>Interface and user experience</h1><p class="lead">Trace a click from browser state to a validated and persisted change.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="what-to-distinguish-in-the-current-interface">What to distinguish in the current interface</h2>
+<p>Ticket context and photo context are separate. In Evidence, a note can describe an individual attachment while preserving its caption and source. In the Context form, suggestions come from records and become accepted only after human review. Dark mode and responsive layout also need to work in WebView. See <a href="./11-evidencias-multimidia.html">Evidence</a>.</p>
+<h2 id="5-1-interface-components">5.1 Interface components</h2>
+<div class="table-wrap"><table><thead><tr><th>Screen</th><th>Structure</th><th>Behavior</th><th>Style</th></tr></thead><tbody><tr><td>Setup</td><td><code>web/setup.html</code></td><td><code>web/setup.js</code></td><td><code>web/setup.css</code></td></tr><tr><td>Ticket Center</td><td><code>web/cases.html</code></td><td><code>web/cases.js</code></td><td><code>web/cases.css</code></td></tr><tr><td>History</td><td><code>web/history.html</code></td><td><code>web/history.js</code></td><td>Stylesheets linked in the HTML</td></tr><tr><td>Monthly review</td><td><code>web/closing.html</code></td><td><code>web/closing.js</code></td><td><code>web/closing.css</code></td></tr><tr><td>Draft</td><td><code>web/draft.html</code></td><td><code>web/draft.js</code></td><td><code>web/draft.css</code></td></tr></tbody></table></div>
+<p>The server delivers these files directly. JavaScript uses the DOM without React or Vue in this code. The DOM is the browser’s in-memory representation of the HTML elements. Changing a node changes the display.</p>
+<h2 id="5-2-five-steps-for-reading-the-ticket-center">5.2 Five steps for reading the Ticket Center</h2>
+<p>Open <span title="Referência a material não publicado">cases.js</span> and follow these steps:</p>
+<ol><li><strong>Helpers:</strong> <code>$</code> finds an element by ID, <code>node</code> creates elements and <code>button</code> associates actions.</li><li><strong>State:</strong> <code>model</code>, <code>selected</code>, <code>detail</code>, <code>tab</code> and <code>contextDirty</code> store the current UI state.</li><li><strong>Network:</strong> the wrapper adds the API path, applies a timeout and turns HTTP failures into exceptions. Public examples use fictional paths.</li><li><strong>Rendering:</strong> <code>renderList</code> and <code>renderDetail</code> display current state as elements.</li><li><strong>Interaction:</strong> events change filters, open tickets or submit actions. The response updates the display.</li></ol>
+<h3 id="local-state-and-database-state">Local state and database state</h3>
+<p>Typing changes the form. Saving persists a change the server accepts. Closing the screen before saving can discard what was entered.</p>
+<p>Pressing Tab to take a suggestion only fills the field. Saving records the human confirmation.</p>
+<h2 id="5-3-an-update-from-click-to-persistence">5.3 An update from click to persistence</h2>
+<div class="code-block"><pre><code class="language-text">clique “Registrar atualização”
+  → formulário de nota
+  → coleta dos campos e da versão lida
+  → POST JSON
+  → validação HTTP
+  → CaseBoard.change
+  → transação SQLite e incremento da versão
+  → detalhe atualizado em JSON
+  → renderização</code></pre></div>
+<p>Form validation guides the user. The server makes the final decision because requests can also arrive without using the UI.</p>
+<p><code>listRequest</code> and <code>detailRequest</code> help handle asynchronous responses. If a user changes selection quickly, an older response must not replace the current detail. Response ordering matters even for one user.</p>
+<h2 id="5-4-render-untrusted-text-safely">5.4 Render untrusted text safely</h2>
+<p>The <code>node</code> helper sets <code>textContent</code>. A message with <code>&lt;script&gt;</code> appears as text. <code>innerHTML</code> interprets markup and requires additional care around untrusted input.</p>
+<p>The CSP restrictions in <code>src/cases/http.mjs</code> go to the browser in response headers. Safe rendering and restrictive headers work together.</p>
+<h2 id="5-5-interface-choices-that-reflect-the-workflow">5.5 Interface choices that reflect the workflow</h2>
+<ul><li><strong>Date submitted</strong> and <strong>date of service</strong> have separate labels.</li><li>A <strong>suggested location</strong> must be confirmed.</li><li><strong>Missing context</strong> and <strong>work in progress</strong> describe different conditions.</li><li><strong>Evidence</strong> brings attachments and source linking together.</li><li><strong>More actions</strong> groups occasional operations and keeps the primary action visible.</li><li><strong>Archive</strong> preserves sources and allows restoration when appropriate. Merging duplicate tickets has a separate trail.</li></ul>
+<p>These choices expose product rules in the interface. Clear visual design still needs to distinguish dates, stages and confirmations.</p>
+<h2 id="5-6-history-and-monthly-review">5.6 History and monthly review</h2>
+<p>Opening media in History does not link it to a ticket. Choosing a source, selecting a ticket, creating one and ignoring a source are distinct actions. Proximity in time can suggest context. The link still needs confirmation.</p>
+<p>During monthly review:</p>
+<ol><li>Review sources and attachments under <strong>To review</strong>.</li><li>Confirm to move the item to <strong>Checked</strong> and advance the queue.</li><li>Extract context and media for manual use.</li><li>Optional draft issuance in the dashboard adds decisions, narrative and print checks.</li><li>Changes to sources require another review.</li></ol>
+<p><code>web/draft.js</code> displays a draft the browser can print or save as PDF. DOCX generation and approval of the narrative are separate operations.</p>
+<h2 id="5-7-accessibility-and-responsive-behavior-in-code">5.7 Accessibility and responsive behavior in code</h2>
+<p>Look for native <code>button</code> elements, focus after actions, <code>aria-pressed</code>, notices and styles for narrow widths. Keyboard navigation and written state make the tool easier to use.</p>
+<p><strong>Exercise:</strong> decide what should persist after a refresh and what can live only during the interaction, such as the selected tab or a search filter. Compare your choices with the interface files.</p>
+<h3 id="one-visual-identity-across-different-surfaces">One visual identity across different surfaces</h3>
+<p>In Campo Orbital, accent colors mark focus, selection and action. The ticket queue prioritizes comparing requests. The blog index uses numbers, headings and descriptions to guide reading. Android displays the same web interface, with native launch and connection messaging.</p>
+<p>Short motion reinforces state. Under <code>prefers-reduced-motion</code>, the blog entrance is static while the content stays available. Test the index by pressing Tab, filtering articles and checking visible focus at a mobile width.</p></article>
+<aside class="toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#what-to-distinguish-in-the-current-interface">What to distinguish in the current interface</a></li><li><a href="#5-1-interface-components">5.1 Interface components</a></li><li><a href="#5-2-five-steps-for-reading-the-ticket-center">5.2 Five steps for reading the Ticket Center</a></li><li><a href="#5-3-an-update-from-click-to-persistence">5.3 An update from click to persistence</a></li><li><a href="#5-4-render-untrusted-text-safely">5.4 Render untrusted text safely</a></li><li><a href="#5-5-interface-choices-that-reflect-the-workflow">5.5 Interface choices that reflect the workflow</a></li><li><a href="#5-6-history-and-monthly-review">5.6 History and monthly review</a></li><li><a href="#5-7-accessibility-and-responsive-behavior-in-code">5.7 Accessibility and responsive behavior in code</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/">Study blog</a>
+      <a href="../../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

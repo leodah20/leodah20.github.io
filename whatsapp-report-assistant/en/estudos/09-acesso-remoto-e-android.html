@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote access and Android · Runavolt</title>
+<meta name="description" content="Follow the route from the Android app or browser to the computer running the Ticket Center.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/09-acesso-remoto-e-android.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Remote access and Android · Runavolt">
+<meta property="og:description" content="Follow the route from the Android app or browser to the computer running the Ticket Center.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/en/estudos/09-acesso-remoto-e-android.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/09-acesso-remoto-e-android.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/09-acesso-remoto-e-android.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/09-acesso-remoto-e-android.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/" aria-current="page">Study blog</a>
+      <a class="nav-author" href="../../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/09-acesso-remoto-e-android.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/09-acesso-remoto-e-android.html" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/estudos/09-acesso-remoto-e-android.html">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Study blog</a> · 09</p>
+<h1>Remote access and Android</h1><p class="lead">Follow the route from the Android app or browser to the computer running the Ticket Center.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="from-5g-to-the-same-ticket-center">From 5G to the same Ticket Center</h2>
+<p>Think of the reception desk in a building. The address gets you there, the door protects the entrance and your credentials determine where you can go. In the pilot, the APK opens the Ticket Center’s HTTPS address. The database and server stay on the computer.</p>
+<figure class="diagram"><figcaption>Mermaid diagram</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Open full screen</button><div class="diagram-canvas"><p class="diagram-loading">Loading diagram…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
+  A[Android or browser] --&gt;|HTTPS| B[Tunnel gateway]
+  B --&gt; C[Agent on the computer]
+  C --&gt; D[Ticket Center bridge]
+  D --&gt;|Allowed route and session| E[Local API]
+  E --&gt; F[(SQLite and evidence)]</code></pre></template></div><p class="diagram-hint" hidden>Scroll horizontally to explore the diagram.</p><dialog class="diagram-viewer" aria-label="Full-screen Mermaid diagram"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Fit to screen</button><button type="button" class="diagram-button diagram-close" autofocus>Close</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+<p>The <strong>tunnel</strong> brings traffic to the computer without making the collector port public. The <strong>bridge</strong> forwards an explicit set of routes, with login and request checks. The <strong>collector</strong> archives sources and runs the application. Turning the computer off removes the origin, even if the address still resolves. SQLite and Ollama stay local. See the <a href="https://ngrok.com/docs/gateway/endpoints/http">ngrok HTTPS endpoint documentation</a>.</p>
+<h2 id="two-access-paths-two-boundaries">Two access paths, two boundaries</h2>
+<div class="table-wrap"><table><thead><tr><th>Access</th><th>First control</th><th>Still required</th></tr></thead><tbody><tr><td>Private, through Tailscale Serve</td><td>Authorized device and account within the tailnet</td><td>Application permissions and an available server</td></tr><tr><td>Pilot without VPN, through an HTTPS tunnel</td><td>Public address and valid certificate</td><td>Individual login, session, permissions and an available server</td></tr><tr><td>GitHub Pages</td><td>Public documentation</td><td>Static pages without a connection to the live API</td></tr></tbody></table></div>
+<p>A VPN places a device on a private network. The application tunnel delivers only the service explicitly forwarded. Local access remains useful for troubleshooting when the remote edge or mobile connection is unavailable.</p>
+<h2 id="when-the-apk-needs-an-update">When the APK needs an update</h2>
+<p>A fix to HTML or CSS served by the Ticket Center can appear in the browser and app without a reinstall. Changes to the launch screen, compiled URL, WebView behavior or bundled resources can require a new APK. Test an authenticated flow in both interfaces and distinguish a fresh install from an upgrade. The <span title="Referência a material não publicado">private panel documentation</span> describes the private network option.</p>
+<h2 id="exercise-works-on-the-pc-fails-on-5g">Exercise: works on the PC, fails on 5G</h2>
+<p>The local app opens. On 5G, the login page loads but the ticket list returns 401. Which part has already responded?</p>
+<p><strong>Answer:</strong> DNS, HTTPS and the response path to the browser are working for that request. The 401 points to missing or invalid authentication for the ticket list. Check the session and that request before restarting processes. Failure to establish HTTPS would be a different symptom.</p></article>
+<aside class="toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#from-5g-to-the-same-ticket-center">From 5G to the same Ticket Center</a></li><li><a href="#two-access-paths-two-boundaries">Two access paths, two boundaries</a></li><li><a href="#when-the-apk-needs-an-update">When the APK needs an update</a></li><li><a href="#exercise-works-on-the-pc-fails-on-5g">Exercise: works on the PC, fails on 5G</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/">Study blog</a>
+      <a href="../../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

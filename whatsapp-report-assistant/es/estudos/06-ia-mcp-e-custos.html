@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA, MCP y costos · Runavolt</title>
+<meta name="description" content="Entiende las solicitudes al modelo local, el MCP de lectura y los costes separados de programar con IA.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/06-ia-mcp-e-custos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="IA, MCP y costos · Runavolt">
+<meta property="og:description" content="Entiende las solicitudes al modelo local, el MCP de lectura y los costes separados de programar con IA.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/es/estudos/06-ia-mcp-e-custos.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/06-ia-mcp-e-custos.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/06-ia-mcp-e-custos.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/06-ia-mcp-e-custos.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/06-ia-mcp-e-custos.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/06-ia-mcp-e-custos.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/06-ia-mcp-e-custos.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 06</p>
+<h1>IA, MCP y costos</h1><p class="lead">Entiende las solicitudes al modelo local, el MCP de lectura y los costes separados de programar con IA.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="modelo-transcripcion-y-monitoreo">Modelo, transcripción y monitoreo</h2>
+<p>Qwen es el modelo de lenguaje. La captura y la transcripción son partes separadas. Cuando se habilita la transcripción local, puede aportar fragmentos de habla. Una transcripción parcial no confirma lo que aparece en la imagen. Consultar el catálogo de Ollama comprueba la disponibilidad sin ejecutar inferencia. Consulta <a href="./11-evidencias-multimidia.html">Evidencias</a> y <a href="./13-backup-e-continuidade.html">Continuidad</a>.</p>
+<h2 id="6-1-dos-usos-independientes-de-la-ia">6.1 Dos usos independientes de la IA</h2>
+<div class="table-wrap"><table><thead><tr><th>Uso</th><th>Componente</th><th>Contexto</th><th>Facturación</th></tr></thead><tbody><tr><td>Programar y estudiar código</td><td>Modelo elegido en OpenCode, Codex o Claude</td><td>Conversación, archivos y resultados de herramientas</td><td>Depende del proveedor y de la autenticación</td></tr><tr><td>Organizar fuentes y sugerir redacción</td><td>Modelo configurado para el colector en Ollama</td><td>Texto que proporciona la aplicación</td><td>Un modelo realmente local usa hardware y energía sin cargos de tokens de API remota</td></tr></tbody></table></div>
+<p>Una clave de API de OpenAI en el entorno de programación deja intacto el modelo del colector. El análisis usa <code>CONFIG.ollamaURL</code> y <code>CONFIG.model</code>. El colector funciona por separado del cliente de programación.</p>
+<h2 id="6-2-solicitud-de-extraccion-literal">6.2 Solicitud de extracción literal</h2>
+<p>En <span title="Referência a material não publicado">assistant.mjs</span>, <code>analyzeSources</code> envía una solicitud de inferencia a Ollama. El cuerpo incluye modelo, mensajes, esquema de salida, opciones y <code>stream: false</code>. Las rutas de ejemplo son ficticias.</p>
+<ul><li><strong>Mensaje system:</strong> delimita la tarea, los datos no confiables y las deducciones sin respaldo.</li><li><strong>Mensaje user:</strong> aporta JSON con índices, texto, tipo, fecha e indicación de aclaración.</li><li><strong><code>format</code>:</strong> solicita JSON restringido por un esquema.</li><li><strong><code>temperature: 0</code>:</strong> reduce la variación. La veracidad y el determinismo absoluto requieren comprobaciones propias.</li><li><strong><code>num_ctx</code>:</strong> ventana de contexto configurada.</li><li><strong><code>num_predict</code>:</strong> límite de generación solicitado.</li><li><strong>Timeout:</strong> limita la espera del cliente.</li></ul>
+<p><code>validateAnalysis</code> comprueba el número de incidencias, los índices, los vínculos y que las citas estén en el texto recibido. Los hechos inválidos se filtran, los campos ausentes quedan vacíos y algunos errores estructurales invalidan el análisis.</p>
+<p>Una cita literal acredita lo que se escribió. La verificación técnica del hecho requiere evidencia y revisión humana.</p>
+<h2 id="6-3-las-sugerencias-de-redaccion-tienen-otro-contrato">6.3 Las sugerencias de redacción tienen otro contrato</h2>
+<p><span title="Referência a material não publicado">report-assist.mjs</span> consulta los detalles del modelo y exige identificar un GGUF local, rechazando alias remotos. Prepara la evidencia textual y solicita <code>narrative</code> y <code>questions</code>.</p>
+<p>El presupuesto de contexto es aproximado. Las fuentes y actualizaciones pueden recortarse y la salida indica <code>limited</code>. La solicitud no interpreta automáticamente el contenido visual de los adjuntos. Las sugerencias se devuelven para revisión sin guardar ni aprobar.</p>
+<p>La comprobación explícita de GGUF corresponde a la ruta de redacción. El extractor <code>analyzeSources</code> tiene su propia solicitud y validación.</p>
+<h2 id="6-4-los-datos-no-conceden-autoridad">6.4 Los datos no conceden autoridad</h2>
+<p>Un mensaje puede pedir que se ignoren instrucciones anteriores. Ese texto se trata como dato. El modelo no dispone de herramientas genéricas de shell, SQL, acceso a archivos o envío de mensajes externos.</p>
+<p><code>src/app.mjs</code> controla el envío real. Exige grupo configurado, autorización, estado activo, tipo de mensaje permitido y formato y estado compatibles. La aplicación controla las acciones y destinos independientemente de lo que proponga el modelo.</p>
+<h2 id="6-5-que-significa-mcp-aqui">6.5 Qué significa MCP aquí</h2>
+<p>MCP normaliza cómo un cliente descubre y llama herramientas. <span title="Referência a material não publicado">server.py</span> usa <strong>stdio</strong>. El cliente inicia Python y se comunica por entrada y salida estándar. Esta integración no usa un puerto HTTP para MCP.</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Qué devuelve</th><th>Límites</th></tr></thead><tbody><tr><td>Estado de captura</td><td>Estado guardado por el colector</td><td>No abre QR ni datos de sesión. El estado operativo puede ser privado</td></tr><tr><td>Fuentes del mes</td><td>Fuentes de un período de informe</td><td>Paginación de hasta 50 por llamada</td></tr><tr><td>Incidencias</td><td>Elementos propuestos y preguntas</td><td>Hasta 50, pendientes de confirmación humana</td></tr><tr><td>Evidencia de imagen</td><td>Imagen archivada</td><td>JPEG/PNG/WebP, hasta 4 MB</td></tr></tbody></table></div>
+<p>MCP abre SQLite en modo de lectura. Esto impide editar mediante esas herramientas. Los resultados siguen entrando en el contexto del modelo, por lo que el uso remoto requiere autorización específica para esos datos.</p>
+<h2 id="6-6-puede-gastar-creditos-mi-clave-de-api-de-openai">6.6 ¿Puede gastar créditos mi clave de API de OpenAI?</h2>
+<p>Si OpenCode se autentica con una clave de API de OpenAI y llama a un modelo de esa API, el uso suele facturarse al proyecto o cuenta de API de la clave. La facturación de ChatGPT es independiente. Comprueba proveedor, autenticación, modelo y cuenta de facturación en tu interfaz.</p>
+<p>El código público no muestra saldo, clave elegida por OpenCode ni precio de la sesión. Puedes estudiar el capítulo sin abrir una clave.</p>
+<h3 id="que-suele-generar-consumo">¿Qué suele generar consumo?</h3>
+<ul><li>Hacer una pregunta al modelo.</li><li>Pedir análisis, generación o cambios de código.</li><li>Enviar historial, instrucciones, código y resultados de herramientas como contexto.</li><li>Continuar con llamadas, reintentos o agentes.</li></ul>
+<p>Una tarea puede requerir varias llamadas. Leer un archivo local es una operación de herramienta. Usar ese contenido en una llamada posterior puede sumar tokens de entrada. Una aplicación inactiva normalmente no realiza inferencia por sí sola, aunque las extensiones o automatizaciones en segundo plano pueden hacer llamadas.</p>
+<h3 id="como-estimar-el-coste">Cómo estimar el coste</h3>
+<div class="code-block"><pre><code class="language-text">custo aproximado =
+  tokens de entrada sem cache × tarifa de entrada
+  + tokens de entrada em cache × tarifa de cache aplicável
+  + tokens de saída × tarifa de saída
+  + outros itens cobrados pelo serviço utilizado, quando houver</code></pre></div>
+<p>Las tarifas suelen expresarse por millón de tokens. Convierte la unidad antes de multiplicar. El razonamiento, la caché y los cargos por herramientas varían por modelo y servicio. Los tokens son unidades del modelo y no cuentan palabras o caracteres de forma exacta.</p>
+<p>Consulta <a href="https://platform.openai.com/usage">Usage</a>, <a href="https://platform.openai.com/settings/organization/billing/overview">Billing</a> y los <a href="https://openai.com/api/pricing/">precios oficiales</a>. Elige organización, proyecto y período correctos. Comprueba la política vigente antes de confiar en que una alerta de presupuesto interrumpa el gasto.</p>
+<h3 id="como-estudiar-con-un-consumo-mas-previsible">Cómo estudiar con un consumo más previsible</h3>
+<ol><li>Usa los capítulos locales como guía inicial.</li><li>Pregunta por una función o un flujo y señala el archivo.</li><li>Evita reenviar el repositorio entero para preguntas pequeñas.</li><li>Elige el modelo conscientemente y controla el consumo por período.</li><li>Verifica el proveedor real. El script opcional <code>scripts/windows/opencode.ps1</code> elige un identificador concreto, que puede pertenecer a otro proveedor.</li></ol>
+<p>Leer documentación local en el editor no requiere inferencia. Pedir una explicación o ampliación a un modelo puede generar cargos.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#modelo-transcripcion-y-monitoreo">Modelo, transcripción y monitoreo</a></li><li><a href="#6-1-dos-usos-independientes-de-la-ia">6.1 Dos usos independientes de la IA</a></li><li><a href="#6-2-solicitud-de-extraccion-literal">6.2 Solicitud de extracción literal</a></li><li><a href="#6-3-las-sugerencias-de-redaccion-tienen-otro-contrato">6.3 Las sugerencias de redacción tienen otro contrato</a></li><li><a href="#6-4-los-datos-no-conceden-autoridad">6.4 Los datos no conceden autoridad</a></li><li><a href="#6-5-que-significa-mcp-aqui">6.5 Qué significa MCP aquí</a></li><li><a href="#6-6-puede-gastar-creditos-mi-clave-de-api-de-openai">6.6 ¿Puede gastar créditos mi clave de API de OpenAI?</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

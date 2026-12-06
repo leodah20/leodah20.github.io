@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity and permissions · Runavolt</title>
+<meta name="description" content="Understand login, sessions, permissions and who performed each action.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/10-identidade-e-permissoes.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Identity and permissions · Runavolt">
+<meta property="og:description" content="Understand login, sessions, permissions and who performed each action.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/en/estudos/10-identidade-e-permissoes.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/10-identidade-e-permissoes.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/10-identidade-e-permissoes.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/10-identidade-e-permissoes.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/" aria-current="page">Study blog</a>
+      <a class="nav-author" href="../../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/10-identidade-e-permissoes.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/10-identidade-e-permissoes.html" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/estudos/10-identidade-e-permissoes.html">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Study blog</a> · 10</p>
+<h1>Identity and permissions</h1><p class="lead">Understand login, sessions, permissions and who performed each action.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="login-session-and-authorization">Login, session and authorization</h2>
+<p><strong>Authentication</strong> identifies the account. A <strong>session</strong> lets the application recognize that account on later requests. <strong>Authorization</strong> decides whether the account can take this action on this ticket. <strong>Attribution</strong> records who performed the accepted action. A cookie, IP address and role each provide different information.</p>
+<figure class="diagram"><figcaption>Mermaid diagram</figcaption><button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Open full screen</button><div class="diagram-canvas"><p class="diagram-loading">Loading diagram…</p><template class="diagram-source"><pre><code class="language-mermaid">flowchart LR
+  R[Request] --&gt; S{Valid session?}
+  S --&gt;|No| N[Login or 401]
+  S --&gt;|Yes| P{Permission for action?}
+  P --&gt;|No| D[403]
+  P --&gt;|Yes| A[Perform and attribute to account]</code></pre></template></div><p class="diagram-hint" hidden>Scroll horizontally to explore the diagram.</p><dialog class="diagram-viewer" aria-label="Full-screen Mermaid diagram"><div class="diagram-viewer-bar"><button type="button" class="diagram-button diagram-fit" aria-pressed="false">Fit to screen</button><button type="button" class="diagram-button diagram-close" autofocus>Close</button></div><div class="diagram-viewer-body"></div></dialog><noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript></figure>
+<h2 id="least-privilege-in-practice">Least privilege in practice</h2>
+<p>A collaborator can read the support team’s tickets and add a note while account administration stays separate. The category is specific to this fictional company’s workflow. The server checks permission for the actual ticket being modified. Hiding a button helps users navigate, while authorization is enforced on the server.</p>
+<p>The Operations Console has its own boundary. Administrative login to the remote Ticket Center grants no route to that console over the APK or the tunnel. Inventory, traffic and diagnostic data stay outside the remote application. See the <span title="Referência a material não publicado">private panel documentation</span> for the private network route.</p>
+<h2 id="record-who-did-what-without-collecting-secrets">Record who did what without collecting secrets</h2>
+<p>The authenticated session provides the profile. The observed address can help diagnose a connection. Multiple accounts may share an egress IP, and one account can alternate between Wi-Fi and 5G. Keep only the trail needed to explain an action. Keep passwords, cookies, tokens and ticket contents out of teaching HTTP logs.</p>
+<p>Discard invalid sessions as appropriate and check each action. Session cookies and origin checks cover different controls. A legitimate session still needs authorization. See the <a href="https://owasp.org/projects/top-ten">OWASP Top 10</a> guidance on access control and authentication.</p>
+<h2 id="exercise-build-the-test-matrix">Exercise: build the test matrix</h2>
+<p>Use a fictional database and compare opening the page without a session, saving a note as a read-only account and saving as an authorized account. Compare web and Android.</p>
+<p><strong>Expected:</strong> login or 401 when signed out, denial without a write for read-only, and a saved note with attribution for the authorized account. The administrative console must remain outside the forwarded routes in all cases.</p></article>
+<aside class="toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#login-session-and-authorization">Login, session and authorization</a></li><li><a href="#least-privilege-in-practice">Least privilege in practice</a></li><li><a href="#record-who-did-what-without-collecting-secrets">Record who did what without collecting secrets</a></li><li><a href="#exercise-build-the-test-matrix">Exercise: build the test matrix</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/">Study blog</a>
+      <a href="../../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

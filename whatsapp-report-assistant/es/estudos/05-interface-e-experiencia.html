@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interfaz y experiencia de usuario · Runavolt</title>
+<meta name="description" content="Sigue un clic desde el estado del navegador hasta una modificación validada y guardada.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/05-interface-e-experiencia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Interfaz y experiencia de usuario · Runavolt">
+<meta property="og:description" content="Sigue un clic desde el estado del navegador hasta una modificación validada y guardada.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt-blog-publico/es/estudos/05-interface-e-experiencia.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt-blog-publico/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt-blog-publico/estudos/05-interface-e-experiencia.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt-blog-publico/en/estudos/05-interface-e-experiencia.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt-blog-publico/es/estudos/05-interface-e-experiencia.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/05-interface-e-experiencia.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/05-interface-e-experiencia.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/05-interface-e-experiencia.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 05</p>
+<h1>Interfaz y experiencia de usuario</h1><p class="lead">Sigue un clic desde el estado del navegador hasta una modificación validada y guardada.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="que-distinguir-en-la-interfaz-actual">Qué distinguir en la interfaz actual</h2>
+<p>El contexto de la incidencia y el de una foto son distintos. En Evidencias, una nota puede describir un adjunto manteniendo la descripción y el origen. En el formulario de Contexto, las sugerencias proceden de los registros y requieren aceptación humana. El tema oscuro y el diseño adaptable también deben funcionar en WebView. Consulta <a href="./11-evidencias-multimidia.html">Evidencias</a>.</p>
+<h2 id="5-1-componentes-de-la-interfaz">5.1 Componentes de la interfaz</h2>
+<div class="table-wrap"><table><thead><tr><th>Pantalla</th><th>Estructura</th><th>Comportamiento</th><th>Estilo</th></tr></thead><tbody><tr><td>Configuración</td><td><code>web/setup.html</code></td><td><code>web/setup.js</code></td><td><code>web/setup.css</code></td></tr><tr><td>Central</td><td><code>web/cases.html</code></td><td><code>web/cases.js</code></td><td><code>web/cases.css</code></td></tr><tr><td>Historial</td><td><code>web/history.html</code></td><td><code>web/history.js</code></td><td>Hojas enlazadas desde el HTML</td></tr><tr><td>Cierre</td><td><code>web/closing.html</code></td><td><code>web/closing.js</code></td><td><code>web/closing.css</code></td></tr><tr><td>Borrador</td><td><code>web/draft.html</code></td><td><code>web/draft.js</code></td><td><code>web/draft.css</code></td></tr></tbody></table></div>
+<p>El servidor entrega los archivos directamente. El JavaScript usa el DOM sin React ni Vue en este código. El DOM es la representación en memoria de los elementos HTML. Cambiar un nodo cambia la pantalla.</p>
+<h2 id="5-2-cinco-pasos-para-leer-la-central">5.2 Cinco pasos para leer la Central</h2>
+<p>Abre <span title="Referência a material não publicado">cases.js</span> y sigue estos pasos:</p>
+<ol><li><strong>Funciones auxiliares:</strong> <code>$</code> encuentra elementos por ID, <code>node</code> crea elementos y <code>button</code> asocia acciones.</li><li><strong>Estado:</strong> <code>model</code>, <code>selected</code>, <code>detail</code>, <code>tab</code> y <code>contextDirty</code> guardan el estado actual de la interfaz.</li><li><strong>Red:</strong> la función agrega la ruta de la API, limita la espera y convierte fallos HTTP en excepciones. Los ejemplos públicos usan rutas ficticias.</li><li><strong>Renderizado:</strong> <code>renderList</code> y <code>renderDetail</code> representan el estado mediante elementos.</li><li><strong>Interacción:</strong> los eventos cambian filtros, abren incidencias o envían acciones. La respuesta actualiza la vista.</li></ol>
+<h3 id="estado-local-y-estado-de-base-de-datos">Estado local y estado de base de datos</h3>
+<p>Escribir cambia el formulario. Guardar persiste el cambio que acepta el servidor. Cerrar antes de guardar puede descartar lo escrito.</p>
+<p>Aceptar una sugerencia con Tab solo rellena el campo. Guardar registra la confirmación humana.</p>
+<h2 id="5-3-una-actualizacion-desde-el-clic-hasta-la-escritura">5.3 Una actualización desde el clic hasta la escritura</h2>
+<div class="code-block"><pre><code class="language-text">clique “Registrar atualização”
+  → formulário de nota
+  → coleta dos campos e da versão lida
+  → POST JSON
+  → validação HTTP
+  → CaseBoard.change
+  → transação SQLite e incremento da versão
+  → detalhe atualizado em JSON
+  → renderização</code></pre></div>
+<p>La validación del formulario orienta. El servidor toma la decisión final porque también puede recibir solicitudes sin pasar por la interfaz.</p>
+<p><code>listRequest</code> y <code>detailRequest</code> controlan respuestas asíncronas. Si la persona cambia de selección rápidamente, una respuesta anterior no debe sustituir el detalle actual. El orden de llegada importa incluso para un solo usuario.</p>
+<h2 id="5-4-representar-texto-de-forma-segura">5.4 Representar texto de forma segura</h2>
+<p>La función <code>node</code> usa <code>textContent</code>. Un mensaje que contiene <code>&lt;script&gt;</code> se muestra como texto. <code>innerHTML</code> interpreta marcado y requiere más cuidado con entradas no confiables.</p>
+<p>Las restricciones CSP de <code>src/cases/http.mjs</code> llegan al navegador mediante encabezados. El renderizado seguro y los encabezados restrictivos se complementan.</p>
+<h2 id="5-5-decisiones-de-interfaz-que-reflejan-el-trabajo">5.5 Decisiones de interfaz que reflejan el trabajo</h2>
+<ul><li><strong>Fecha de registro</strong> y <strong>fecha del servicio</strong> tienen etiquetas separadas.</li><li>Un <strong>lugar sugerido</strong> requiere confirmación.</li><li><strong>Falta de contexto</strong> y <strong>trabajo en curso</strong> describen situaciones distintas.</li><li><strong>Evidencias</strong> reúne adjuntos y vínculos a fuentes.</li><li><strong>Más acciones</strong> agrupa operaciones ocasionales y deja visible la acción principal.</li><li><strong>Archivar</strong> conserva las fuentes y permite restaurar cuando corresponde. La unión de duplicados tiene un registro propio.</li></ul>
+<p>Estas decisiones muestran reglas del producto. El diseño visual debe distinguir fechas, etapas y confirmaciones.</p>
+<h2 id="5-6-historial-y-cierre">5.6 Historial y cierre</h2>
+<p>Abrir un archivo en el Historial no lo vincula a una incidencia. Elegir una fuente, seleccionar una incidencia, crear una nueva e ignorar una fuente son acciones distintas. La cercanía temporal puede sugerir contexto. El vínculo requiere confirmación.</p>
+<p>Durante el cierre:</p>
+<ol><li>Revisa fuentes y adjuntos en <strong>Pendientes de revisión</strong>.</li><li>Confirma para llevar el elemento a <strong>Revisados</strong> y avanzar en la cola.</li><li>Extrae contexto y archivos para su uso manual.</li><li>La emisión opcional del borrador añade decisiones, redacción y comprobaciones de impresión.</li><li>Si cambian las fuentes, revisa de nuevo.</li></ol>
+<p><code>web/draft.js</code> muestra un borrador que el navegador puede imprimir o guardar como PDF. La generación de DOCX y la aprobación de la redacción son operaciones distintas.</p>
+<h2 id="5-7-accesibilidad-y-adaptacion-en-el-codigo">5.7 Accesibilidad y adaptación en el código</h2>
+<p>Busca elementos <code>button</code> nativos, el foco tras una acción, <code>aria-pressed</code>, avisos y estilos para pantallas estrechas. La navegación por teclado y los estados escritos hacen la herramienta más fácil de usar.</p>
+<p><strong>Ejercicio:</strong> decide qué debe persistir tras recargar y qué puede quedarse durante la interacción, como la pestaña activa o un filtro. Compara tus decisiones con los archivos de la interfaz.</p>
+<h3 id="una-identidad-en-superficies-distintas">Una identidad en superficies distintas</h3>
+<p>En Campo Orbital, el color de acento indica foco, selección o acción. La cola prioriza comparar incidencias. El índice del blog usa números, títulos y descripciones para orientar la lectura. Android muestra la misma interfaz web, con apertura y mensaje de conexión nativos.</p>
+<p>El movimiento breve refuerza el estado. Con <code>prefers-reduced-motion</code>, la entrada del blog es estática y conserva el contenido. En el índice, usa Tab, filtra un artículo y comprueba que el foco siga visible en un ancho móvil.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#que-distinguir-en-la-interfaz-actual">Qué distinguir en la interfaz actual</a></li><li><a href="#5-1-componentes-de-la-interfaz">5.1 Componentes de la interfaz</a></li><li><a href="#5-2-cinco-pasos-para-leer-la-central">5.2 Cinco pasos para leer la Central</a></li><li><a href="#5-3-una-actualizacion-desde-el-clic-hasta-la-escritura">5.3 Una actualización desde el clic hasta la escritura</a></li><li><a href="#5-4-representar-texto-de-forma-segura">5.4 Representar texto de forma segura</a></li><li><a href="#5-5-decisiones-de-interfaz-que-reflejan-el-trabajo">5.5 Decisiones de interfaz que reflejan el trabajo</a></li><li><a href="#5-6-historial-y-cierre">5.6 Historial y cierre</a></li><li><a href="#5-7-accesibilidad-y-adaptacion-en-el-codigo">5.7 Accesibilidad y adaptación en el código</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
