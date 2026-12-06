@@ -624,3 +624,49 @@ main{
   color: inherit;
   font-weight: 700;
 }
+
+.portfolio-languages--home {
+  align-items: center;
+  margin: 0;
+}
+
+.portfolio-languages__label {
+  color: var(--fg);
+  font-size: .875rem;
+  font-weight: 700;
+  margin-inline-end: .25rem;
+}
+
+.portfolio-languages--home a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .65rem;
+  border: 1px solid color-mix(in srgb, var(--accent-3) 54%, var(--border));
+  border-radius: var(--r-ctrl, var(--radius));
+  background: var(--bg-raised);
+  color: var(--fg);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.portfolio-languages--home a[aria-current="page"] {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.portfolio-languages--home a:hover {
+  border-color: var(--accent-3);
+  text-decoration: underline;
+}
+
+.portfolio-languages--home a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .portfolio-languages--home .portfolio-languages__label {
+    flex-basis: 100%;
+  }
+}

@@ -32,20 +32,20 @@ for (const [index, [locale]] of languages.entries()) {
     const href = index ? '../' + targets[i].slice(2) : targets[i];
     const current = index === i ? ' aria-current="page"' : '';
     return `<a lang="${code}" hreflang="${code}" href="${href}"${current}>${label}</a>`;
-  }).join(' · ');
-  const selector = `<!-- languages:start --><nav class="portfolio-languages" aria-label="${langText[index]}">${options}</nav><!-- languages:end -->`;
+  }).join('');
+  const selector = `<!-- languages:start --><nav class="portfolio-languages portfolio-languages--home" aria-label="${langText[index]}"><span class="portfolio-languages__label" aria-hidden="true">${langText[index]}</span>${options}</nav><!-- languages:end -->`;
   if (!source.match(menu)) throw new Error('Language navigation marker missing');
   if (!index) {
     fs.writeFileSync(files('index.html'), source.replace(menu, selector));
     continue;
   }
-  let html = source.replace(menu, '').replace('lang="pt-BR"', `lang="${locale}"`)
+  let html = source.replace(menu, '<!-- PORTFOLIO_LANGUAGE_NAV -->').replace('lang="pt-BR"', `lang="${locale}"`)
     .replace(/(href|src)="((?!(?:[\w-]+:|#|\/))[^"]+)"/g, '$1="../$2"')
     .replace(`rel="canonical" href="${canon}"`, `rel="canonical" href="${canon}${locale}/"`);
   const phrases = rows.slice(0, rows.findIndex(([term]) => term === 'Analista de Redes Jr.')).sort((a, b) => b[0].length - a[0].length);
   const re = new RegExp(phrases.map(([value]) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
   html = html.replace(re, translate);
-  html = html.replace('class="window__body hero">', `class="window__body hero">\n      ${selector}`);
+  html = html.replace('<!-- PORTFOLIO_LANGUAGE_NAV -->', selector);
   html = html.replace(/href="\.\.\/blog\//g, 'href="blog/')
     .replace('../js/content.js', 'content.js')
     .replace('../whatsapp-report-assistant/assets/demo-grupo/pc-fila.png', 'runavolt-fila.png')
