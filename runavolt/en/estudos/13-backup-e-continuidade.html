@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup and continuity · Runavolt</title>
+<meta name="description" content="Distinguish a healthy service, a consistent backup and a tested restore.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/en/estudos/13-backup-e-continuidade.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Backup and continuity · Runavolt">
+<meta property="og:description" content="Distinguish a healthy service, a consistent backup and a tested restore.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/en/estudos/13-backup-e-continuidade.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/13-backup-e-continuidade.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/13-backup-e-continuidade.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/13-backup-e-continuidade.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/" aria-current="page">Study blog</a>
+      <a class="nav-author" href="../../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/13-backup-e-continuidade.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/13-backup-e-continuidade.html" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/estudos/13-backup-e-continuidade.html">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Study blog</a> · 13</p>
+<h1>Backup and continuity</h1><p class="lead">Distinguish a healthy service, a consistent backup and a tested restore.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="three-different-signals">Three different signals</h2>
+<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Check</th><th>Still unverified</th></tr></thead><tbody><tr><td>Service responds</td><td>Process and a recent local heartbeat</td><td>Whether work has drained from every queue</td></tr><tr><td>Ollama and model available</td><td>Model appears in catalogue without inference</td><td>Whether analysis interprets individual cases correctly</td></tr><tr><td>Copy verified</td><td>Integrity of a copy made in a consistent state</td><td>Whether evidence can be restored and opened</td></tr></tbody></table></div>
+<p>The <a href="https://docs.ollama.com/api/tags">Ollama model catalogue</a> does not require text generation. Use a separate, on-demand synthetic analysis to check whether inference works. Measure latency and extraction quality separately.</p>
+<h2 id="restore-rehearsal-with-fictional-data">Restore rehearsal with fictional data</h2>
+<ol><li>Create a disposable database with a ticket, an update and a fictional piece of evidence. Use lab-only keys.</li><li>Make a consistent copy using a mechanism that understands SQLite. In WAL mode, copying only the main file while writes are in progress can omit recent changes.</li><li>Restore to an isolated directory. Check integrity, counts, links and whether a media file opens. Keep this work separate from the active collector and database.</li><li>Record time, result and scope. A lab pass establishes the result of that rehearsal. A production schedule and actual backup recovery require separate evidence.</li></ol>
+<p>The <a href="https://www.sqlite.org/wal.html">SQLite WAL documentation</a> explains the database file, write state and checkpoints. The <a href="./03-fluxo-de-dados.html">persistence chapter</a> explains the roles of plaintext columns and keys in recovery.</p>
+<h2 id="what-it-takes-to-operate-independently-of-the-pc">What it takes to operate independently of the PC</h2>
+<p>GitHub Pages hosts the documentation. A lab VM can test CPU architecture, the collector browser and session, SQLite, media, model performance and measured costs with invented data. Before making a production decision, cover persistence, restoration, access control, key custody, privacy, monitoring and rollback. Identify who can recover each secret with authorization.</p>
+<h2 id="exercise-a-green-backup-and-no-restore-evidence">Exercise: a green backup and no restore evidence</h2>
+<p>A file was created today, but there is no recovery report. What status would you present?</p>
+<p><strong>Expected:</strong> recent copy, restoration unverified. Plan an isolated rehearsal and keep the active environment out of the restore test.</p></article>
+<aside class="toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#three-different-signals">Three different signals</a></li><li><a href="#restore-rehearsal-with-fictional-data">Restore rehearsal with fictional data</a></li><li><a href="#what-it-takes-to-operate-independently-of-the-pc">What it takes to operate independently of the PC</a></li><li><a href="#exercise-a-green-backup-and-no-restore-evidence">Exercise: a green backup and no restore evidence</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/">Study blog</a>
+      <a href="../../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

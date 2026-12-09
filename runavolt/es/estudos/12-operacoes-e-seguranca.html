@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operaciones y seguridad · Runavolt</title>
+<meta name="description" content="Lee el inspector HTTP, distingue lo observado en cada capa e investiga el estado de las conexiones.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/es/estudos/12-operacoes-e-seguranca.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Operaciones y seguridad · Runavolt">
+<meta property="og:description" content="Lee el inspector HTTP, distingue lo observado en cada capa e investiga el estado de las conexiones.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/es/estudos/12-operacoes-e-seguranca.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/12-operacoes-e-seguranca.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/12-operacoes-e-seguranca.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/12-operacoes-e-seguranca.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/12-operacoes-e-seguranca.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/12-operacoes-e-seguranca.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/12-operacoes-e-seguranca.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 12</p>
+<h1>Operaciones y seguridad</h1><p class="lead">Lee el inspector HTTP, distingue lo observado en cada capa e investiga el estado de las conexiones.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="lee-una-fila-del-inspector">Lee una fila del inspector</h2>
+<p>El ejemplo utiliza una ruta ficticia y una dirección IP reservada para documentación.</p>
+<div class="table-wrap"><table><thead><tr><th>Campo</th><th>Ejemplo</th><th>Qué indica</th></tr></thead><tbody><tr><td>Capa</td><td>Puente HTTPS</td><td>El intercambio se observó en la entrada remota</td></tr><tr><td>Origen</td><td>198.51.100.24</td><td>Dirección externa observada mediante reenvío de confianza</td></tr><tr><td>Par local</td><td>Loopback</td><td>Par TCP que se conectó al servicio local</td></tr><tr><td>Método, ruta y estado</td><td>GET /api/exemplo/cases → 200</td><td>Esta lectura recibió una respuesta</td></tr><tr><td>Perfil</td><td>Edición</td><td>Perfil de la sesión autenticada cuando se registró el intercambio</td></tr><tr><td>Entrada, salida y duración</td><td>0 B, 2,4 KiB, 18 ms</td><td>Medidas de este intercambio HTTP</td></tr></tbody></table></div>
+<p>Un proxy puede reenviar la dirección de origen. Úsala solo si la solicitud llega por el camino configurado y de confianza. Si el origen no puede determinarse con seguridad, márcalo como no disponible y presenta el par local por separado. La clasificación Android o web describe al cliente aparente y carece de valor como permiso.</p>
+<h2 id="inspeccion-de-aplicaciones-y-captura-de-paquetes">Inspección de aplicaciones y captura de paquetes</h2>
+<p>Un intercambio HTTP puede ocupar varios paquetes y un paquete con ACK no corresponde a una página completa. El mismo intercambio puede verse en el puente y en el colector. El inspector se limita a metadatos de la aplicación. Las tramas Ethernet, el tráfico ajeno y el contenido de mensajes quedan fuera de su alcance. Usa filtros de capa, ruta y estado para comparar observaciones equivalentes.</p>
+<h2 id="comprueba-la-senal-antes-de-bloquear">Comprueba la señal antes de bloquear</h2>
+<p>Un 401 aislado puede corresponder a una sesión vencida. Un 403 puede indicar que se aplicó un permiso correctamente. Un 429 indica que se alcanzó un límite. Revisa la secuencia, la ruta, el perfil disponible y el comportamiento esperado. Los fallos repetidos pueden justificar investigar. Una IP compartida o una automatización legítima pueden hacer que un bloqueo general interrumpa el trabajo.</p>
+<p>El inventario local de puertos y la exposición externa son medidas distintas. Un servicio que escucha en loopback queda dentro del equipo. Un túnel HTTPS puede publicar una ruta elegida. La consola permanece en local y excluye contraseñas, parámetros sensibles y cuerpos de solicitudes. Usa el <a href="https://owasp.org/projects/top-ten">OWASP Top 10</a> al revisar controles y compara estos conceptos con el <a href="./04-http-apis-e-redes.html">capítulo sobre HTTP</a>.</p>
+<h2 id="investiga-cada-conexion-por-separado">Investiga cada conexión por separado</h2>
+<p>En la consola local probada en laboratorio, compara <strong>último intento</strong>, <strong>última lectura correcta</strong> y <strong>próxima ejecución</strong> en cada flujo. Un flujo sin conversación vinculada está inactivo. Un flujo que todavía no consiguió leer permanece sin confirmar. Una lectura correcta puede devolver cero mensajes.</p>
+<p>En un caso ficticio de laboratorio, el conector de incidencias no puede leer su credencial mientras el flujo de conversaciones sigue funcionando. El resumen pide atención y el detalle indica al administrador que revise el almacén local. La cronología registra el resultado y la categoría del error sin guardar la credencial, el mensaje ni la respuesta del proveedor. El administrador puede solicitar otra lectura dentro del límite de frecuencia, con el mismo alcance y los mismos permisos de envío.</p>
+<p>Estas funciones corresponden a la versión evaluada en el laboratorio local. El código público puede ser anterior.</p>
+<h2 id="ejercicio-200-401-y-502-en-el-mismo-minuto">Ejercicio: 200, 401 y 502 en el mismo minuto</h2>
+<p>Una prueba recibe 200 en la página de inicio de sesión, 401 al pedir la lista sin sesión y después 502 en el puente para una petición autorizada. ¿Qué revisarías primero?</p>
+<p><strong>Respuesta:</strong> las dos primeras respuestas pueden ser correctas. El 502 apunta al camino entre el puente y el servidor local. Comprueba el estado del servicio, la hora y la capa antes de restablecer contraseñas o bloquear una IP.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#lee-una-fila-del-inspector">Lee una fila del inspector</a></li><li><a href="#inspeccion-de-aplicaciones-y-captura-de-paquetes">Inspección de aplicaciones y captura de paquetes</a></li><li><a href="#comprueba-la-senal-antes-de-bloquear">Comprueba la señal antes de bloquear</a></li><li><a href="#investiga-cada-conexion-por-separado">Investiga cada conexión por separado</a></li><li><a href="#ejercicio-200-401-y-502-en-el-mismo-minuto">Ejercicio: 200, 401 y 502 en el mismo minuto</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

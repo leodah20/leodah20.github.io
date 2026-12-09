@@ -26,7 +26,7 @@ test("o portfólio continua pessoal e não expõe o painel de Operação", () =>
   const home = read("../index.html");
   assert.match(home, /<h1[^>]*>Leonardo Cordeiro Sutil<\/h1>/);
   assert.ok(home.indexOf('id="projects"') < home.indexOf('id="experience"'));
-  assert.match(home, /runavolt-blog-publico\/demonstracao/);
+  assert.match(home, /runavolt\/demonstracao/);
   assert.doesNotMatch(home, /localhost|ngrok|127\.0\.0\.1|\/operacao(?:[/"#?]|$)/i);
 });
 

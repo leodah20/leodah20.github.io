@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio y glosario · Runavolt</title>
+<meta name="description" content="Resuelve ocho ejercicios y usa el glosario para seguir el código con datos ficticios.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/es/estudos/08-laboratorio-e-glossario.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Laboratorio y glosario · Runavolt">
+<meta property="og:description" content="Resuelve ocho ejercicios y usa el glosario para seguir el código con datos ficticios.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/es/estudos/08-laboratorio-e-glossario.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/08-laboratorio-e-glossario.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/08-laboratorio-e-glossario.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/08-laboratorio-e-glossario.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/08-laboratorio-e-glossario.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/08-laboratorio-e-glossario.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/08-laboratorio-e-glossario.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 08</p>
+<h1>Laboratorio y glosario</h1><p class="lead">Resuelve ocho ejercicios y usa el glosario para seguir el código con datos ficticios.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h1 id="8-laboratorio-guiado-y-glosario">8. Laboratorio guiado y glosario</h1>
+<p><a href="./">Índice</a></p>
+<h2 id="antes-de-pasar-a-la-operacion">Antes de pasar a la operación</h2>
+<p>Después de los ejercicios básicos, explica la diferencia entre túnel y puente, IP observada e identidad de sesión, y hacer una copia y demostrar que se puede restaurar. Consulta los capítulos <a href="./09-acesso-remoto-e-android.html">9</a>, <a href="./10-identidade-e-permissoes.html">10</a> y <a href="./13-backup-e-continuidade.html">13</a>. Puedes hacer los ejercicios sin usar la Central en producción.</p>
+<h2 id="8-1-metodo-para-explorar-cualquier-funcion">8.1 Método para explorar cualquier función</h2>
+<p>Completa una ficha:</p>
+<div class="code-block"><pre><code class="language-text">Archivo y símbolo:
+Objetivo en el producto:
+Entradas y tipos esperados:
+Quién la llama:
+Validaciones y límites:
+Datos consultados:
+Transformaciones:
+Efectos (base de datos, red, archivos, envíos):
+Salida:
+Cómo falla:
+Prueba que cubre el comportamiento:</code></pre></div>
+<p>Usa la ficha para seguir el recorrido de la salida de una función hasta la entrada de la siguiente.</p>
+<h2 id="8-2-ejercicios-progresivos">8.2 Ejercicios progresivos</h2>
+<h3 id="a-alcance-primeros-pasos">A. Alcance · primeros pasos</h3>
+<p>Lee <code>groupOf</code> e <code>inScope</code> en <span title="Referência a material não publicado">core.mjs</span>. Usa solo estos valores ficticios:</p>
+<div class="table-wrap"><table><thead><tr><th>Mensaje</th><th>Grupo configurado</th><th>En pausa</th><th>¿Capturar?</th></tr></thead><tbody><tr><td><code>from: estudo@g.us</code></td><td><code>estudo@g.us</code></td><td>No</td><td>?</td></tr><tr><td><code>from: outro@g.us</code></td><td><code>estudo@g.us</code></td><td>No</td><td>?</td></tr><tr><td><code>fromMe: true, to: estudo@g.us</code></td><td><code>estudo@g.us</code></td><td>No</td><td>?</td></tr><tr><td><code>from: estudo@g.us</code></td><td><code>estudo@g.us</code></td><td>Sí</td><td>?</td></tr><tr><td><code>from: estudo@g.us</code></td><td>Ninguno</td><td>No</td><td>?</td></tr></tbody></table></div>
+<p><strong>Respuesta:</strong> sí, no, sí, no, no. Se supone que el resto de los campos son válidos y que no hay estado. Explica por qué los mensajes propios usan <code>to</code>.</p>
+<h3 id="b-fechas-instante-y-calendario">B. Fechas · instante y calendario</h3>
+<p>Lee <code>monthOf</code> y su prueba. En <code>2026-11-01T01:00:00Z</code>, ¿cuál es el mes del informe en la zona horaria de São Paulo que usa el código?</p>
+<p><strong>Respuesta:</strong> octubre. UTC y el calendario local pasan de un mes al siguiente a horas diferentes. La fecha real del trabajo mencionado en el texto es un dato aparte.</p>
+<h3 id="c-solicitudes-recorrido-entre-capas">C. Solicitudes · recorrido entre capas</h3>
+<p>Dibuja la consulta de un mes con estas cajas: <code>web/cases.js</code>, <code>createCaseHandler</code>, <code>CaseBoard.list</code>, SQLite y renderizado. Marca dónde se comprueba la cookie, se valida el mes, se calculan los resúmenes, se filtra visualmente por área de trabajo y se serializa la respuesta a JSON.</p>
+<p><strong>Pista:</strong> el handler comprueba la cookie y devuelve JSON. El dominio valida el mes y calcula los resúmenes. <code>renderList</code> aplica el filtro visual. La base de datos devuelve datos.</p>
+<h3 id="d-conflictos-dos-ventanas">D. Conflictos · dos ventanas</h3>
+<p>Ambas ventanas leen <code>version: 2</code>. La primera guarda una nota. La segunda intenta guardar sin recargar. Predice el estado y el siguiente paso.</p>
+<p><strong>Respuesta:</strong> conflicto <code>409</code>. Recarga, revisa el cambio y decide qué editar. Revisa la versión más reciente antes de volver a guardar.</p>
+<h3 id="e-ia-estructura-y-evidencia">E. IA · estructura y evidencia</h3>
+<p>Fuente ficticia: «Detector del banco de pruebas pendiente de sustitución». El modelo devuelve <code>quote: &quot;Detector sustituido y normalizado&quot;</code>. Sigue <code>validateAnalysis</code>.</p>
+<p><strong>Respuesta:</strong> la cita no aparece en la fuente y los campos correspondientes siguen incompletos. Un JSON bien formado puede incluir afirmaciones sin respaldo.</p>
+<h3 id="f-recuperacion-interrupcion-durante-una-tarea">F. Recuperación · interrupción durante una tarea</h3>
+<p>Un trabajo estaba marcado como <code>processing</code> cuando el proceso se detuvo. ¿Qué pasa la próxima vez que se inicia <code>RecoveryQueue</code>? ¿Por qué importa un ID único?</p>
+<p><strong>Respuesta:</strong> vuelve a <code>pending</code>. Un intervalo solapado puede volver a encontrar la misma fuente y la clave primaria impide duplicar la entrada en la cola. Una entrega externa incierta requiere un tratamiento aparte.</p>
+<h3 id="g-cierre-mensual-revision-desactualizada">G. Cierre mensual · revisión desactualizada</h3>
+<p>El usuario confirma las fuentes y después se vincula otra respuesta al caso. Compara el cálculo de <code>stamp</code> con <code>sourceReviewState</code> en <code>MonthlyClosing</code>.</p>
+<p><strong>Respuesta:</strong> el cambio relevante altera el resumen criptográfico y la revisión pasa a <code>stale</code>. Hay que revisar de nuevo porque la aprobación anterior correspondía a otro conjunto de datos.</p>
+<h3 id="h-arquitectura-pequena-mejora-en-papel">H. Arquitectura · pequeña mejora en papel</h3>
+<p>Propón una etiqueta más clara para indicar que falta contexto con una fuente ficticia. Enumera:</p>
+<ol><li>Un criterio de aceptación visible para el usuario.</li><li>Los archivos que probablemente cambiarían.</li><li>Si cambia la presentación o también el contrato de la API.</li><li>Qué comprobación existente sería pertinente.</li></ol>
+<p>Si implementas la mejora más adelante, aísla el cambio y usa un entorno de pruebas con datos ficticios.</p>
+<h2 id="8-3-rutas-de-lectura-por-tema">8.3 Rutas de lectura por tema</h2>
+<ul><li><strong>JavaScript:</strong> <code>core.mjs</code> → pruebas del núcleo → <code>stage.mjs</code> → auxiliar <code>api</code> y <code>renderList</code> de la Central.</li><li><strong>Backend/API:</strong> servidor en <code>app.mjs</code> → <code>createCaseHandler</code> → <code>CaseBoard.change</code> → pruebas de casos.</li><li><strong>Base de datos:</strong> instrucciones <code>CREATE TABLE</code> → <code>save</code> del asistente → transacción de <code>change</code> → cierre mensual.</li><li><strong>Redes:</strong> mapa de procesos → solicitud del navegador → <code>verifyTransport</code> → stdio y HTTP.</li><li><strong>Automatización en Windows:</strong> <code>start.ps1</code> → política del watchdog → bucle del watchdog → funciones del entorno de ejecución.</li><li><strong>IA:</strong> <code>analyzeSources</code> → <code>validateAnalysis</code> → <code>suggestNarrative</code> → paquete de contexto → herramientas MCP.</li></ul>
+<h2 id="8-4-glosario-esencial">8.4 Glosario esencial</h2>
+<div class="table-wrap"><table><thead><tr><th>Término</th><th>Explicación</th></tr></thead><tbody><tr><td>API</td><td>Contrato para que un componente solicite operaciones o datos a otro</td></tr><tr><td>Endpoint</td><td>Punto de acceso, a menudo un método y una ruta HTTP</td></tr><tr><td>Solicitud / respuesta</td><td>Los dos mensajes de una interacción</td></tr><tr><td>Cabecera</td><td>Metadatos de un mensaje HTTP</td></tr><tr><td>Payload / cuerpo</td><td>Contenido transportado o almacenado</td></tr><tr><td>JSON</td><td>Formato textual para objetos, listas y valores</td></tr><tr><td>Cookie</td><td>Dato que el navegador guarda y envía según reglas de alcance</td></tr><tr><td>Origin</td><td>Combinación de esquema, host y puerto</td></tr><tr><td>Loopback</td><td>Ruta de red hacia la misma máquina</td></tr><tr><td>Puerto</td><td>Identificador de servicio en una dirección de red</td></tr><tr><td>DNS</td><td>Resuelve nombres a direcciones. Una IP literal se puede usar directamente</td></tr><tr><td>TCP</td><td>Transporte orientado a conexión con un flujo ordenado de bytes</td></tr><tr><td>TLS</td><td>Protección criptográfica del transporte que usa HTTPS</td></tr><tr><td>DOM</td><td>Estructura de elementos que manipula el navegador</td></tr><tr><td>Bucle de eventos</td><td>Mecanismo que programa callbacks y trabajo asíncrono</td></tr><tr><td>Promesa</td><td>Representación de un resultado o fallo futuro</td></tr><tr><td>Debounce</td><td>Espera para agrupar eventos antes de procesarlos</td></tr><tr><td>Timeout</td><td>Tiempo máximo de espera</td></tr><tr><td>Reintento / backoff</td><td>Nuevo intento e intervalo entre intentos, a menudo creciente</td></tr><tr><td>Heartbeat</td><td>Señal periódica de actividad de un proceso</td></tr><tr><td>Mutex</td><td>Mecanismo de exclusión mutua entre ejecuciones</td></tr><tr><td>Idempotencia</td><td>Repetir una operación tiene el mismo efecto relevante que ejecutarla una vez</td></tr><tr><td>Transacción</td><td>Conjunto de cambios que se confirma o revierte como un bloque</td></tr><tr><td>Índice</td><td>Estructura que acelera ciertos patrones de consulta</td></tr><tr><td>WAL</td><td>Registro de escritura anticipada de SQLite, separado del archivo principal durante la operación</td></tr><tr><td>Hash / huella</td><td>Resumen que permite comparar contenido</td></tr><tr><td>AAD</td><td>Datos asociados que se autentican junto al texto cifrado y quedan legibles</td></tr><tr><td>Token de sesión</td><td>Valor aleatorio que permite reconocer una sesión</td></tr><tr><td>Token de modelo</td><td>Unidad de representación textual que utiliza el modelo y se contabiliza en el consumo</td></tr><tr><td>MCP</td><td>Protocolo para que los clientes de IA descubran y llamen herramientas</td></tr><tr><td>stdio</td><td>Entrada y salida estándar de un proceso</td></tr><tr><td>Mock / fake</td><td>Sustituto controlado de una dependencia durante las pruebas</td></tr><tr><td>Regresión</td><td>Comportamiento que deja de funcionar después de un cambio</td></tr><tr><td>Worktree</td><td>Directorio de trabajo asociado a un repositorio Git</td></tr></tbody></table></div>
+<h2 id="8-5-referencias-para-profundizar">8.5 Referencias para profundizar</h2>
+<ul><li><a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide">JavaScript · MDN</a></li><li><a href="https://developer.mozilla.org/es/docs/Web/HTTP">HTTP · MDN</a></li><li><a href="https://nodejs.org/api/">Node.js</a></li><li><a href="https://docs.python.org/es/3/tutorial/">Python</a></li><li><a href="https://learn.microsoft.com/es-es/powershell/">PowerShell</a></li><li><a href="https://www.sqlite.org/lang_transaction.html">SQLite · TRANSACTION</a></li><li><a href="https://www.sqlite.org/wal.html">SQLite · WAL</a></li><li><a href="https://git-scm.com/book/es/v2">Git</a></li><li><a href="https://docs.ollama.com/api">Ollama · API</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP</a></li><li><a href="https://owasp.org/www-project-top-ten/">OWASP Top Ten</a></li></ul>
+<p>Compara las referencias externas con el contrato del repositorio. Las versiones y capacidades de las bibliotecas pueden diferir de los ejemplos actuales.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#antes-de-pasar-a-la-operacion">Antes de pasar a la operación</a></li><li><a href="#8-1-metodo-para-explorar-cualquier-funcion">8.1 Método para explorar cualquier función</a></li><li><a href="#8-2-ejercicios-progresivos">8.2 Ejercicios progresivos</a></li><li><a href="#8-3-rutas-de-lectura-por-tema">8.3 Rutas de lectura por tema</a></li><li><a href="#8-4-glosario-esencial">8.4 Glosario esencial</a></li><li><a href="#8-5-referencias-para-profundizar">8.5 Referencias para profundizar</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts, herramientas y pruebas · Runavolt</title>
+<meta name="description" content="Lee los scripts, entiende la supervisión en Windows y reconoce qué prueban los tests.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/es/estudos/07-scripts-ferramentas-e-testes.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Scripts, herramientas y pruebas · Runavolt">
+<meta property="og:description" content="Lee los scripts, entiende la supervisión en Windows y reconoce qué prueban los tests.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/es/estudos/07-scripts-ferramentas-e-testes.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/07-scripts-ferramentas-e-testes.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/07-scripts-ferramentas-e-testes.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/07-scripts-ferramentas-e-testes.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/07-scripts-ferramentas-e-testes.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/07-scripts-ferramentas-e-testes.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/07-scripts-ferramentas-e-testes.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 07</p>
+<h1>Scripts, herramientas y pruebas</h1><p class="lead">Lee los scripts, entiende la supervisión en Windows y reconoce qué prueban los tests.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="cuando-se-cierra-una-funcionalidad-aprobada">Cuándo se cierra una funcionalidad aprobada</h2>
+<p>Agrupa implementación, pruebas y documentación en un commit coherente. Verifica los cambios de experiencia en la web y Android. Si cambia el comportamiento nativo, hace falta otro APK. Distingue validado, piloto y planificado en el capítulo correspondiente. Comprueba enlaces públicos y mantén los datos de operación fuera de la publicación. Consulta <a href="./13-backup-e-continuidade.html">Continuidad</a>.</p>
+<h2 id="7-1-los-scripts-npm-son-comandos-con-nombre">7.1 Los scripts npm son comandos con nombre</h2>
+<p>El <span title="Referência a material não publicado">manifiesto del paquete</span> contiene comandos que npm puede ejecutar por nombre. Consulta la <span title="Referência a material não publicado">referencia de comandos</span> antes de usar los operativos.</p>
+<div class="table-wrap"><table><thead><tr><th>Script</th><th>Expansión actual</th><th>Función</th></tr></thead><tbody><tr><td><code>start</code></td><td><code>node src/app.mjs</code></td><td>Inicia la aplicación y accede a recursos de la instalación</td></tr><tr><td><code>resume</code></td><td><code>node src/app.mjs --retry-authorized-link --enable-recovery</code></td><td>Reanuda un vínculo autorizado y habilita recuperación</td></tr><tr><td><code>doctor</code></td><td><code>node scripts/doctor.mjs</code></td><td>Comprueba entorno, dependencias, navegador y modelo local</td></tr><tr><td><code>test</code></td><td><code>node --test tests/*.test.mjs</code></td><td>Ejecuta la suite automatizada</td></tr></tbody></table></div>
+<p>Iniciar abre la base, consulta la clave y escribe estado. Para comprobar sintaxis, usa una herramienta que no inicie la aplicación. <code>doctor</code> lee configuración local y consulta el catálogo de Ollama sin abrir registros de fuentes ni la clave.</p>
+<h2 id="7-2-dependencias-directas-y-transitivas">7.2 Dependencias directas y transitivas</h2>
+<p>Las dependencias directas varían según los conectores instalados. Puppeteer puede apoyar las pruebas de interfaz. Node.js ofrece módulos nativos de HTTP, cifrado y SQLite.</p>
+<ul><li><code>package.json</code> describe intención, scripts y restricciones.</li><li><code>package-lock.json</code> registra las versiones resueltas para instalaciones reproducibles.</li><li><code>node_modules</code> contiene paquetes instalados. Empieza por el código propio de la aplicación.</li><li><code>requirements.txt</code> describe dependencias de Python.</li><li>Instalar puede ejecutar scripts de paquetes. Trátalo como una operación con efectos.</li></ul>
+<p>Empieza en <code>src/</code> e investiga dependencias cuando necesites entender el contrato que aportan.</p>
+<h2 id="7-3-inicio-en-windows">7.3 Inicio en Windows</h2>
+<div class="code-block"><pre><code class="language-text">start.ps1
+  → carrega runtime.ps1
+  → resolve esta instalação
+  → inicia watchdog.ps1
+      → mutex por instalação
+      → consulta processo, heartbeat e transporte
+      → aplica watchdog-policy.ps1
+      → inicia/recupera coletor quando cabível
+  → abre a Central, salvo opção Background</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Función</th><th>Concepto</th></tr></thead><tbody><tr><td><span title="Referência a material não publicado">start.ps1</span></td><td>Inicia supervisión y opcionalmente el navegador</td><td>Argumentos y creación de procesos</td></tr><tr><td><span title="Referência a material não publicado">runtime.ps1</span></td><td>Resuelve configuración e identifica procesos de la instalación</td><td>Rutas, identidad y ciclo de vida</td></tr><tr><td><span title="Referência a material não publicado">watchdog.ps1</span></td><td>Supervisa y reintenta con demoras crecientes</td><td>Señal periódica, mutex y espera creciente</td></tr><tr><td><span title="Referência a material não publicado">watchdog-policy.ps1</span></td><td>Decide cómo responder al estado observado</td><td>Política separada de la ejecución</td></tr><tr><td><span title="Referência a material não publicado">restart.ps1</span></td><td>Reinicia el colector identificado</td><td>Recuperación conservando la sesión</td></tr><tr><td><span title="Referência a material não publicado">opencode.ps1</span></td><td>Abre el cliente de programación con un modelo concreto</td><td>Validación del catálogo y ejecución de CLI</td></tr></tbody></table></div>
+<p><code>runtime.ps1</code> identifica Node por ejecutable y ruta, y el navegador por perfil. Eso distingue el colector de procesos ajenos. Un mutex impide que dos supervisores compitan por la misma instalación.</p>
+<p>Una señal reciente indica que algún código escribió estado. La comprobación de transporte verifica la conexión por separado. La pausa y la necesidad de volver a vincular son estados que se respetan. La supervisión usa la sesión iniciada en Windows y depende de que el equipo esté activo.</p>
+<h2 id="7-4-otras-herramientas">7.4 Otras herramientas</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Función</th><th>Detalle</th></tr></thead><tbody><tr><td><span title="Referência a material não publicado">doctor.mjs</span></td><td>Requisitos previos</td><td>Indica fallo si queda algún requisito pendiente</td></tr><tr><td><span title="Referência a material não publicado">ui-smoke.mjs</span></td><td>Pruebas de navegador con fuentes sintéticas</td><td>Necesita navegador y crea estado de pruebas</td></tr><tr><td><span title="Referência a material não publicado">probe.py</span></td><td>Comprueba contratos HTTP y MCP</td><td>Consulta un servidor local y exige autorización operativa</td></tr></tbody></table></div>
+<p>El probe consulta estado operativo e inicia MCP en modo de solo lectura. Su alcance excluye vincular canales externos o recuperar mensajes. Usa una suite aislada cuando la comprobación no deba consultar la instalación.</p>
+<p>Los archivos locales sin versionar pueden ser adaptadores de compatibilidad o material privado. Para instalaciones nuevas, usa las entradas documentadas en <code>scripts/windows/</code> e <code>integrations/mcp/</code>.</p>
+<h2 id="7-5-las-pruebas-como-documentacion-ejecutable">7.5 Las pruebas como documentación ejecutable</h2>
+<p>Una prueba prepara el estado, ejecuta un comportamiento y comprueba una propiedad. La suite usa <code>node:test</code> y <code>node:assert/strict</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Archivos en <code>tests/</code></th><th>Tema</th></tr></thead><tbody><tr><td><code>core.test.mjs</code></td><td>Cifrado, integridad, alcance y mes en la zona horaria local</td></tr><tr><td><code>assistant.test.mjs</code></td><td>Extracción validada, respuestas, preguntas y confirmaciones</td></tr><tr><td><code>recovery.test.mjs</code></td><td>Recuperación persistente y reanudación</td></tr><tr><td><code>transport.test.mjs</code>, <code>compat.test.mjs</code></td><td>Conexión y compatibilidad de ID</td></tr><tr><td><code>cases.test.mjs</code>, <code>case-workflow.test.mjs</code></td><td>Panel, reglas de dominio y operaciones HTTP</td></tr><tr><td><code>history-cases.test.mjs</code>, <code>media-context.test.mjs</code></td><td>Historial, vínculos y contexto próximo a archivos</td></tr><tr><td><code>stage.test.mjs</code></td><td>Etapas basadas en evidencias de operación</td></tr><tr><td><code>context-shortcut.test.mjs</code></td><td>Aceptación de sugerencias con teclado</td></tr></tbody></table></div>
+<p>En <code>core.test.mjs</code>, distingue descifrar, rechazar un AAD distinto y rechazar un cifrado alterado. Son propiedades diferentes.</p>
+<p>Los dobles de prueba pueden proporcionar un reloj o una función de análisis. Así las pruebas de dominio evitan la IA y los servicios de mensajería reales. Los resultados respaldan los escenarios ejecutados. La cobertura del historial externo y el cierre real requieren evidencias propias.</p>
+<h2 id="7-6-git-y-calidad-de-los-cambios">7.6 Git y calidad de los cambios</h2>
+<p>Git versiona código y documentación. Las dependencias, los créditos y el estado de la conversación se gestionan aparte. Revisa la copia de trabajo para preservar cambios existentes.</p>
+<p>Un cambio delimitado tiene objetivo claro, impacto conocido, verificación proporcionada y documentación. <code>git diff --check</code> detecta problemas de espacios. Las pruebas funcionales y la búsqueda de secretos son comprobaciones separadas.</p>
+<p><strong>Ejercicio:</strong> elige una prueba, describe en lenguaje sencillo qué comportamiento protege y señala un defecto que la haría fallar. Evita repetir la implementación en la aserción.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#cuando-se-cierra-una-funcionalidad-aprobada">Cuándo se cierra una funcionalidad aprobada</a></li><li><a href="#7-1-los-scripts-npm-son-comandos-con-nombre">7.1 Los scripts npm son comandos con nombre</a></li><li><a href="#7-2-dependencias-directas-y-transitivas">7.2 Dependencias directas y transitivas</a></li><li><a href="#7-3-inicio-en-windows">7.3 Inicio en Windows</a></li><li><a href="#7-4-otras-herramientas">7.4 Otras herramientas</a></li><li><a href="#7-5-las-pruebas-como-documentacion-ejecutable">7.5 Las pruebas como documentación ejecutable</a></li><li><a href="#7-6-git-y-calidad-de-los-cambios">7.6 Git y calidad de los cambios</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

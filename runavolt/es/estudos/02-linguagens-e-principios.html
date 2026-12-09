@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenguajes y principios · Runavolt</title>
+<meta name="description" content="Entiende los lenguajes, los entornos de ejecución y los principios de construcción del proyecto.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/es/estudos/02-linguagens-e-principios.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Lenguajes y principios · Runavolt">
+<meta property="og:description" content="Entiende los lenguajes, los entornos de ejecución y los principios de construcción del proyecto.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/es/estudos/02-linguagens-e-principios.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/02-linguagens-e-principios.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/02-linguagens-e-principios.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/02-linguagens-e-principios.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../es/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>documentación pública</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/" aria-current="page">Blog de estudios</a>
+      <a class="nav-author" href="../../es/portfolio/">Portafolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Idioma"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/02-linguagens-e-principios.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/02-linguagens-e-principios.html">English</a><a hreflang="es" lang="es" href="../../es/estudos/02-linguagens-e-principios.html" aria-current="page">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Blog de estudios</a> · 02</p>
+<h1>Lenguajes y principios</h1><p class="lead">Entiende los lenguajes, los entornos de ejecución y los principios de construcción del proyecto.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="cuando-aparece-otro-lenguaje">Cuando aparece otro lenguaje</h2>
+<p>En Android, Java inicia la aplicación y proporciona el puente con WebView. La interfaz y las reglas de negocio permanecen en las capas web y Node.js. Aplica la autorización en el servidor. Lee <a href="./05-interface-e-experiencia.html">Interfaz y experiencia</a> antes de <a href="./09-acesso-remoto-e-android.html">Acceso remoto y Android</a>.</p>
+<h2 id="2-1-lenguaje-entorno-de-ejecucion-biblioteca-y-protocolo">2.1 Lenguaje, entorno de ejecución, biblioteca y protocolo</h2>
+<div class="table-wrap"><table><thead><tr><th>Término</th><th>En este proyecto</th></tr></thead><tbody><tr><td>Lenguaje</td><td>JavaScript, Python, PowerShell y SQL</td></tr><tr><td>Entorno de ejecución</td><td>Node.js ejecuta JavaScript fuera del navegador. Python ejecuta integraciones</td></tr><tr><td>Biblioteca</td><td><code>cryptography</code>, utilidades de prueba y bibliotecas de integración</td></tr><tr><td>Protocolo</td><td>HTTP entre el navegador y Node.js, MCP por stdio</td></tr><tr><td>Persistencia</td><td>SQLite guarda tablas en un archivo</td></tr><tr><td>Marcado y estilo</td><td>HTML describe la estructura y CSS controla la presentación</td></tr></tbody></table></div>
+<p>JavaScript es el lenguaje y Node.js es su entorno de ejecución. Dos procesos del mismo ordenador pueden comunicarse por una API.</p>
+<h2 id="2-2-javascript-moderno-en-el-codigo">2.2 JavaScript moderno en el código</h2>
+<p>El <span title="Referência a material não publicado">manifiesto del paquete</span> declara <code>type: &quot;module&quot;</code>. Los módulos del servidor usan <code>.mjs</code>, <code>import</code> y <code>export</code>. Los scripts npm actuales no declaran compilación de TypeScript ni empaquetador.</p>
+<h3 id="variables-objetos-y-funciones">Variables, objetos y funciones</h3>
+<div class="code-block"><pre><code class="language-js">// Exemplo didático independente, com dados fictícios.
+const fonte = { text: &#39;Equipamento em teste&#39;, hasMedia: false };
+const texto = String(fonte.text || &#39;&#39;).trim();
+const temTexto = valor =&gt; valor.length &gt; 0;
+console.log(temTexto(texto)); // true</code></pre></div>
+<ul><li><code>const</code> impide reasignar la variable. El objeto todavía puede cambiar.</li><li><code>let</code> permite reasignar una referencia.</li><li>Un objeto agrupa propiedades. Una función recibe valores y devuelve un resultado o produce un efecto.</li><li><code>Object.freeze</code> en <code>CONFIG</code> impide cambiar las propiedades directas. La congelación es superficial.</li></ul>
+<h3 id="sintaxis-que-encontraras">Sintaxis que encontrarás</h3>
+<div class="table-wrap"><table><thead><tr><th>Sintaxis</th><th>Significado</th><th>Dónde observarla</th></tr></thead><tbody><tr><td><code>const { Client } = pkg</code></td><td>Desestructura una propiedad</td><td><code>src/app.mjs</code></td></tr><tr><td><code>{ ...r, isClarification: true }</code></td><td>Crea una copia superficial con un campo adicional</td><td><code>src/assistant/assistant.mjs</code></td></tr><tr><td><code>item.answerIds?.length</code></td><td>Acceso opcional si <code>answerIds</code> es nulo o falta</td><td>Asistente y panel</td></tr><tr><td><code>valor ?? fallback</code></td><td>Usa el valor alternativo solo para <code>null</code> o <code>undefined</code></td><td>Historial y cierre</td></tr><tr><td>`valor</td><td></td><td>fallback`</td></tr><tr><td><code>!!valor</code></td><td>Convierte a booleano</td><td><code>inScope</code></td></tr><tr><td><code>a === b</code></td><td>Igualdad estricta sin coerción de tipos</td><td>Validaciones</td></tr><tr><td><code>array.map(fn)</code></td><td>Transforma cada elemento</td><td>Construcción de respuestas</td></tr><tr><td><code>array.filter(fn)</code></td><td>Conserva los elementos que cumplen el predicado</td><td>Colas y filtros</td></tr><tr><td><code>new Set(ids)</code></td><td>Colección de valores únicos</td><td>Fuentes y vínculos</td></tr><tr><td><code>new Map()</code></td><td>Asocia claves con valores</td><td>Sesiones de la Central</td></tr></tbody></table></div>
+<h3 id="los-tipos-dinamicos-requieren-validacion-en-ejecucion">Los tipos dinámicos requieren validación en ejecución</h3>
+<p>El JSON recibido puede contener un objeto, un array, <code>null</code> o valores inesperados. Comprueba tipos, tamaños, formatos y campos permitidos. Consulta <code>CaseBoard.change</code> y <code>validateAnalysis</code> para ver contratos validables en ejecución.</p>
+<p><code>JSON.parse</code> convierte texto en valores. La validación comprueba esos valores frente al contrato. <code>JSON.stringify</code> convierte valores en texto, mientras que el cifrado requiere otra operación.</p>
+<h2 id="2-3-trabajo-asincrono-con-promise-async-y-await">2.3 Trabajo asíncrono con Promise, async y await</h2>
+<p><code>fetch</code> devuelve una Promise para un resultado futuro. <code>await</code> suspende esa función hasta que llega el resultado. Durante la espera de red puede continuar otro trabajo.</p>
+<div class="code-block"><pre><code class="language-js">// Esboço didático; não é uma chamada para executar em produção.
+async function consultar(fetcher, caminho) {
+  const resposta = await fetcher(caminho);
+  if (!resposta.ok) throw new Error(&#39;Consulta falhou&#39;);
+  return resposta.json();
+}</code></pre></div>
+<ul><li><code>enqueue</code> encadena Promises para serializar la captura de mensajes.</li><li><code>schedule</code> usa un temporizador para agrupar entradas cercanas antes de analizarlas.</li><li><code>busy</code> impide el solapamiento de una operación específica.</li><li><code>try/catch/finally</code> gestiona fallos y libera el estado cuando hay una excepción.</li><li><code>void connect()</code> descarta el valor de la Promise en ese punto y la operación continúa. La respuesta HTTP puede llegar antes de terminar el vínculo.</li><li><code>AbortSignal.timeout</code> limita la espera. El procesamiento remoto puede continuar.</li></ul>
+<p>La cola de Promises en memoria se pierde cuando termina el proceso. La cola SQLite permite retomar el trabajo tras un reinicio.</p>
+<h2 id="2-4-clases-composicion-e-inyeccion-de-dependencias">2.4 Clases, composición e inyección de dependencias</h2>
+<p><code>ReportAssistant</code>, <code>CaseBoard</code>, <code>MonthlyClosing</code> y <code>RecoveryQueue</code> agrupan estado y operaciones. <code>src/app.mjs</code> crea las instancias y aporta dependencias mediante objetos de configuración.</p>
+<p><code>RecoveryQueue</code> recibe <code>deliver</code> y <code>now</code>. Puede usar una función de entrega proporcionada desde fuera y una prueba puede controlar el reloj. <code>ReportAssistant</code> admite una función <code>analyze</code> alternativa para simular la IA en pruebas sin usar el modelo real.</p>
+<p>Esto es <strong>inyección de dependencias</strong>. Facilita las pruebas y reduce el acoplamiento directo a la red, al tiempo y a servicios externos.</p>
+<h2 id="2-5-python-e-interoperabilidad">2.5 Python e interoperabilidad</h2>
+<p>En <span title="Referência a material não publicado">server.py</span>, <code>def</code> declara una función, la indentación define bloques y <code>@mcp.tool(...)</code> registra una función como herramienta. Una anotación como <code>month: str</code> describe el contrato. Las validaciones en ejecución siguen siendo necesarias.</p>
+<p><code>with connection() as db</code> delimita el uso de la conexión. Las consultas usan parámetros. Python y Node.js pueden intercambiar información en representaciones distintas:</p>
+<ul><li><strong>Bytes:</strong> datos binarios.</li><li><strong>Base64:</strong> codificación de bytes como texto.</li><li><strong>JSON:</strong> representación textual de estructuras.</li><li><strong>Cifrado:</strong> protección mediante una clave.</li></ul>
+<p>Node.js invoca <code>vault.py</code> con <code>execFileSync</code> y argumentos separados. El proceso Python consulta la credencial indicada. Mantén ese script dentro del flujo previsto, porque su salida contiene una clave.</p>
+<h2 id="2-6-powershell-html-css-y-sql">2.6 PowerShell, HTML, CSS y SQL</h2>
+<ul><li><strong>PowerShell:</strong> <code>$variavel</code>, <code>param</code>, funciones y pipelines de objetos automatizan Windows. Dot sourcing (<code>. arquivo.ps1</code>) carga funciones en el ámbito actual. Consulta <code>start.ps1</code> y <code>runtime.ps1</code>.</li><li><strong>HTML:</strong> estructura botones, campos, secciones y las cinco pantallas. Consulta <code>web/cases.html</code>.</li><li><strong>CSS:</strong> controla el diseño, la adaptación y la impresión. <code>web/draft.css</code> define la presentación del borrador y su versión impresa.</li><li><strong>SQL:</strong> define consultas y cambios en tablas. <code>SELECT</code> lee, <code>INSERT</code> crea y <code>UPDATE</code> modifica. Una transacción agrupa cambios.</li></ul>
+<h2 id="2-7-principios-que-se-ven-en-el-codigo">2.7 Principios que se ven en el código</h2>
+<div class="table-wrap"><table><thead><tr><th>Principio</th><th>Ejemplo</th><th>Beneficio</th></tr></thead><tbody><tr><td>Responsabilidad delimitada</td><td><code>core.mjs</code> agrupa pequeñas operaciones comunes</td><td>Lectura y pruebas más sencillas</td></tr><tr><td>Validar en los límites</td><td>La API y la salida de IA se validan</td><td>La entrada inválida queda fuera del estado aceptado</td></tr><tr><td>Denegar fuera del alcance</td><td><code>inScope</code> exige el grupo configurado y captura activa</td><td>Captura delimitada</td></tr><tr><td>Conservar antes de enriquecer</td><td>Guardar el texto antes de descargar archivos</td><td>El fallo de un adjunto conserva el texto</td></tr><tr><td>Trazabilidad</td><td>El hecho conserva <code>sourceId</code> y el perfil conserva eventos</td><td>La revisión puede verificar el origen</td></tr><tr><td>Idempotencia</td><td>Claves primarias e <code>INSERT OR IGNORE</code></td><td>Repetir ciertas operaciones evita duplicados</td></tr><tr><td>Concurrencia optimista</td><td>El perfil exige la <code>version</code> actual</td><td>Una edición obsoleta no sobrescribe otra ventana</td></tr></tbody></table></div>
+<p>Estas garantías tienen límites. Eliminar duplicados locales deja el comportamiento de la entrega externa como una cuestión separada.</p></article>
+<aside class="toc" aria-label="En este capítulo"><p>En este capítulo</p><ol><li><a href="#cuando-aparece-otro-lenguaje">Cuando aparece otro lenguaje</a></li><li><a href="#2-1-lenguaje-entorno-de-ejecucion-biblioteca-y-protocolo">2.1 Lenguaje, entorno de ejecución, biblioteca y protocolo</a></li><li><a href="#2-2-javascript-moderno-en-el-codigo">2.2 JavaScript moderno en el código</a></li><li><a href="#2-3-trabajo-asincrono-con-promise-async-y-await">2.3 Trabajo asíncrono con Promise, async y await</a></li><li><a href="#2-4-clases-composicion-e-inyeccion-de-dependencias">2.4 Clases, composición e inyección de dependencias</a></li><li><a href="#2-5-python-e-interoperabilidad">2.5 Python e interoperabilidad</a></li><li><a href="#2-6-powershell-html-css-y-sql">2.6 PowerShell, HTML, CSS y SQL</a></li><li><a href="#2-7-principios-que-se-ven-en-el-codigo">2.7 Principios que se ven en el código</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· plataforma de gestión de incidencias</span></p>
+      <p>Arquitectura pública y notas de estudio de un proyecto real de operaciones de mantenimiento.</p>
+    </div>
+    <nav class="footer-links" aria-label="Enlaces del proyecto">
+      <a href="../../es/">Arquitectura</a>
+      <a href="../../es/demonstracao/">Demostración</a>
+      <a href="../../es/estudos/">Blog de estudios</a>
+      <a href="../../es/portfolio/">Portafolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Código del blog</a>
+    </nav>
+    <div class="footer-note">
+      <p>Este sitio estático usa ejemplos ficticios y carece de acceso a datos operativos.</p>
+      <p>Contenido público con licencia Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

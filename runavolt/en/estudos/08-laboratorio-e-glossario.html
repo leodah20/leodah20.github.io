@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab and glossary · Runavolt</title>
+<meta name="description" content="Work through eight exercises and use the glossary to trace real code with fictional inputs.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/en/estudos/08-laboratorio-e-glossario.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lab and glossary · Runavolt">
+<meta property="og:description" content="Work through eight exercises and use the glossary to trace real code with fictional inputs.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/en/estudos/08-laboratorio-e-glossario.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/08-laboratorio-e-glossario.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/08-laboratorio-e-glossario.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/08-laboratorio-e-glossario.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/" aria-current="page">Study blog</a>
+      <a class="nav-author" href="../../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/08-laboratorio-e-glossario.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/08-laboratorio-e-glossario.html" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/estudos/08-laboratorio-e-glossario.html">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Study blog</a> · 08</p>
+<h1>Lab and glossary</h1><p class="lead">Work through eight exercises and use the glossary to trace real code with fictional inputs.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h1 id="8-guided-lab-and-glossary">8. Guided lab and glossary</h1>
+<p><a href="./">Index</a></p>
+<h2 id="before-moving-to-operations">Before moving to operations</h2>
+<p>After the basic exercises, explain the difference between a tunnel and a bridge, an observed IP and a session identity, and making a backup and proving it can be restored. Chapters <a href="./09-acesso-remoto-e-android.html">9</a>, <a href="./10-identidade-e-permissoes.html">10</a>, and <a href="./13-backup-e-continuidade.html">13</a> cover these distinctions. You can do the exercises without using the live Central.</p>
+<h2 id="8-1-how-to-explore-any-function">8.1 How to explore any function</h2>
+<p>Fill out this worksheet:</p>
+<div class="code-block"><pre><code class="language-text">File and symbol:
+Purpose in the product:
+Inputs and expected types:
+Callers:
+Validation and limits:
+Data read:
+Transformations:
+Side effects (database, network, files, messages):
+Output:
+Failure modes:
+Test that covers the behavior:</code></pre></div>
+<p>Use the worksheet to trace how one function&#39;s output becomes the next one&#39;s input.</p>
+<h2 id="8-2-progressive-exercises">8.2 Progressive exercises</h2>
+<h3 id="a-scope-first-steps">A. Scope · first steps</h3>
+<p>Read <code>groupOf</code> and <code>inScope</code> in <span title="Referência a material não publicado">core.mjs</span>. Use only these fictional values:</p>
+<div class="table-wrap"><table><thead><tr><th>Message</th><th>Configured group</th><th>Paused</th><th>Capture?</th></tr></thead><tbody><tr><td><code>from: estudo@g.us</code></td><td><code>estudo@g.us</code></td><td>No</td><td>?</td></tr><tr><td><code>from: outro@g.us</code></td><td><code>estudo@g.us</code></td><td>No</td><td>?</td></tr><tr><td><code>fromMe: true, to: estudo@g.us</code></td><td><code>estudo@g.us</code></td><td>No</td><td>?</td></tr><tr><td><code>from: estudo@g.us</code></td><td><code>estudo@g.us</code></td><td>Yes</td><td>?</td></tr><tr><td><code>from: estudo@g.us</code></td><td>None</td><td>No</td><td>?</td></tr></tbody></table></div>
+<p><strong>Answer:</strong> yes, no, yes, no, no, assuming all other fields are valid and there is no status field. Explain why outgoing messages use <code>to</code>.</p>
+<h3 id="b-dates-instant-versus-calendar">B. Dates · instant versus calendar</h3>
+<p>Read <code>monthOf</code> and its test. At <code>2026-11-01T01:00:00Z</code>, what is the reporting month in the São Paulo time zone used by the code?</p>
+<p><strong>Answer:</strong> October. UTC and the local calendar cross the month boundary at different times. The actual date of work mentioned in the message is a separate fact.</p>
+<h3 id="c-requests-trace-the-layers">C. Requests · trace the layers</h3>
+<p>Draw the reporting-month query using these boxes: <code>web/cases.js</code>, <code>createCaseHandler</code>, <code>CaseBoard.list</code>, SQLite, and rendering. Mark where the cookie is checked, the month is validated, summaries are computed, the list is visually filtered by workstream, and the result is serialized to JSON.</p>
+<p><strong>Hint:</strong> the handler checks the cookie and returns JSON. The domain layer validates the month and computes the summaries. <code>renderList</code> applies the visual filter. The database returns data.</p>
+<h3 id="d-conflicts-two-windows">D. Conflicts · two windows</h3>
+<p>Both windows read <code>version: 2</code>. The first saves a note. The second tries to save without reloading. Predict the status and what the user should do next.</p>
+<p><strong>Answer:</strong> conflict <code>409</code>. Reload, review the change, and decide what to edit. Review the newer version before retrying the write.</p>
+<h3 id="e-ai-structure-and-evidence">E. AI · structure and evidence</h3>
+<p>Fictional source: “Test-bench detector awaiting replacement.” The model returns <code>quote: &quot;Detector replaced and restored to normal&quot;</code>. Follow <code>validateAnalysis</code>.</p>
+<p><strong>Answer:</strong> the quote is absent from the source, so the relevant fields remain missing. Well-formed JSON can carry unsupported claims.</p>
+<h3 id="f-recovery-interruption-mid-job">F. Recovery · interruption mid-job</h3>
+<p>A job was marked <code>processing</code> when the process stopped. What happens the next time <code>RecoveryQueue</code> starts? Why does a unique ID matter?</p>
+<p><strong>Answer:</strong> it returns to <code>pending</code>. An overlapping time window can rediscover the same source. The primary key prevents a duplicate queue entry. An uncertain external delivery still needs separate handling.</p>
+<h3 id="g-monthly-closing-stale-review">G. Monthly closing · stale review</h3>
+<p>A user confirms the sources, then a new reply is linked to the case. Compare the <code>stamp</code> calculation with <code>sourceReviewState</code> in <code>MonthlyClosing</code>.</p>
+<p><strong>Answer:</strong> a relevant change alters the digest and the review becomes <code>stale</code>. Review again because the previous approval covered a different set of information.</p>
+<h3 id="h-architecture-sketch-a-small-improvement">H. Architecture · sketch a small improvement</h3>
+<p>Propose a clearer label for missing context using a fictional source. List:</p>
+<ol><li>A user-visible acceptance criterion.</li><li>The files likely to change.</li><li>Whether the change affects presentation or also changes the API contract.</li><li>An existing check that would apply.</li></ol>
+<p>If you implement it later, isolate the change and use a fictional environment for the exercise.</p>
+<h2 id="8-3-reading-paths-by-topic">8.3 Reading paths by topic</h2>
+<ul><li><strong>JavaScript:</strong> <code>core.mjs</code> → core tests → <code>stage.mjs</code> → Central&#39;s <code>api</code> helper and <code>renderList</code>.</li><li><strong>Backend/API:</strong> server in <code>app.mjs</code> → <code>createCaseHandler</code> → <code>CaseBoard.change</code> → case tests.</li><li><strong>Database:</strong> <code>CREATE TABLE</code> statements → assistant&#39;s <code>save</code> → <code>change</code> transaction → monthly closing.</li><li><strong>Networking:</strong> process map → browser request → <code>verifyTransport</code> → stdio and HTTP.</li><li><strong>Windows automation:</strong> <code>start.ps1</code> → watchdog policy → watchdog loop → runtime functions.</li><li><strong>AI:</strong> <code>analyzeSources</code> → <code>validateAnalysis</code> → <code>suggestNarrative</code> → context package → MCP tools.</li></ul>
+<h2 id="8-4-essential-glossary">8.4 Essential glossary</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>API</td><td>Contract for one component to request operations or data from another</td></tr><tr><td>Endpoint</td><td>Access point, often an HTTP method plus a path</td></tr><tr><td>Request / response</td><td>The two messages in an interaction</td></tr><tr><td>Header</td><td>Metadata on an HTTP message</td></tr><tr><td>Payload / body</td><td>Content being transported or stored</td></tr><tr><td>JSON</td><td>Text format for objects, arrays, and values</td></tr><tr><td>Cookie</td><td>Data a browser stores and sends according to scope rules</td></tr><tr><td>Origin</td><td>Combination of scheme, host, and port</td></tr><tr><td>Loopback</td><td>A network route back to the same machine</td></tr><tr><td>Port</td><td>Service identifier at a network address</td></tr><tr><td>DNS</td><td>Resolves names to addresses. Literal IPs can be used directly</td></tr><tr><td>TCP</td><td>Connection-oriented transport with an ordered stream of bytes</td></tr><tr><td>TLS</td><td>Cryptographic transport protection used by HTTPS</td></tr><tr><td>DOM</td><td>Structure of elements manipulated by the browser</td></tr><tr><td>Event loop</td><td>Runtime mechanism that schedules callbacks and asynchronous work</td></tr><tr><td>Promise</td><td>Representation of a future result or failure</td></tr><tr><td>Debounce</td><td>Delay and group events before processing them</td></tr><tr><td>Timeout</td><td>Maximum waiting time</td></tr><tr><td>Retry / backoff</td><td>Another attempt and the delay between attempts, often increasing</td></tr><tr><td>Heartbeat</td><td>Periodic signal that a process is active</td></tr><tr><td>Mutex</td><td>Mechanism that grants exclusive access across executions</td></tr><tr><td>Idempotency</td><td>Repeating an operation has the same relevant effect as doing it once</td></tr><tr><td>Transaction</td><td>Set of changes committed or rolled back as a unit</td></tr><tr><td>Index</td><td>Structure that speeds up certain query patterns</td></tr><tr><td>WAL</td><td>SQLite&#39;s write-ahead log, separate from the main database file during operation</td></tr><tr><td>Hash / fingerprint</td><td>Digest used to compare content</td></tr><tr><td>AAD</td><td>Associated data authenticated alongside ciphertext and left readable</td></tr><tr><td>Session token</td><td>Random value used to recognize a session</td></tr><tr><td>Model token</td><td>Unit of text representation used by the model and counted for usage</td></tr><tr><td>MCP</td><td>Protocol for AI clients to discover and call tools</td></tr><tr><td>stdio</td><td>A process&#39;s standard input and output</td></tr><tr><td>Mock / fake</td><td>Controlled substitute for a dependency used in a test</td></tr><tr><td>Regression</td><td>Behavior that breaks after a change</td></tr><tr><td>Worktree</td><td>Working directory associated with a Git repository</td></tr></tbody></table></div>
+<h2 id="8-5-further-reading">8.5 Further reading</h2>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript · MDN</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP">HTTP · MDN</a></li><li><a href="https://nodejs.org/api/">Node.js</a></li><li><a href="https://docs.python.org/3/tutorial/">Python</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/">PowerShell</a></li><li><a href="https://www.sqlite.org/lang_transaction.html">SQLite · TRANSACTION</a></li><li><a href="https://www.sqlite.org/wal.html">SQLite · WAL</a></li><li><a href="https://git-scm.com/book/en/v2">Git</a></li><li><a href="https://docs.ollama.com/api">Ollama · API</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP</a></li><li><a href="https://owasp.org/www-project-top-ten/">OWASP Top Ten</a></li></ul>
+<p>Compare external references with the repository&#39;s actual contract. Library versions and capabilities may differ from current examples.</p></article>
+<aside class="toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#before-moving-to-operations">Before moving to operations</a></li><li><a href="#8-1-how-to-explore-any-function">8.1 How to explore any function</a></li><li><a href="#8-2-progressive-exercises">8.2 Progressive exercises</a></li><li><a href="#8-3-reading-paths-by-topic">8.3 Reading paths by topic</a></li><li><a href="#8-4-essential-glossary">8.4 Essential glossary</a></li><li><a href="#8-5-further-reading">8.5 Further reading</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/">Study blog</a>
+      <a href="../../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

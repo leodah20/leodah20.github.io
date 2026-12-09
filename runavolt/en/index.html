@@ -1,0 +1,349 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Runavolt works · Runavolt</title>
+<meta name="description" content="Runavolt helps maintenance teams tie messages, email and evidence to service tickets. This public architecture describes the flow from intake to human review and reporting.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How Runavolt works · Runavolt">
+<meta property="og:description" content="Runavolt helps maintenance teams tie messages, email and evidence to service tickets. This public architecture describes the flow from intake to human review and reporting.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/en/">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css?v=20261205-v24b">
+<script defer src="../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../assets/field.css?v=20261204-v24">
+<script defer src="../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../assets/architecture-en.js?v=idiomas-v1"></script>
+<script defer src="../assets/architecture.js?v=idiomas-v1"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/">
+</head>
+<body class="page-architecture">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../en/" aria-current="page">Architecture</a>
+      <a href="../en/demonstracao/">Demo</a>
+      <a href="../en/estudos/">Study blog</a>
+      <a class="nav-author" href="../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../">Português</a><a hreflang="en" lang="en" href="../en/" aria-current="page">English</a><a hreflang="es" lang="es" href="../es/">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="hero galaxy" data-light-field>
+  <div class="container">
+    <div>
+      <p class="eyebrow">RUNAVOLT / PUBLIC ARCHITECTURE</p>
+      <h1>Inside <span>the Central.</span></h1>
+      <p class="lead">The team chooses a photo, writes a brief note, and receives a record number. The Central brings the case history and pending work together for review. Follow the process from intake to monthly closing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./demonstracao/">See the Central in action</a>
+        <a class="btn btn-ghost" href="#mapa">Explore the workflows</a>
+        <a class="btn btn-ghost" href="./estudos/">Read the study blog</a>
+      </div>
+      <ul class="chip-row" aria-label="Site features">
+        <li class="chip">Static site</li>
+        <li class="chip">Web + Android</li>
+        <li class="chip">Fictional examples</li>
+        <li class="chip">Apache-2.0</li>
+      </ul>
+    </div>
+    <aside class="hero-console" aria-label="Environments and scope">
+      <div class="orbit-visual" role="presentation" aria-hidden="true">
+        <img src="../assets/brand/runavolt.svg" width="124" height="124" alt="">
+        <span class="orbit-label orbit-field">FIELD</span>
+        <span class="orbit-label orbit-app">WEB + APK</span>
+        <span class="orbit-label orbit-data">LOCAL DATA</span>
+      </div>
+      <div class="hero-panel">
+      <p class="eyebrow">ENVIRONMENTS / SCOPE</p>
+      <h2>What runs where</h2>
+      <ol>
+        <li><span class="state state-local" aria-hidden="true"></span><span><strong>Local · collector and data</strong>The computer hosts the database and evidence.</span></li>
+        <li><span class="state state-pilot" aria-hidden="true"></span><span><strong>Pilot · HTTPS access</strong>The web app and APK sign in to the same Central.</span></li>
+        <li><span class="state state-plan" aria-hidden="true"></span><span><strong>Planned · cloud operation</strong>Publishing the documentation leaves the app on the same host.</span></li>
+      </ol>
+      <p class="hero-note">This static map never queries the live system.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section map-section" id="mapa" aria-labelledby="map-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Interactive map</p>
+        <h2 id="map-title">Choose a workflow and inspect its layers</h2>
+      </div>
+      <p>Use the buttons to switch workflows and inspect each component. The examples are fictional and the page has no access to operational data.</p>
+    </div>
+    <div class="arch-map">
+      <h3 class="visually-hidden" id="arch-flow-title">Available workflows</h3>
+      <div class="arch-tabs" id="arch-tabs" role="group" aria-labelledby="arch-flow-title"></div>
+      <p class="arch-flow-summary" id="arch-flow-summary"></p>
+      <div class="arch-workspace">
+        <ol class="arch-steps" id="arch-steps" aria-label="Steps in order"></ol>
+        <section class="arch-inspect" id="arch-inspect" aria-labelledby="arch-node-title" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="arch-zone"></p>
+          <h3 id="arch-node-title"></h3>
+          <p id="arch-purpose"></p>
+          <dl>
+            <div><dt>Interface</dt><dd id="arch-interface"></dd></div>
+            <div><dt>Control or limit</dt><dd id="arch-control"></dd></div>
+            <div><dt>Where to look in the code</dt><dd><code id="arch-code"></code></dd></div>
+          </dl>
+          <a class="arch-back" href="#arch-steps">Back to layers</a>
+        </section>
+      </div>
+      <noscript><p class="muted small">Enable JavaScript to explore the interactive workflows. The sections below work without it.</p></noscript>
+      <ul class="arch-legend" aria-label="Boundary legend">
+        <li class="arch-external">Network / external services</li>
+        <li class="arch-local">Laptop / loopback</li>
+        <li class="arch-human">Operations / human review</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="planes-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Boundaries</p>
+        <h2 id="planes-title">What each layer does</h2>
+      </div>
+      <p>This map illustrates one possible setup. Each project starts with the team&#39;s workflow: channels to integrate, information to record, and suitable stages, categories, and permissions.</p>
+    </div>
+    <div class="grid-2">
+      <article class="card plan-card">
+        <span class="tag-line">Capture</span>
+        <h3>Team-selected submission</h3>
+        <p>The example intake accepts the attachment and description selected by the user. A live channel needs its own validation.</p>
+        <ul><li>No conversation scanning.</li><li>Confirmation follows a successful save.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">Local operation</span>
+        <h3>Browser, HTTP, and SQLite</h3>
+        <p>The browser talks to the local server, which calls the domain logic and SQLite. The browser has no direct database connection.</p>
+        <ul><li>Loopback HTTP with no front-end framework.</li><li>The collector serves the interface.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">Remote operation</span>
+        <h3>HTTPS with sign-in, without a VPN</h3>
+        <p>In the pilot, ngrok forwards HTTPS to a bridge on the Central host. Tailscale Serve is a separate option within the tailnet.</p>
+        <ul><li>The APK and browser use the same data.</li><li>The bridge keeps the Operations console, collector controls, and local Swagger private.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">Inference</span>
+        <h3>Ollama over loopback</h3>
+        <p>Literal extraction and writing suggestions use the model configured in the collector. Their usage is independent of the coding agent&#39;s credits.</p>
+        <ul><li>Local processing can provide speech from audio or video as supporting context.</li><li>The model has limited access to visuals. Its output alone cannot confirm a fact.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">MCP queries</span>
+        <h3>Authorized client over stdio</h3>
+        <p>Read tools open SQLite in read-only mode on a separate path from the web app.</p>
+        <ul><li>No exposed HTTP port.</li><li>No outbound messages.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">Support tickets</span>
+        <h3>Read-only IMAP over TLS</h3>
+        <p>Support notifications are archived and matched by ticket ID.</p>
+        <ul><li>Authorized conversations can supplement a case with eligible attachments.</li><li>No automatic forwarding to other channels.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">Development</span>
+        <h3>Git and coding agents</h3>
+        <p>The public repository carries sanitized code, tests, and decisions.</p>
+        <ul><li>Sessions, data, keys, and private settings stay outside Git.</li><li>The collector runs independently of the coding agent.</li></ul>
+      </article>
+      <article class="card plan-card">
+        <span class="tag-line">Supervision</span>
+        <h3>Operations · separate console</h3>
+        <p>The local admin inspector shows method, route, status, observed source, profile, size, and duration. Each row represents an HTTP exchange.</p>
+        <ul><li>Ollama catalog checks run without inference. Backup and restore have separate status indicators.</li><li>Capture requires an awake computer. The APK and tunnel cannot reach the console.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="https-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Private request</p>
+        <h2 id="https-title">Follow a request from a phone</h2>
+      </div>
+      <p>An HTTPS connection can work without a session, and a session can exist without permission for a specific action.</p>
+    </div>
+    <ol class="steps-list">
+      <li><div><strong>Name resolution and transport</strong><p>In the pilot without a VPN, the phone resolves the public address and verifies the HTTPS certificate. The computer keeps the other end of the tunnel open.</p></div></li>
+      <li><div><strong>Tunnel and bridge</strong><p>The tunnel carries the request. The bridge decides which Central pages, methods, and actions can reach the app.</p></div></li>
+      <li><div><strong>Sign-in and permission</strong><p>Each sign-in creates a session. The server checks whether the user may perform the action, even if the interface hides the button.</p></div></li>
+      <li><div><strong>API and response</strong><p>The API validates input, calls the domain logic, and returns the result. The APK has no access to the SQLite file or to the admin console.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tools-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Operations</p>
+        <h2 id="tools-title">Tools for the person managing cases</h2>
+      </div>
+      <p>The app follows the case workflow. Infrastructure and diagnostics support that work.</p>
+    </div>
+    <div class="grid-4">
+      <article class="card tool-card">
+        <span class="tool-label">Central</span>
+        <h3>Cases</h3>
+        <p>Teams define categories and track history, stage, context, pending actions, and evidence. Integrations are assessed separately for each client project.</p>
+      </article>
+      <article class="card tool-card">
+        <span class="tool-label">Triage</span>
+        <h3>Unlinked history</h3>
+        <p>Preview archived media, link it to a case, explicitly create a case, or ignore and restore a record. Nearby messages suggest context and require confirmation before linking.</p>
+      </article>
+      <article class="card tool-card">
+        <span class="tool-label">Closing</span>
+        <h3>Monthly review</h3>
+        <p>After review, export context, selected evidence, and the prompt. You choose where to write and approve the report. Local suggestions and printable drafts are separate options.</p>
+      </article>
+      <article class="card tool-card">
+        <span class="tool-label">Diagnostics</span>
+        <h3>Operations and Swagger</h3>
+        <p>Operations monitors health, queues, and requests. Swagger UI explains the OpenAPI contract. Both stay outside the remote Central.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="diag-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Diagnostics</p>
+        <h2 id="diag-title">Diagnose by layer</h2>
+      </div>
+      <p>A visible symptom can originate in another layer. Check name resolution, transport, session, queues, and data separately before repeating an action.</p>
+    </div>
+    <div class="grid-2">
+      <article class="card diag-card">
+        <h3>Works on a laptop but fails on a phone</h3>
+        <p>Verify the address, transport (HTTPS tunnel or private network), session, and authorization separately. A 403 means access was denied.</p>
+      </article>
+      <article class="card diag-card">
+        <h3>The page loads but the query fails</h3>
+        <p>Reopen the app after an API 401 to renew the session. A bridge 502 points to a failure reaching the collector. The Network tab shows method, status, and duration.</p>
+      </article>
+      <article class="card diag-card">
+        <h3>A message arrives but has no case</h3>
+        <p>Check the analysis queue, reporting month, and unlinked history. Reconnecting may leave parts of the old conversation unavailable and some records unprocessed.</p>
+      </article>
+      <article class="card diag-card">
+        <h3>An earlier review is stale</h3>
+        <p>Review the changed sources. The ZIP checks the export version. If context changed, prepare a fresh export before downloading.</p>
+      </article>
+    </div>
+    <div class="callout callout-teal" style="margin-top:18px">
+      <div>
+        <h3>What the public site can access</h3>
+        <p>This static documentation has no connection to the operations dashboard, messaging accounts, the local database, or client data. The real Swagger UI stays on the local installation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="example-title">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Lab / HTTP</p><h2 id="example-title">Read an exchange in the inspector</h2></div>
+      <p>Fictional example. The Source column shows the observed address. The profile is determined separately by the session.</p>
+    </div>
+    <div class="inspect-example">
+      <span class="inspect-label">STATIC EXAMPLE · FICTIONAL DATA</span>
+      <div class="inspect-table">
+        <table>
+          <thead><tr><th scope="col">Source</th><th scope="col">Client</th><th scope="col">Method and route</th><th scope="col">Status</th><th scope="col">Duration</th></tr></thead>
+          <tbody><tr><td>198.51.100.24</td><td>Android</td><td>GET /api/exemplo/chamados</td><td><span class="inspect-ok">200 OK</span></td><td>18 ms</td></tr></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>What does this response prove?</summary>
+        <p>In this example, the list request succeeded. The row shows no packets, passwords, or case contents. The meaning of 200 depends on the route. For a sign-in page, it can simply mean that the form opened.</p>
+      </details>
+      <a href="./estudos/12-operacoes-e-seguranca.html">Study the HTTP inspector</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="study-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Studies</p>
+        <h2 id="study-title">Study software through this app</h2>
+      </div>
+      <p>The blog turns the code into a learning path through the product, languages, data, HTTP, UI, AI, tests, and exercises.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card tool-card">
+        <span class="tool-label">Chapter 01</span>
+        <h3><a href="./estudos/01-negocio-e-arquitetura.html">Product and architecture</a></h3>
+        <p>Understand the problem, the layers, and the repository layout before reading individual functions.</p>
+      </article>
+      <article class="card tool-card">
+        <span class="tool-label">Chapter 03</span>
+        <h3><a href="./estudos/03-fluxo-de-dados.html">Data flow</a></h3>
+        <p>Follow a message through queues, transactions, and recovery until it reaches a case.</p>
+      </article>
+      <article class="card tool-card">
+        <span class="tool-label">Chapter 04</span>
+        <h3><a href="./estudos/04-http-apis-e-redes.html">HTTP, APIs, and networking</a></h3>
+        <p>Read requests, responses, the route catalog, and the local application&#39;s safeguards.</p>
+      </article>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-line" href="./estudos/">Browse all chapters</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../en/">Architecture</a>
+      <a href="../en/demonstracao/">Demo</a>
+      <a href="../en/estudos/">Study blog</a>
+      <a href="../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

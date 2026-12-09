@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- publicacao-separada-runavolt -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Languages and principles · Runavolt</title>
+<meta name="description" content="Understand the languages, runtime boundaries and design principles used by the project.">
+<meta name="theme-color" content="#070513">
+<link rel="canonical" href="https://leodah20.github.io/runavolt/en/estudos/02-linguagens-e-principios.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Languages and principles · Runavolt">
+<meta property="og:description" content="Understand the languages, runtime boundaries and design principles used by the project.">
+<meta property="og:url" content="https://leodah20.github.io/runavolt/en/estudos/02-linguagens-e-principios.html">
+<meta property="og:image" content="https://leodah20.github.io/runavolt/assets/brand/app-512.png">
+<link rel="icon" href="../../assets/brand/runavolt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261205-v24b">
+<script defer src="../../assets/site.js?v=20261127-orbital-b"></script>
+<link rel="stylesheet" href="../../assets/field.css?v=20261204-v24">
+<script defer src="../../assets/field.js?v=20261206-idiomas"></script>
+<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>
+<link rel="alternate" hreflang="pt-BR" href="https://leodah20.github.io/runavolt/estudos/02-linguagens-e-principios.html">
+<link rel="alternate" hreflang="en" href="https://leodah20.github.io/runavolt/en/estudos/02-linguagens-e-principios.html">
+<link rel="alternate" hreflang="es" href="https://leodah20.github.io/runavolt/es/estudos/02-linguagens-e-principios.html">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/" aria-label="Runavolt">
+      <img class="brand-mark" src="../../assets/brand/runavolt.svg" width="34" height="34" alt="">
+      <span class="brand-text"><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg><small>public documentation</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/" aria-current="page">Study blog</a>
+      <a class="nav-author" href="../../en/portfolio/">Portfolio</a>
+      <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="container"><nav class="site-languages" aria-label="Language"><a hreflang="pt-BR" lang="pt-BR" href="../../estudos/02-linguagens-e-principios.html">Português</a><a hreflang="en" lang="en" href="../../en/estudos/02-linguagens-e-principios.html" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/estudos/02-linguagens-e-principios.html">Español</a></nav></div>
+</header>
+<main id="conteudo">
+<section class="article-header" data-light-field><div class="container">
+<p class="eyebrow"><a href="./">Study blog</a> · 02</p>
+<h1>Languages and principles</h1><p class="lead">Understand the languages, runtime boundaries and design principles used by the project.</p></div></section>
+<div class="container article-layout">
+<article class="prose"><h2 id="when-another-language-enters-the-stack">When another language enters the stack</h2>
+<p>On Android, Java starts the application and provides the bridge to WebView. The interface and business rules remain in the web and Node.js layers. Enforce authorization on the server. Read <a href="./05-interface-e-experiencia.html">Interface and experience</a> before <a href="./09-acesso-remoto-e-android.html">Remote access and Android</a>.</p>
+<h2 id="2-1-languages-runtimes-libraries-and-protocols">2.1 Languages, runtimes, libraries and protocols</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>In this project</th></tr></thead><tbody><tr><td>Language</td><td>JavaScript, Python, PowerShell and SQL</td></tr><tr><td>Runtime</td><td>Node.js runs JavaScript outside the browser. Python runs integrations</td></tr><tr><td>Library</td><td><code>cryptography</code>, test utilities and integration libraries</td></tr><tr><td>Protocol</td><td>HTTP between browser and Node.js, MCP over stdio</td></tr><tr><td>Persistence</td><td>SQLite stores tables in a file</td></tr><tr><td>Markup and style</td><td>HTML describes structure and CSS controls presentation</td></tr></tbody></table></div>
+<p>JavaScript is the language and Node.js is a runtime. Two processes on the same computer can communicate through an API.</p>
+<h2 id="2-2-modern-javascript-in-the-source">2.2 Modern JavaScript in the source</h2>
+<p>The <span title="Referência a material não publicado">package manifest</span> declares <code>type: &quot;module&quot;</code>. Server modules use <code>.mjs</code>, <code>import</code> and <code>export</code>. The current npm scripts declare neither a TypeScript compilation step nor a bundler.</p>
+<h3 id="variables-objects-and-functions">Variables, objects and functions</h3>
+<div class="code-block"><pre><code class="language-js">// Exemplo didático independente, com dados fictícios.
+const fonte = { text: &#39;Equipamento em teste&#39;, hasMedia: false };
+const texto = String(fonte.text || &#39;&#39;).trim();
+const temTexto = valor =&gt; valor.length &gt; 0;
+console.log(temTexto(texto)); // true</code></pre></div>
+<ul><li><code>const</code> prevents reassignment of the variable. The object can still change.</li><li><code>let</code> allows a reference to be reassigned.</li><li>An object groups properties. A function takes values and returns a result or produces an effect.</li><li><code>Object.freeze</code> on <code>CONFIG</code> prevents direct changes to the frozen object’s properties. The freeze is shallow.</li></ul>
+<h3 id="syntax-you-will-encounter">Syntax you will encounter</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>Meaning</th><th>Example location</th></tr></thead><tbody><tr><td><code>const { Client } = pkg</code></td><td>Destructures a property</td><td><code>src/app.mjs</code></td></tr><tr><td><code>{ ...r, isClarification: true }</code></td><td>Creates a shallow copy with an additional field</td><td><code>src/assistant/assistant.mjs</code></td></tr><tr><td><code>item.answerIds?.length</code></td><td>Optional access when <code>answerIds</code> may be null or missing</td><td>Assistant and dashboard</td></tr><tr><td><code>valor ?? fallback</code></td><td>Uses the fallback only for <code>null</code> or <code>undefined</code></td><td>History and monthly review</td></tr><tr><td>`valor</td><td></td><td>fallback`</td></tr><tr><td><code>!!valor</code></td><td>Converts to boolean</td><td><code>inScope</code></td></tr><tr><td><code>a === b</code></td><td>Strict equality without type coercion</td><td>Validation</td></tr><tr><td><code>array.map(fn)</code></td><td>Transforms each item</td><td>Building responses</td></tr><tr><td><code>array.filter(fn)</code></td><td>Keeps items accepted by a predicate</td><td>Queues and filters</td></tr><tr><td><code>new Set(ids)</code></td><td>Collection of unique values</td><td>Sources and links</td></tr><tr><td><code>new Map()</code></td><td>Maps keys to values</td><td>Ticket Center sessions</td></tr></tbody></table></div>
+<h3 id="dynamic-typing-needs-runtime-validation">Dynamic typing needs runtime validation</h3>
+<p>Incoming JSON can contain an object, array, <code>null</code> or unexpected values. Check types, lengths, formats and allowed fields. See <code>CaseBoard.change</code> and <code>validateAnalysis</code> for examples of runtime contracts.</p>
+<p><code>JSON.parse</code> turns text into values. Validation checks those values against a contract. <code>JSON.stringify</code> turns values into text, while encryption requires a separate operation.</p>
+<h2 id="2-3-asynchronous-work-with-promise-async-and-await">2.3 Asynchronous work with Promise, async and await</h2>
+<p><code>fetch</code> returns a Promise for a future result. <code>await</code> suspends that function until the result arrives. Other work can continue while the network request is pending.</p>
+<div class="code-block"><pre><code class="language-js">// Esboço didático; não é uma chamada para executar em produção.
+async function consultar(fetcher, caminho) {
+  const resposta = await fetcher(caminho);
+  if (!resposta.ok) throw new Error(&#39;Consulta falhou&#39;);
+  return resposta.json();
+}</code></pre></div>
+<ul><li><code>enqueue</code> chains Promises to serialize message capture.</li><li><code>schedule</code> uses a timer to group nearby inputs before analysis.</li><li><code>busy</code> prevents overlap for a specific operation.</li><li><code>try/catch/finally</code> handles failures and releases state when an exception occurs.</li><li><code>void connect()</code> discards the Promise value at that point while the operation continues. The HTTP response may arrive before linking finishes.</li><li><code>AbortSignal.timeout</code> bounds the wait. Remote processing may still continue.</li></ul>
+<p>An in-memory Promise queue is lost when the process exits. The SQLite queue lets work resume after a restart.</p>
+<h2 id="2-4-classes-composition-and-dependency-injection">2.4 Classes, composition and dependency injection</h2>
+<p><code>ReportAssistant</code>, <code>CaseBoard</code>, <code>MonthlyClosing</code> and <code>RecoveryQueue</code> group state and related operations. <code>src/app.mjs</code> creates instances and provides dependencies through configuration objects.</p>
+<p><code>RecoveryQueue</code> receives <code>deliver</code> and <code>now</code>. The class can work with a supplied delivery function, and a test can supply a controlled clock. <code>ReportAssistant</code> accepts an alternative <code>analyze</code> function so tests can simulate AI without running the real model.</p>
+<p>This is <strong>dependency injection</strong>. It makes behavior testable and reduces direct coupling to network, time and external services.</p>
+<h2 id="2-5-python-and-interoperability">2.5 Python and interoperability</h2>
+<p>In <span title="Referência a material não publicado">server.py</span>, <code>def</code> declares a function, indentation defines blocks and <code>@mcp.tool(...)</code> registers a function as a tool. An annotation such as <code>month: str</code> describes the contract. Runtime validation still applies.</p>
+<p><code>with connection() as db</code> defines the connection’s usage context. Queries use parameters. Python and Node.js can exchange information through distinct representations:</p>
+<ul><li><strong>Bytes:</strong> binary data.</li><li><strong>Base64:</strong> a text encoding for bytes.</li><li><strong>JSON:</strong> a textual representation of structures.</li><li><strong>Encryption:</strong> protection using a key.</li></ul>
+<p>Node.js invokes <code>vault.py</code> with <code>execFileSync</code> and separate arguments. The Python process retrieves the specified credential. Keep that script inside its intended call path, because its output contains a key.</p>
+<h2 id="2-6-powershell-html-css-and-sql">2.6 PowerShell, HTML, CSS and SQL</h2>
+<ul><li><strong>PowerShell:</strong> <code>$variavel</code>, <code>param</code>, functions and object pipelines automate Windows. Dot sourcing (<code>. arquivo.ps1</code>) loads functions into the current scope. See <code>start.ps1</code> and <code>runtime.ps1</code>.</li><li><strong>HTML:</strong> structures buttons, fields, sections and the five screens. See <code>web/cases.html</code>.</li><li><strong>CSS:</strong> controls layout, responsiveness and printing. <code>web/draft.css</code> handles the draft’s presentation and print styling.</li><li><strong>SQL:</strong> defines queries and table changes. <code>SELECT</code> reads, <code>INSERT</code> creates and <code>UPDATE</code> modifies. A transaction groups changes.</li></ul>
+<h2 id="2-7-principles-you-can-see-in-the-code">2.7 Principles you can see in the code</h2>
+<div class="table-wrap"><table><thead><tr><th>Principle</th><th>Example</th><th>Benefit</th></tr></thead><tbody><tr><td>Bounded responsibility</td><td><code>core.mjs</code> groups small shared operations</td><td>Easier reading and tests</td></tr><tr><td>Validate at boundaries</td><td>API and AI output have validation</td><td>Invalid input stays outside accepted state</td></tr><tr><td>Deny outside scope</td><td><code>inScope</code> requires the configured group and active capture</td><td>Bounded intake</td></tr><tr><td>Preserve before enrichment</td><td>Save text before downloading media</td><td>Attachment failure preserves the text</td></tr><tr><td>Traceability</td><td>Facts keep <code>sourceId</code> and profiles record events</td><td>Reviewers can verify the source</td></tr><tr><td>Idempotency</td><td>Primary keys and <code>INSERT OR IGNORE</code></td><td>Repeating some operations avoids duplicates</td></tr><tr><td>Optimistic concurrency</td><td>Profiles require the current <code>version</code></td><td>A stale edit cannot overwrite another window</td></tr></tbody></table></div>
+<p>These guarantees have limits. Deduplicating a local record leaves external delivery semantics as a separate concern.</p></article>
+<aside class="toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#when-another-language-enters-the-stack">When another language enters the stack</a></li><li><a href="#2-1-languages-runtimes-libraries-and-protocols">2.1 Languages, runtimes, libraries and protocols</a></li><li><a href="#2-2-modern-javascript-in-the-source">2.2 Modern JavaScript in the source</a></li><li><a href="#2-3-asynchronous-work-with-promise-async-and-await">2.3 Asynchronous work with Promise, async and await</a></li><li><a href="#2-4-classes-composition-and-dependency-injection">2.4 Classes, composition and dependency injection</a></li><li><a href="#2-5-python-and-interoperability">2.5 Python and interoperability</a></li><li><a href="#2-6-powershell-html-css-and-sql">2.6 PowerShell, HTML, CSS and SQL</a></li><li><a href="#2-7-principles-you-can-see-in-the-code">2.7 Principles you can see in the code</a></li></ol></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand"><span class="visually-hidden">Runavolt</span><svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="../../assets/brand/runavolt-wordmark.svg#letters"></use></svg> <span>· maintenance operations platform</span></p>
+      <p>Public architecture and study notes from a real maintenance operations project.</p>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../../en/">Architecture</a>
+      <a href="../../en/demonstracao/">Demo</a>
+      <a href="../../en/estudos/">Study blog</a>
+      <a href="../../en/portfolio/">Portfolio</a>
+      <a href="https://github.com/leodah20/runavolt-blog-publico">Blog source</a>
+    </nav>
+    <div class="footer-note">
+      <p>This static site uses synthetic examples and has no access to operational data.</p>
+      <p>Public content under Apache-2.0.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
